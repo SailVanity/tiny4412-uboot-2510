@@ -504,20 +504,14 @@ int device_probe(struct udevice *dev)
 
 	ret = device_of_to_plat(dev);
 	if (ret)
-	{
-		log_err("fail pos1\n");
 		goto fail;
-	}
 		
 
 	/* Ensure all parents are probed */
 	if (dev->parent) {
 		ret = device_probe(dev->parent);
 		if (ret)
-		{
-			log_err("fail pos2\n");
 			goto fail;
-		}
 		/*
 		 * The device might have already been probed during
 		 * the call to device_probe() on its parent device
@@ -535,10 +529,7 @@ int device_probe(struct udevice *dev)
 	    !(drv->flags & DM_FLAG_DEFAULT_PD_CTRL_OFF)) {
 		ret = dev_power_domain_on(dev);
 		if (ret)
-		{
-			log_err("fail pos3\n");
 			goto fail;
-		}
 	}
 
 	/*
@@ -567,32 +558,22 @@ int device_probe(struct udevice *dev)
 	    (device_get_uclass_id(dev) != UCLASS_IOMMU)) {
 		ret = dev_iommu_enable(dev);
 		if (ret)
-		{
-			log_err("fail pos4\n");
 			goto fail;
-		}
 	}
 
 	ret = device_get_dma_constraints(dev);
 	if (ret)
-	{
-		log_err("fail pos5\n");
 		goto fail;
-	}
+
 
 	ret = uclass_pre_probe_device(dev);
 	if (ret)
-	{
-		log_err("fail pos6\n");
 		goto fail;
-	}
+
 	if (dev->parent && dev->parent->driver->child_pre_probe) {
 		ret = dev->parent->driver->child_pre_probe(dev);
 		if (ret)
-		{
-			log_err("fail pos7\n");
 			goto fail;
-		}
 	}
 
 	/* Only handle devices that have a valid ofnode */
@@ -603,27 +584,19 @@ int device_probe(struct udevice *dev)
 		 */
 		ret = clk_set_defaults(dev, CLK_DEFAULTS_PRE);
 		if (ret)
-		{
-			log_err("fail pos8\n");
 			goto fail;
-		}
 	}
 
 	if (drv->probe) {
 		ret = drv->probe(dev);
 		if (ret)
-		{
-			log_err("fail pos9\n");
 			goto fail;
-		}
 	}
 
 	ret = uclass_post_probe_device(dev);
 	if (ret)
-	{
-		log_err("fail pos10\n");
 		goto fail_uclass;
-	}
+
 	if (dev->parent && device_get_uclass_id(dev) == UCLASS_PINCTRL) {
 		ret = pinctrl_select_state(dev, "default");
 		if (ret && ret != -ENOSYS)
@@ -633,10 +606,8 @@ int device_probe(struct udevice *dev)
 
 	ret = device_notify(dev, EVT_DM_POST_PROBE);
 	if (ret)
-	{
-		log_err("fail pos11\n");
 		goto fail_event;
-	}
+
 	return 0;
 fail_event:
 fail_uclass:
@@ -645,7 +616,6 @@ fail_uclass:
 			__func__, dev->name);
 	}
 fail:
-	log_err("fail\n");
 	dev_bic_flags(dev, DM_FLAG_ACTIVATED);
 
 	device_free(dev);

@@ -907,7 +907,6 @@ static int exynos4_pinmux_decode_periph_id(const void *blob, int node)
 		printf(" invalid peripheral id\n");
 		return PERIPH_ID_NONE;
 	}
-	printf("exynos4 pinmux end\n");
 	return cell[1];
 }
 

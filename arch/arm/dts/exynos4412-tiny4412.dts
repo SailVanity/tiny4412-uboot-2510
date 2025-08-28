@@ -28,6 +28,8 @@
 	aliases {
 		serial0 = "/serial@13800000";
 		console = "/serial@13800000";
+		mmc0 = &sdhci0;
+		mmc2 = &sdhci2;
 	};
 };
 
