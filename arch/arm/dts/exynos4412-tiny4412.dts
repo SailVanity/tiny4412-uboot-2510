@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Samsung's Exynos4412 based Tiny4412 board device tree source
+ *
+ * Copyright (c) 2014 Samsung Electronics Co., Ltd.
+ *		http://www.samsung.com
+ */
+
+/dts-v1/;
+#include "skeleton.dtsi"
+#include "exynos4412.dtsi"
+
+/ {
+	model = "Tiny4412(v1412) board based on Exynos4412";
+	compatible = "samsung,tiny4412", "samsung,exynos4210";
+
+	chosen {
+		bootargs ="";
+	};
+
+	config {
+
+
+		
+	};
+
+
+	aliases {
+		serial0 = "/serial@13800000";
+		console = "/serial@13800000";
+	};
+};
+
+
+&sdhci0 {
+	bus-width = <4>;
+	non-removable = "true";
+	status = "okay";
+};
+
+&sdhci2 {
+	bus-width = <4>;
+	cd-inverted = "true";
+	cd-gpios = <&gpk2 2 0>;
+	status = "okay";
+};
+
+
+&clock{
+		compatible = "samsung,exynos4412-clock";
+		reg = <0x10030000 0x20000>;
+		#clock-cells = <1>;
+	};
