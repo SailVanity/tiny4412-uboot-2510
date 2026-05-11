@@ -58,13 +58,17 @@
  */
 
 #define CONFIG_EXTRA_ENV_SETTINGS \
-	"loadaddr=0x40007000\0" \
-	"rdaddr=0x48000000\0" \
-	"kerneladdr=0x40007000\0" \
-	"ramdiskaddr=0x48000000\0" \
-	"console=ttySAC0,115200n8\0" \
-	"bootargs=root=/dev/mmcblk0p2 rootfstype=ext4 console=ttySAC0,115200 init=/linuxrc ctp=2 skipcali=y ethmac=1C:6F:65:34:51:7E\0" \
-	"bootenv=uEnv.txt\0" \
+		"loadaddr=0x40007000\0" \
+		"rdaddr=0x48000000\0" \
+-       "kerneladdr=0x40007000\0" \
+        "ramdiskaddr=0x48000000\0" \
+        "console=ttySAC0,115200n8\0" \
+        "mmcdev=0\0" \
++       "sddev=2\0" \
++       "bootargs=root=/dev/mmcblk0p2 rootfstype=ext4 console=ttySAC0,115200 init=/linuxrc\0" \
+		"bootcmd=load mmc 2:1 0x40007000 zImage;load mmc 2:1 0x41000000 exynos4412-tiny4412.dtb;bootz 0x40007000 - 0x41000000;\0"\
+		"bootenv=uEnv.txt\0" \
+
 
 
 
