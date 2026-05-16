@@ -351,12 +351,14 @@ __weak void board_init_r(gd_t *id, ulong dest_addr)
 	while (1)
 		;
 }
-
+#include <debug_uart.h>
 u32 spl_boot_device(void)
 {
     /*
      * 对于 Tiny4412，通常固定从 MMC 启动。
      * 如果你需要根据 OM 引脚判断，可以用 BOOT_DEVICE_MMC1 或 BOOT_DEVICE_MMC2。
      */
-    return BOOT_DEVICE_MMC1;  // 或 BOOT_DEVICE_MMC2，取决于你的硬件
+
+	printascii("\r\nHello from SPL!\r\n");
+    return 1;  // 或 BOOT_DEVICE_MMC2，取决于你的硬件
 }

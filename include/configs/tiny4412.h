@@ -84,12 +84,12 @@
 
 
 
-#ifdef CONFIG_SPL_BUILD
+//#ifdef CONFIG_SPL_BUILD
 #define CONFIG_SYS_INIT_SP_ADDR		0x02040000
-#else
+//#else
 //#define CONFIG_SYS_INIT_SP_ADDR		((CONFIG_SYS_LOAD_ADDR) - 0x1000000)
-#define CONFIG_SYS_INIT_SP_ADDR		0x42E00000
-#endif
+//#define CONFIG_SYS_INIT_SP_ADDR		0x42E00000
+//#endif
 
 #define CONFIG_SPL_SIZE_LIMIT 0x4000
 #define CONFIG_SPL_MAX_SIZE 0x4000
@@ -148,4 +148,19 @@
 
 #undef CONFIG_SPL_SIZE_LIMIT
 #define CONFIG_SPL_SIZE_LIMIT           0x0      /* 设为 0 则 Makefile 跳过大小检查 */
+#define CONFIG_ARCH_EXYNOS4412 1
+
+/* 指定MMC启动设备为第0个MMC控制器 (即SD卡) */
+#define CONFIG_SPL_MMC_DEVICE   0
+
+/* 如果还缺少以下用于 spl_mmc.c 的设备枚举宏，可以添加： */
+#define BOOT_DEVICE_MMC1        1
+#define BOOT_DEVICE_MMC2        2
+#define BOOT_DEVICE_MMC2_2      3
+
+
+
+#define CONFIG_DEBUG_UART_BASE		0x13800000
+#define CONFIG_DEBUG_UART_CLOCK		100000000
+#define CONFIG_BAUDRATE			115200
 #endif	/* __CONFIG_TINY4412_H */

@@ -11,7 +11,7 @@
 /* Platform-specific defines */
 #include <asm/arch/spl.h>
 
-//#else
+#else
 enum {
 	BOOT_DEVICE_RAM,
 	BOOT_DEVICE_MMC1,

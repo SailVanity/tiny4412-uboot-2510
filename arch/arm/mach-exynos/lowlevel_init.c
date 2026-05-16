@@ -172,12 +172,57 @@ static void secondary_cores_configure(void)
 
 extern void relocate_wait_code(void);
 #endif
+static void delay(volatile int count) {
+    while (count--) ;
+}
+
+void test_point(void)
+{
+	int i;
+	// 闪烁1次：时钟初始化完成
+        writel(0x00, 0x110002E4);  // GPM4_1 拉低亮
+        for (i = 0; i < 500000000; i++);
+        writel(0x02, 0x110002E4);  // GPM4_1 拉高灭
+        for (i = 0; i < 500000000; i++);
+
+        // 手动配置 GPA0 为 UART0
+        writel(0x22222222, 0x11400000);   // GPA0CON
+        writel(0x00000000, 0x11400008);   // GPA0PUD
+
+        // 闪烁2次：GPIO 配置完成
+        for (int j = 0; j < 2; j++) {
+            writel(0x00, 0x110002E4); for (i=0; i<300000; i++);
+            writel(0x02, 0x110002E4); for (i=0; i<300000; i++);
+        }
+
+        // 初始化 UART0
+        volatile u32 *uart_base = (volatile u32 *)0x13800000;
+        writel(0x03, &uart_base[0x00 / 4]);  // ULCON0
+        writel(0x0305, &uart_base[0x04 / 4]); // UCON0
+        // 波特率分频（假设 PCLK=100MHz, 115200）
+        writel(53,  &uart_base[0x28 / 4]);   // UBRDIV0
+        writel(0x04, &uart_base[0x2C / 4]);  // UFRACVAL0
+        for (i = 0; i < 1000; i++);
+
+        // 闪烁3次：UART 初始化完成，准备发送
+        for (int j = 0; j < 3; j++) {
+            writel(0x00, 0x110002E4); for (i=0; i<200000; i++);
+            writel(0x02, 0x110002E4); for (i=0; i<200000; i++);
+        }
+
+        // 发送字符串
+        const char *msg = "\r\nHello from SPL!\r\n";
+        while (*msg) {
+            while (!(readl(&uart_base[0x10 / 4]) & 0x2));
+            writel(*msg++, &uart_base[0x20 / 4]);
+        }
+
+}
 
 int do_lowlevel_init(void)
 {
 	uint32_t reset_status;
 	int actions = 0;
-
 	arch_cpu_init();
 
 #if !defined(CONFIG_SYS_L2CACHE_OFF) && defined(CONFIG_EXYNOS5420)
@@ -220,15 +265,11 @@ int do_lowlevel_init(void)
 
 	if (actions & DO_CLOCKS) {
 		system_clock_init();
-#ifdef CONFIG_DEBUG_UART
-#if (defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_SERIAL)) || \
-    !defined(CONFIG_XPL_BUILD)
-		exynos_pinmux_config(PERIPH_ID_UART0, PINMUX_FLAG_NONE);
-		debug_uart_init();
-#endif
-#endif
+		
+		test_point();
+
 		mem_ctrl_init(actions & DO_MEM_RESET);
-		tzpc_init();
+		//tzpc_init();
 	}
 
 	return actions & DO_WAKEUP;

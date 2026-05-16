@@ -1,0 +1,3205 @@
+
+spl/u-boot-spl：     文件格式 elf32-littlearm
+
+
+Disassembly of section .text:
+
+02023400 <__start>:
+ 2023400:	ea00000f 	b	2023444 <reset>
+ 2023404:	e59ff014 	ldr	pc, [pc, #20]	@ 2023420 <_undefined_instruction>
+ 2023408:	e59ff014 	ldr	pc, [pc, #20]	@ 2023424 <_software_interrupt>
+ 202340c:	e59ff014 	ldr	pc, [pc, #20]	@ 2023428 <_prefetch_abort>
+ 2023410:	e59ff014 	ldr	pc, [pc, #20]	@ 202342c <_data_abort>
+ 2023414:	e59ff014 	ldr	pc, [pc, #20]	@ 2023430 <_not_used>
+ 2023418:	e59ff014 	ldr	pc, [pc, #20]	@ 2023434 <_irq>
+ 202341c:	e59ff014 	ldr	pc, [pc, #20]	@ 2023438 <_fiq>
+
+02023420 <_undefined_instruction>:
+ 2023420:	02023440 	.word	0x02023440
+
+02023424 <_software_interrupt>:
+ 2023424:	02023440 	.word	0x02023440
+
+02023428 <_prefetch_abort>:
+ 2023428:	02023440 	.word	0x02023440
+
+0202342c <_data_abort>:
+ 202342c:	02023440 	.word	0x02023440
+
+02023430 <_not_used>:
+ 2023430:	02023440 	.word	0x02023440
+
+02023434 <_irq>:
+ 2023434:	02023440 	.word	0x02023440
+
+02023438 <_fiq>:
+ 2023438:	02023440 	.word	0x02023440
+ 202343c:	deadbeef 	.word	0xdeadbeef
+
+02023440 <data_abort>:
+ 2023440:	eafffffe 	b	2023440 <data_abort>
+
+02023444 <reset>:
+ 2023444:	eb00002e 	bl	2023504 <led_on_gpm4_0>
+ 2023448:	ea000012 	b	2023498 <save_boot_params>
+
+0202344c <save_boot_params_ret>:
+ 202344c:	e10f0000 	mrs	r0, CPSR
+ 2023450:	e200101f 	and	r1, r0, #31
+ 2023454:	e331001a 	teq	r1, #26
+ 2023458:	13c0001f 	bicne	r0, r0, #31
+ 202345c:	13800013 	orrne	r0, r0, #19
+ 2023460:	e38000c0 	orr	r0, r0, #192	@ 0xc0
+ 2023464:	e129f000 	msr	CPSR_fc, r0
+ 2023468:	ee110f10 	mrc	15, 0, r0, cr1, cr0, {0}
+ 202346c:	e3c00a02 	bic	r0, r0, #8192	@ 0x2000
+ 2023470:	ee010f10 	mcr	15, 0, r0, cr1, cr0, {0}
+ 2023474:	e59f0100 	ldr	r0, [pc, #256]	@ 202357c <led_off_gpm4_1+0x14>
+ 2023478:	ee0c0f10 	mcr	15, 0, r0, cr12, cr0, {0}
+ 202347c:	eb000006 	bl	202349c <cpu_init_cp15>
+ 2023480:	eb00001d 	bl	20234fc <cpu_init_crit>
+ 2023484:	eb0000a3 	bl	2023718 <_main>
+
+02023488 <c_runtime_cpu_setup>:
+ 2023488:	ee070f15 	mcr	15, 0, r0, cr7, cr5, {0}
+ 202348c:	f57ff04f 	dsb	sy
+ 2023490:	f57ff06f 	isb	sy
+ 2023494:	e12fff1e 	bx	lr
+
+02023498 <save_boot_params>:
+ 2023498:	eaffffeb 	b	202344c <save_boot_params_ret>
+
+0202349c <cpu_init_cp15>:
+ 202349c:	e3a00000 	mov	r0, #0
+ 20234a0:	ee080f17 	mcr	15, 0, r0, cr8, cr7, {0}
+ 20234a4:	ee070f15 	mcr	15, 0, r0, cr7, cr5, {0}
+ 20234a8:	ee070fd5 	mcr	15, 0, r0, cr7, cr5, {6}
+ 20234ac:	f57ff04f 	dsb	sy
+ 20234b0:	f57ff06f 	isb	sy
+ 20234b4:	ee110f10 	mrc	15, 0, r0, cr1, cr0, {0}
+ 20234b8:	e3c00a02 	bic	r0, r0, #8192	@ 0x2000
+ 20234bc:	e3c00007 	bic	r0, r0, #7
+ 20234c0:	e3800002 	orr	r0, r0, #2
+ 20234c4:	e3800b02 	orr	r0, r0, #2048	@ 0x800
+ 20234c8:	e3800a01 	orr	r0, r0, #4096	@ 0x1000
+ 20234cc:	ee010f10 	mcr	15, 0, r0, cr1, cr0, {0}
+ 20234d0:	e1a0500e 	mov	r5, lr
+ 20234d4:	ee101f10 	mrc	15, 0, r1, cr0, cr0, {0}
+ 20234d8:	e1a03a21 	lsr	r3, r1, #20
+ 20234dc:	e203300f 	and	r3, r3, #15
+ 20234e0:	e201400f 	and	r4, r1, #15
+ 20234e4:	e1a02203 	lsl	r2, r3, #4
+ 20234e8:	e1842002 	orr	r2, r4, r2
+ 20234ec:	e3a00781 	mov	r0, #33816576	@ 0x2040000
+ 20234f0:	e3c00007 	bic	r0, r0, #7
+ 20234f4:	e1a0d000 	mov	sp, r0
+ 20234f8:	e1a0f005 	mov	pc, r5
+
+020234fc <cpu_init_crit>:
+ 20234fc:	eb00000f 	bl	2023540 <led_on_gpm4_1>
+ 2023500:	ea00007d 	b	20236fc <lowlevel_init>
+
+02023504 <led_on_gpm4_0>:
+ 2023504:	e59f0074 	ldr	r0, [pc, #116]	@ 2023580 <led_off_gpm4_1+0x18>
+ 2023508:	e5901000 	ldr	r1, [r0]
+ 202350c:	e3c1100f 	bic	r1, r1, #15
+ 2023510:	e3811001 	orr	r1, r1, #1
+ 2023514:	e5801000 	str	r1, [r0]
+ 2023518:	e59f0064 	ldr	r0, [pc, #100]	@ 2023584 <led_off_gpm4_1+0x1c>
+ 202351c:	e5901000 	ldr	r1, [r0]
+ 2023520:	e3c11001 	bic	r1, r1, #1
+ 2023524:	e5801000 	str	r1, [r0]
+ 2023528:	e12fff1e 	bx	lr
+
+0202352c <led_off_gpm4_0>:
+ 202352c:	e59f0050 	ldr	r0, [pc, #80]	@ 2023584 <led_off_gpm4_1+0x1c>
+ 2023530:	e5901000 	ldr	r1, [r0]
+ 2023534:	e3811001 	orr	r1, r1, #1
+ 2023538:	e5801000 	str	r1, [r0]
+ 202353c:	e12fff1e 	bx	lr
+
+02023540 <led_on_gpm4_1>:
+ 2023540:	e59f0038 	ldr	r0, [pc, #56]	@ 2023580 <led_off_gpm4_1+0x18>
+ 2023544:	e5901000 	ldr	r1, [r0]
+ 2023548:	e3c110f0 	bic	r1, r1, #240	@ 0xf0
+ 202354c:	e3811010 	orr	r1, r1, #16
+ 2023550:	e5801000 	str	r1, [r0]
+ 2023554:	e59f0028 	ldr	r0, [pc, #40]	@ 2023584 <led_off_gpm4_1+0x1c>
+ 2023558:	e5901000 	ldr	r1, [r0]
+ 202355c:	e3c11002 	bic	r1, r1, #2
+ 2023560:	e5801000 	str	r1, [r0]
+ 2023564:	e12fff1e 	bx	lr
+
+02023568 <led_off_gpm4_1>:
+ 2023568:	e59f0014 	ldr	r0, [pc, #20]	@ 2023584 <led_off_gpm4_1+0x1c>
+ 202356c:	e5901000 	ldr	r1, [r0]
+ 2023570:	e3811002 	orr	r1, r1, #2
+ 2023574:	e5801000 	str	r1, [r0]
+ 2023578:	e12fff1e 	bx	lr
+ 202357c:	02023400 	.word	0x02023400
+ 2023580:	110002e0 	.word	0x110002e0
+ 2023584:	110002e4 	.word	0x110002e4
+
+02023588 <power_exit_wakeup>:
+ 2023588:	4b06      	ldr	r3, [pc, #24]	@ (20235a4 <power_exit_wakeup+0x1c>)
+ 202358a:	681b      	ldr	r3, [r3, #0]
+ 202358c:	0b1b      	lsrs	r3, r3, #12
+ 202358e:	2b05      	cmp	r3, #5
+ 2023590:	d103      	bne.n	202359a <power_exit_wakeup+0x12>
+ 2023592:	4b05      	ldr	r3, [pc, #20]	@ (20235a8 <power_exit_wakeup+0x20>)
+ 2023594:	f8d3 3800 	ldr.w	r3, [r3, #2048]	@ 0x800
+ 2023598:	4718      	bx	r3
+ 202359a:	2b04      	cmp	r3, #4
+ 202359c:	4b03      	ldr	r3, [pc, #12]	@ (20235ac <power_exit_wakeup+0x24>)
+ 202359e:	bf18      	it	ne
+ 20235a0:	2300      	movne	r3, #0
+ 20235a2:	e7f7      	b.n	2023594 <power_exit_wakeup+0xc>
+ 20235a4:	02025c9c 	.word	0x02025c9c
+ 20235a8:	10040000 	.word	0x10040000
+ 20235ac:	10020000 	.word	0x10020000
+
+020235b0 <get_boot_mode>:
+ 20235b0:	4b08      	ldr	r3, [pc, #32]	@ (20235d4 <get_boot_mode+0x24>)
+ 20235b2:	681b      	ldr	r3, [r3, #0]
+ 20235b4:	0b1b      	lsrs	r3, r3, #12
+ 20235b6:	2b04      	cmp	r3, #4
+ 20235b8:	d009      	beq.n	20235ce <get_boot_mode+0x1e>
+ 20235ba:	2b05      	cmp	r3, #5
+ 20235bc:	4b06      	ldr	r3, [pc, #24]	@ (20235d8 <get_boot_mode+0x28>)
+ 20235be:	bf18      	it	ne
+ 20235c0:	2300      	movne	r3, #0
+ 20235c2:	6818      	ldr	r0, [r3, #0]
+ 20235c4:	f3bf 8f5f 	dmb	sy
+ 20235c8:	f000 003e 	and.w	r0, r0, #62	@ 0x3e
+ 20235cc:	4770      	bx	lr
+ 20235ce:	4b03      	ldr	r3, [pc, #12]	@ (20235dc <get_boot_mode+0x2c>)
+ 20235d0:	e7f7      	b.n	20235c2 <get_boot_mode+0x12>
+ 20235d2:	bf00      	nop
+ 20235d4:	02025c9c 	.word	0x02025c9c
+ 20235d8:	10040000 	.word	0x10040000
+ 20235dc:	10020000 	.word	0x10020000
+
+020235e0 <copy_uboot_to_ram>:
+ 20235e0:	b510      	push	{r4, lr}
+ 20235e2:	f7ff ffe5 	bl	20235b0 <get_boot_mode>
+ 20235e6:	2804      	cmp	r0, #4
+ 20235e8:	d002      	beq.n	20235f0 <copy_uboot_to_ram+0x10>
+ 20235ea:	2808      	cmp	r0, #8
+ 20235ec:	d00c      	beq.n	2023608 <copy_uboot_to_ram+0x28>
+ 20235ee:	bd10      	pop	{r4, pc}
+ 20235f0:	4b0c      	ldr	r3, [pc, #48]	@ (2023624 <copy_uboot_to_ram+0x44>)
+ 20235f2:	681b      	ldr	r3, [r3, #0]
+ 20235f4:	681b      	ldr	r3, [r3, #0]
+ 20235f6:	2b00      	cmp	r3, #0
+ 20235f8:	d0f9      	beq.n	20235ee <copy_uboot_to_ram+0xe>
+ 20235fa:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
+ 20235fe:	f44f 61c8 	mov.w	r1, #1600	@ 0x640
+ 2023602:	2031      	movs	r0, #49	@ 0x31
+ 2023604:	4a08      	ldr	r2, [pc, #32]	@ (2023628 <copy_uboot_to_ram+0x48>)
+ 2023606:	4718      	bx	r3
+ 2023608:	4b06      	ldr	r3, [pc, #24]	@ (2023624 <copy_uboot_to_ram+0x44>)
+ 202360a:	f44f 60c8 	mov.w	r0, #1600	@ 0x640
+ 202360e:	689a      	ldr	r2, [r3, #8]
+ 2023610:	685b      	ldr	r3, [r3, #4]
+ 2023612:	6814      	ldr	r4, [r2, #0]
+ 2023614:	681b      	ldr	r3, [r3, #0]
+ 2023616:	4905      	ldr	r1, [pc, #20]	@ (202362c <copy_uboot_to_ram+0x4c>)
+ 2023618:	4798      	blx	r3
+ 202361a:	4623      	mov	r3, r4
+ 202361c:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
+ 2023620:	4718      	bx	r3
+ 2023622:	bf00      	nop
+ 2023624:	02025c88 	.word	0x02025c88
+ 2023628:	43e00000 	.word	0x43e00000
+ 202362c:	02023400 	.word	0x02023400
+
+02023630 <memzero>:
+ 2023630:	2300      	movs	r3, #0
+ 2023632:	4401      	add	r1, r0
+ 2023634:	4288      	cmp	r0, r1
+ 2023636:	d100      	bne.n	202363a <memzero+0xa>
+ 2023638:	4770      	bx	lr
+ 202363a:	f800 3b01 	strb.w	r3, [r0], #1
+ 202363e:	e7f9      	b.n	2023634 <memzero+0x4>
+
+02023640 <board_init_f>:
+ 2023640:	b500      	push	{lr}
+ 2023642:	b0ab      	sub	sp, #172	@ 0xac
+ 2023644:	ab02      	add	r3, sp, #8
+ 2023646:	9301      	str	r3, [sp, #4]
+ 2023648:	f8dd 9004 	ldr.w	r9, [sp, #4]
+ 202364c:	21a0      	movs	r1, #160	@ 0xa0
+ 202364e:	4648      	mov	r0, r9
+ 2023650:	f7ff ffee 	bl	2023630 <memzero>
+ 2023654:	f44f 31e1 	mov.w	r1, #115200	@ 0x1c200
+ 2023658:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 202365c:	f8c9 1040 	str.w	r1, [r9, #64]	@ 0x40
+ 2023660:	f043 6300 	orr.w	r3, r3, #134217728	@ 0x8000000
+ 2023664:	f043 0301 	orr.w	r3, r3, #1
+ 2023668:	f8c9 3018 	str.w	r3, [r9, #24]
+ 202366c:	f000 f812 	bl	2023694 <do_lowlevel_init>
+ 2023670:	b108      	cbz	r0, 2023676 <board_init_f+0x36>
+ 2023672:	f7ff ff89 	bl	2023588 <power_exit_wakeup>
+ 2023676:	f7ff ffb3 	bl	20235e0 <copy_uboot_to_ram>
+ 202367a:	4b01      	ldr	r3, [pc, #4]	@ (2023680 <board_init_f+0x40>)
+ 202367c:	4798      	blx	r3
+ 202367e:	bf00      	nop
+ 2023680:	43e00000 	.word	0x43e00000
+
+02023684 <spl_boot_device>:
+ 2023684:	b508      	push	{r3, lr}
+ 2023686:	4802      	ldr	r0, [pc, #8]	@ (2023690 <spl_boot_device+0xc>)
+ 2023688:	f001 fe1d 	bl	20252c6 <printascii>
+ 202368c:	2001      	movs	r0, #1
+ 202368e:	bd08      	pop	{r3, pc}
+ 2023690:	02025910 	.word	0x02025910
+
+02023694 <do_lowlevel_init>:
+ 2023694:	f04f 5388 	mov.w	r3, #285212672	@ 0x11000000
+ 2023698:	2100      	movs	r1, #0
+ 202369a:	f8d3 22e0 	ldr.w	r2, [r3, #736]	@ 0x2e0
+ 202369e:	4815      	ldr	r0, [pc, #84]	@ (20236f4 <do_lowlevel_init+0x60>)
+ 20236a0:	f022 020f 	bic.w	r2, r2, #15
+ 20236a4:	f042 0201 	orr.w	r2, r2, #1
+ 20236a8:	f8c3 22e0 	str.w	r2, [r3, #736]	@ 0x2e0
+ 20236ac:	f8d3 22e4 	ldr.w	r2, [r3, #740]	@ 0x2e4
+ 20236b0:	b082      	sub	sp, #8
+ 20236b2:	f042 0201 	orr.w	r2, r2, #1
+ 20236b6:	f8c3 22e4 	str.w	r2, [r3, #740]	@ 0x2e4
+ 20236ba:	f8d3 22e4 	ldr.w	r2, [r3, #740]	@ 0x2e4
+ 20236be:	f022 0201 	bic.w	r2, r2, #1
+ 20236c2:	f8c3 22e4 	str.w	r2, [r3, #740]	@ 0x2e4
+ 20236c6:	9101      	str	r1, [sp, #4]
+ 20236c8:	9a01      	ldr	r2, [sp, #4]
+ 20236ca:	4282      	cmp	r2, r0
+ 20236cc:	dd0d      	ble.n	20236ea <do_lowlevel_init+0x56>
+ 20236ce:	f8d3 22e4 	ldr.w	r2, [r3, #740]	@ 0x2e4
+ 20236d2:	f042 0201 	orr.w	r2, r2, #1
+ 20236d6:	f8c3 22e4 	str.w	r2, [r3, #740]	@ 0x2e4
+ 20236da:	9101      	str	r1, [sp, #4]
+ 20236dc:	9a01      	ldr	r2, [sp, #4]
+ 20236de:	4282      	cmp	r2, r0
+ 20236e0:	dceb      	bgt.n	20236ba <do_lowlevel_init+0x26>
+ 20236e2:	9a01      	ldr	r2, [sp, #4]
+ 20236e4:	3201      	adds	r2, #1
+ 20236e6:	9201      	str	r2, [sp, #4]
+ 20236e8:	e7f8      	b.n	20236dc <do_lowlevel_init+0x48>
+ 20236ea:	9a01      	ldr	r2, [sp, #4]
+ 20236ec:	3201      	adds	r2, #1
+ 20236ee:	9201      	str	r2, [sp, #4]
+ 20236f0:	e7ea      	b.n	20236c8 <do_lowlevel_init+0x34>
+ 20236f2:	bf00      	nop
+ 20236f4:	000f423f 	.word	0x000f423f
+
+020236f8 <s_init>:
+ 20236f8:	e12fff1e 	bx	lr
+
+020236fc <lowlevel_init>:
+ 20236fc:	e3a0d781 	mov	sp, #33816576	@ 0x2040000
+ 2023700:	e3cdd007 	bic	sp, sp, #7
+ 2023704:	e59f9008 	ldr	r9, [pc, #8]	@ 2023714 <lowlevel_init+0x18>
+ 2023708:	e92d5000 	push	{ip, lr}
+ 202370c:	ebfffff9 	bl	20236f8 <s_init>
+ 2023710:	e8bd9000 	pop	{ip, pc}
+ 2023714:	02025be8 	.word	0x02025be8
+
+02023718 <_main>:
+ 2023718:	e3a00781 	mov	r0, #33816576	@ 0x2040000
+ 202371c:	e3c00007 	bic	r0, r0, #7
+ 2023720:	e1a0d000 	mov	sp, r0
+ 2023724:	fa00015f 	blx	2023ca8 <board_init_f_alloc_reserve>
+ 2023728:	e1a0d000 	mov	sp, r0
+ 202372c:	e1a09000 	mov	r9, r0
+ 2023730:	fb00015e 	blx	2023cb2 <board_init_f_init_reserve>
+ 2023734:	fb0006f1 	blx	2025302 <debug_uart_init>
+ 2023738:	e3a00000 	mov	r0, #0
+ 202373c:	faffffbf 	blx	2023640 <board_init_f>
+ 2023740:	e59f0030 	ldr	r0, [pc, #48]	@ 2023778 <_start_ofs+0x4>
+ 2023744:	e59f3030 	ldr	r3, [pc, #48]	@ 202377c <_start_ofs+0x8>
+ 2023748:	e3a01000 	mov	r1, #0
+ 202374c:	e0532000 	subs	r2, r3, r0
+ 2023750:	fa000012 	blx	20237a0 <memset>
+ 2023754:	fa000152 	blx	2023ca4 <spl_relocate_stack_gd>
+ 2023758:	e3500000 	cmp	r0, #0
+ 202375c:	11a0d000 	movne	sp, r0
+ 2023760:	11a09000 	movne	r9, r0
+ 2023764:	e1a00009 	mov	r0, r9
+ 2023768:	e5991024 	ldr	r1, [r9, #36]	@ 0x24
+ 202376c:	e59fe00c 	ldr	lr, [pc, #12]	@ 2023780 <_start_ofs+0xc>
+ 2023770:	e12fff1e 	bx	lr
+
+02023774 <_start_ofs>:
+ 2023774:	fffffce8 	.word	0xfffffce8
+ 2023778:	02026164 	.word	0x02026164
+ 202377c:	020261dc 	.word	0x020261dc
+ 2023780:	02023b81 	.word	0x02023b81
+	...
+
+020237a0 <memset>:
+ 20237a0:	f010 0303 	ands.w	r3, r0, #3
+ 20237a4:	4684      	mov	ip, r0
+ 20237a6:	d13d      	bne.n	2023824 <memset+0x84>
+ 20237a8:	ea41 2101 	orr.w	r1, r1, r1, lsl #8
+ 20237ac:	ea41 4101 	orr.w	r1, r1, r1, lsl #16
+ 20237b0:	460b      	mov	r3, r1
+ 20237b2:	2a10      	cmp	r2, #16
+ 20237b4:	db1f      	blt.n	20237f6 <memset+0x56>
+ 20237b6:	e92d 4100 	stmdb	sp!, {r8, lr}
+ 20237ba:	4688      	mov	r8, r1
+ 20237bc:	468e      	mov	lr, r1
+ 20237be:	3a40      	subs	r2, #64	@ 0x40
+ 20237c0:	bfa1      	itttt	ge
+ 20237c2:	e8ac 410a 	stmiage.w	ip!, {r1, r3, r8, lr}
+ 20237c6:	e8ac 410a 	stmiage.w	ip!, {r1, r3, r8, lr}
+ 20237ca:	e8ac 410a 	stmiage.w	ip!, {r1, r3, r8, lr}
+ 20237ce:	e8ac 410a 	stmiage.w	ip!, {r1, r3, r8, lr}
+ 20237d2:	dcf4      	bgt.n	20237be <memset+0x1e>
+ 20237d4:	bf08      	it	eq
+ 20237d6:	e8bd 8100 	ldmiaeq.w	sp!, {r8, pc}
+ 20237da:	f012 0f20 	tst.w	r2, #32
+ 20237de:	bf1c      	itt	ne
+ 20237e0:	e8ac 410a 	stmiane.w	ip!, {r1, r3, r8, lr}
+ 20237e4:	e8ac 410a 	stmiane.w	ip!, {r1, r3, r8, lr}
+ 20237e8:	f012 0f10 	tst.w	r2, #16
+ 20237ec:	bf18      	it	ne
+ 20237ee:	e8ac 410a 	stmiane.w	ip!, {r1, r3, r8, lr}
+ 20237f2:	e8bd 4100 	ldmia.w	sp!, {r8, lr}
+ 20237f6:	f012 0f08 	tst.w	r2, #8
+ 20237fa:	bf18      	it	ne
+ 20237fc:	e8ac 000a 	stmiane.w	ip!, {r1, r3}
+ 2023800:	f012 0f04 	tst.w	r2, #4
+ 2023804:	bf18      	it	ne
+ 2023806:	f84c 1b04 	strne.w	r1, [ip], #4
+ 202380a:	f012 0f02 	tst.w	r2, #2
+ 202380e:	bf1c      	itt	ne
+ 2023810:	f80c 1b01 	strbne.w	r1, [ip], #1
+ 2023814:	f80c 1b01 	strbne.w	r1, [ip], #1
+ 2023818:	f012 0f01 	tst.w	r2, #1
+ 202381c:	bf18      	it	ne
+ 202381e:	f80c 1b01 	strbne.w	r1, [ip], #1
+ 2023822:	4770      	bx	lr
+ 2023824:	3a04      	subs	r2, #4
+ 2023826:	dbf0      	blt.n	202380a <memset+0x6a>
+ 2023828:	2b02      	cmp	r3, #2
+ 202382a:	bfb8      	it	lt
+ 202382c:	f80c 1b01 	strblt.w	r1, [ip], #1
+ 2023830:	bfd8      	it	le
+ 2023832:	f80c 1b01 	strble.w	r1, [ip], #1
+ 2023836:	f80c 1b01 	strb.w	r1, [ip], #1
+ 202383a:	441a      	add	r2, r3
+ 202383c:	e7b4      	b.n	20237a8 <memset+0x8>
+ 202383e:	bf00      	nop
+
+02023840 <memcpy>:
+ 2023840:	4288      	cmp	r0, r1
+ 2023842:	bf08      	it	eq
+ 2023844:	4770      	bxeq	lr
+ 2023846:	e92d 4011 	stmdb	sp!, {r0, r4, lr}
+ 202384a:	3a04      	subs	r2, #4
+ 202384c:	db4b      	blt.n	20238e6 <memcpy+0xa6>
+ 202384e:	f010 0c03 	ands.w	ip, r0, #3
+ 2023852:	f891 f000 	pld	[r1]
+ 2023856:	d15a      	bne.n	202390e <memcpy+0xce>
+ 2023858:	f011 0c03 	ands.w	ip, r1, #3
+ 202385c:	d171      	bne.n	2023942 <memcpy+0x102>
+ 202385e:	3a1c      	subs	r2, #28
+ 2023860:	e92d 01e0 	stmdb	sp!, {r5, r6, r7, r8}
+ 2023864:	db14      	blt.n	2023890 <memcpy+0x50>
+ 2023866:	f891 f000 	pld	[r1]
+ 202386a:	3a60      	subs	r2, #96	@ 0x60
+ 202386c:	f891 f01c 	pld	[r1, #28]
+ 2023870:	db05      	blt.n	202387e <memcpy+0x3e>
+ 2023872:	f891 f03c 	pld	[r1, #60]	@ 0x3c
+ 2023876:	f891 f05c 	pld	[r1, #92]	@ 0x5c
+ 202387a:	f891 f07c 	pld	[r1, #124]	@ 0x7c
+ 202387e:	e8b1 51f8 	ldmia.w	r1!, {r3, r4, r5, r6, r7, r8, ip, lr}
+ 2023882:	3a20      	subs	r2, #32
+ 2023884:	e8a0 51f8 	stmia.w	r0!, {r3, r4, r5, r6, r7, r8, ip, lr}
+ 2023888:	daf7      	bge.n	202387a <memcpy+0x3a>
+ 202388a:	f112 0f60 	cmn.w	r2, #96	@ 0x60
+ 202388e:	daf6      	bge.n	202387e <memcpy+0x3e>
+ 2023890:	f012 0c1c 	ands.w	ip, r2, #28
+ 2023894:	f1cc 0c20 	rsb	ip, ip, #32
+ 2023898:	bf18      	it	ne
+ 202389a:	44e7      	addne	pc, ip
+ 202389c:	e021      	b.n	20238e2 <memcpy+0xa2>
+ 202389e:	f3af 8000 	nop.w
+ 20238a2:	f851 3b04 	ldr.w	r3, [r1], #4
+ 20238a6:	f851 4b04 	ldr.w	r4, [r1], #4
+ 20238aa:	f851 5b04 	ldr.w	r5, [r1], #4
+ 20238ae:	f851 6b04 	ldr.w	r6, [r1], #4
+ 20238b2:	f851 7b04 	ldr.w	r7, [r1], #4
+ 20238b6:	f851 8b04 	ldr.w	r8, [r1], #4
+ 20238ba:	f851 eb04 	ldr.w	lr, [r1], #4
+ 20238be:	44e7      	add	pc, ip
+ 20238c0:	bf00      	nop
+ 20238c2:	f3af 8000 	nop.w
+ 20238c6:	f840 3b04 	str.w	r3, [r0], #4
+ 20238ca:	f840 4b04 	str.w	r4, [r0], #4
+ 20238ce:	f840 5b04 	str.w	r5, [r0], #4
+ 20238d2:	f840 6b04 	str.w	r6, [r0], #4
+ 20238d6:	f840 7b04 	str.w	r7, [r0], #4
+ 20238da:	f840 8b04 	str.w	r8, [r0], #4
+ 20238de:	f840 eb04 	str.w	lr, [r0], #4
+ 20238e2:	e8bd 01e0 	ldmia.w	sp!, {r5, r6, r7, r8}
+ 20238e6:	07d2      	lsls	r2, r2, #31
+ 20238e8:	bf18      	it	ne
+ 20238ea:	f811 3b01 	ldrbne.w	r3, [r1], #1
+ 20238ee:	bf24      	itt	cs
+ 20238f0:	f811 4b01 	ldrbcs.w	r4, [r1], #1
+ 20238f4:	f811 cb01 	ldrbcs.w	ip, [r1], #1
+ 20238f8:	bf18      	it	ne
+ 20238fa:	f800 3b01 	strbne.w	r3, [r0], #1
+ 20238fe:	bf24      	itt	cs
+ 2023900:	f800 4b01 	strbcs.w	r4, [r0], #1
+ 2023904:	f800 cb01 	strbcs.w	ip, [r0], #1
+ 2023908:	e8bd 4011 	ldmia.w	sp!, {r0, r4, lr}
+ 202390c:	4770      	bx	lr
+ 202390e:	f1cc 0c04 	rsb	ip, ip, #4
+ 2023912:	f1bc 0f02 	cmp.w	ip, #2
+ 2023916:	bfc8      	it	gt
+ 2023918:	f811 3b01 	ldrbgt.w	r3, [r1], #1
+ 202391c:	bfa8      	it	ge
+ 202391e:	f811 4b01 	ldrbge.w	r4, [r1], #1
+ 2023922:	f811 eb01 	ldrb.w	lr, [r1], #1
+ 2023926:	bfc8      	it	gt
+ 2023928:	f800 3b01 	strbgt.w	r3, [r0], #1
+ 202392c:	bfa8      	it	ge
+ 202392e:	f800 4b01 	strbge.w	r4, [r0], #1
+ 2023932:	ebb2 020c 	subs.w	r2, r2, ip
+ 2023936:	f800 eb01 	strb.w	lr, [r0], #1
+ 202393a:	dbd4      	blt.n	20238e6 <memcpy+0xa6>
+ 202393c:	f011 0c03 	ands.w	ip, r1, #3
+ 2023940:	d08d      	beq.n	202385e <memcpy+0x1e>
+ 2023942:	f021 0103 	bic.w	r1, r1, #3
+ 2023946:	f1bc 0f02 	cmp.w	ip, #2
+ 202394a:	f851 eb04 	ldr.w	lr, [r1], #4
+ 202394e:	d04e      	beq.n	20239ee <memcpy+0x1ae>
+ 2023950:	f300 809a 	bgt.w	2023a88 <memcpy+0x248>
+ 2023954:	3a1c      	subs	r2, #28
+ 2023956:	db39      	blt.n	20239cc <memcpy+0x18c>
+ 2023958:	e92d 03e0 	stmdb	sp!, {r5, r6, r7, r8, r9}
+ 202395c:	f891 f000 	pld	[r1]
+ 2023960:	3a60      	subs	r2, #96	@ 0x60
+ 2023962:	f891 f01c 	pld	[r1, #28]
+ 2023966:	db05      	blt.n	2023974 <memcpy+0x134>
+ 2023968:	f891 f03c 	pld	[r1, #60]	@ 0x3c
+ 202396c:	f891 f05c 	pld	[r1, #92]	@ 0x5c
+ 2023970:	f891 f07c 	pld	[r1, #124]	@ 0x7c
+ 2023974:	c9f0      	ldmia	r1!, {r4, r5, r6, r7}
+ 2023976:	ea4f 231e 	mov.w	r3, lr, lsr #8
+ 202397a:	3a20      	subs	r2, #32
+ 202397c:	e8b1 5300 	ldmia.w	r1!, {r8, r9, ip, lr}
+ 2023980:	ea43 6304 	orr.w	r3, r3, r4, lsl #24
+ 2023984:	ea4f 2414 	mov.w	r4, r4, lsr #8
+ 2023988:	ea44 6405 	orr.w	r4, r4, r5, lsl #24
+ 202398c:	ea4f 2515 	mov.w	r5, r5, lsr #8
+ 2023990:	ea45 6506 	orr.w	r5, r5, r6, lsl #24
+ 2023994:	ea4f 2616 	mov.w	r6, r6, lsr #8
+ 2023998:	ea46 6607 	orr.w	r6, r6, r7, lsl #24
+ 202399c:	ea4f 2717 	mov.w	r7, r7, lsr #8
+ 20239a0:	ea47 6708 	orr.w	r7, r7, r8, lsl #24
+ 20239a4:	ea4f 2818 	mov.w	r8, r8, lsr #8
+ 20239a8:	ea48 6809 	orr.w	r8, r8, r9, lsl #24
+ 20239ac:	ea4f 2919 	mov.w	r9, r9, lsr #8
+ 20239b0:	ea49 690c 	orr.w	r9, r9, ip, lsl #24
+ 20239b4:	ea4f 2c1c 	mov.w	ip, ip, lsr #8
+ 20239b8:	ea4c 6c0e 	orr.w	ip, ip, lr, lsl #24
+ 20239bc:	e8a0 13f8 	stmia.w	r0!, {r3, r4, r5, r6, r7, r8, r9, ip}
+ 20239c0:	dad6      	bge.n	2023970 <memcpy+0x130>
+ 20239c2:	f112 0f60 	cmn.w	r2, #96	@ 0x60
+ 20239c6:	dad5      	bge.n	2023974 <memcpy+0x134>
+ 20239c8:	e8bd 03e0 	ldmia.w	sp!, {r5, r6, r7, r8, r9}
+ 20239cc:	f012 0c1c 	ands.w	ip, r2, #28
+ 20239d0:	d00a      	beq.n	20239e8 <memcpy+0x1a8>
+ 20239d2:	ea4f 231e 	mov.w	r3, lr, lsr #8
+ 20239d6:	f851 eb04 	ldr.w	lr, [r1], #4
+ 20239da:	f1bc 0c04 	subs.w	ip, ip, #4
+ 20239de:	ea43 630e 	orr.w	r3, r3, lr, lsl #24
+ 20239e2:	f840 3b04 	str.w	r3, [r0], #4
+ 20239e6:	dcf4      	bgt.n	20239d2 <memcpy+0x192>
+ 20239e8:	f1a1 0103 	sub.w	r1, r1, #3
+ 20239ec:	e77b      	b.n	20238e6 <memcpy+0xa6>
+ 20239ee:	3a1c      	subs	r2, #28
+ 20239f0:	db39      	blt.n	2023a66 <memcpy+0x226>
+ 20239f2:	e92d 03e0 	stmdb	sp!, {r5, r6, r7, r8, r9}
+ 20239f6:	f891 f000 	pld	[r1]
+ 20239fa:	3a60      	subs	r2, #96	@ 0x60
+ 20239fc:	f891 f01c 	pld	[r1, #28]
+ 2023a00:	db05      	blt.n	2023a0e <memcpy+0x1ce>
+ 2023a02:	f891 f03c 	pld	[r1, #60]	@ 0x3c
+ 2023a06:	f891 f05c 	pld	[r1, #92]	@ 0x5c
+ 2023a0a:	f891 f07c 	pld	[r1, #124]	@ 0x7c
+ 2023a0e:	c9f0      	ldmia	r1!, {r4, r5, r6, r7}
+ 2023a10:	ea4f 431e 	mov.w	r3, lr, lsr #16
+ 2023a14:	3a20      	subs	r2, #32
+ 2023a16:	e8b1 5300 	ldmia.w	r1!, {r8, r9, ip, lr}
+ 2023a1a:	ea43 4304 	orr.w	r3, r3, r4, lsl #16
+ 2023a1e:	ea4f 4414 	mov.w	r4, r4, lsr #16
+ 2023a22:	ea44 4405 	orr.w	r4, r4, r5, lsl #16
+ 2023a26:	ea4f 4515 	mov.w	r5, r5, lsr #16
+ 2023a2a:	ea45 4506 	orr.w	r5, r5, r6, lsl #16
+ 2023a2e:	ea4f 4616 	mov.w	r6, r6, lsr #16
+ 2023a32:	ea46 4607 	orr.w	r6, r6, r7, lsl #16
+ 2023a36:	ea4f 4717 	mov.w	r7, r7, lsr #16
+ 2023a3a:	ea47 4708 	orr.w	r7, r7, r8, lsl #16
+ 2023a3e:	ea4f 4818 	mov.w	r8, r8, lsr #16
+ 2023a42:	ea48 4809 	orr.w	r8, r8, r9, lsl #16
+ 2023a46:	ea4f 4919 	mov.w	r9, r9, lsr #16
+ 2023a4a:	ea49 490c 	orr.w	r9, r9, ip, lsl #16
+ 2023a4e:	ea4f 4c1c 	mov.w	ip, ip, lsr #16
+ 2023a52:	ea4c 4c0e 	orr.w	ip, ip, lr, lsl #16
+ 2023a56:	e8a0 13f8 	stmia.w	r0!, {r3, r4, r5, r6, r7, r8, r9, ip}
+ 2023a5a:	dad6      	bge.n	2023a0a <memcpy+0x1ca>
+ 2023a5c:	f112 0f60 	cmn.w	r2, #96	@ 0x60
+ 2023a60:	dad5      	bge.n	2023a0e <memcpy+0x1ce>
+ 2023a62:	e8bd 03e0 	ldmia.w	sp!, {r5, r6, r7, r8, r9}
+ 2023a66:	f012 0c1c 	ands.w	ip, r2, #28
+ 2023a6a:	d00a      	beq.n	2023a82 <memcpy+0x242>
+ 2023a6c:	ea4f 431e 	mov.w	r3, lr, lsr #16
+ 2023a70:	f851 eb04 	ldr.w	lr, [r1], #4
+ 2023a74:	f1bc 0c04 	subs.w	ip, ip, #4
+ 2023a78:	ea43 430e 	orr.w	r3, r3, lr, lsl #16
+ 2023a7c:	f840 3b04 	str.w	r3, [r0], #4
+ 2023a80:	dcf4      	bgt.n	2023a6c <memcpy+0x22c>
+ 2023a82:	f1a1 0102 	sub.w	r1, r1, #2
+ 2023a86:	e72e      	b.n	20238e6 <memcpy+0xa6>
+ 2023a88:	3a1c      	subs	r2, #28
+ 2023a8a:	db39      	blt.n	2023b00 <memcpy+0x2c0>
+ 2023a8c:	e92d 03e0 	stmdb	sp!, {r5, r6, r7, r8, r9}
+ 2023a90:	f891 f000 	pld	[r1]
+ 2023a94:	3a60      	subs	r2, #96	@ 0x60
+ 2023a96:	f891 f01c 	pld	[r1, #28]
+ 2023a9a:	db05      	blt.n	2023aa8 <memcpy+0x268>
+ 2023a9c:	f891 f03c 	pld	[r1, #60]	@ 0x3c
+ 2023aa0:	f891 f05c 	pld	[r1, #92]	@ 0x5c
+ 2023aa4:	f891 f07c 	pld	[r1, #124]	@ 0x7c
+ 2023aa8:	c9f0      	ldmia	r1!, {r4, r5, r6, r7}
+ 2023aaa:	ea4f 631e 	mov.w	r3, lr, lsr #24
+ 2023aae:	3a20      	subs	r2, #32
+ 2023ab0:	e8b1 5300 	ldmia.w	r1!, {r8, r9, ip, lr}
+ 2023ab4:	ea43 2304 	orr.w	r3, r3, r4, lsl #8
+ 2023ab8:	ea4f 6414 	mov.w	r4, r4, lsr #24
+ 2023abc:	ea44 2405 	orr.w	r4, r4, r5, lsl #8
+ 2023ac0:	ea4f 6515 	mov.w	r5, r5, lsr #24
+ 2023ac4:	ea45 2506 	orr.w	r5, r5, r6, lsl #8
+ 2023ac8:	ea4f 6616 	mov.w	r6, r6, lsr #24
+ 2023acc:	ea46 2607 	orr.w	r6, r6, r7, lsl #8
+ 2023ad0:	ea4f 6717 	mov.w	r7, r7, lsr #24
+ 2023ad4:	ea47 2708 	orr.w	r7, r7, r8, lsl #8
+ 2023ad8:	ea4f 6818 	mov.w	r8, r8, lsr #24
+ 2023adc:	ea48 2809 	orr.w	r8, r8, r9, lsl #8
+ 2023ae0:	ea4f 6919 	mov.w	r9, r9, lsr #24
+ 2023ae4:	ea49 290c 	orr.w	r9, r9, ip, lsl #8
+ 2023ae8:	ea4f 6c1c 	mov.w	ip, ip, lsr #24
+ 2023aec:	ea4c 2c0e 	orr.w	ip, ip, lr, lsl #8
+ 2023af0:	e8a0 13f8 	stmia.w	r0!, {r3, r4, r5, r6, r7, r8, r9, ip}
+ 2023af4:	dad6      	bge.n	2023aa4 <memcpy+0x264>
+ 2023af6:	f112 0f60 	cmn.w	r2, #96	@ 0x60
+ 2023afa:	dad5      	bge.n	2023aa8 <memcpy+0x268>
+ 2023afc:	e8bd 03e0 	ldmia.w	sp!, {r5, r6, r7, r8, r9}
+ 2023b00:	f012 0c1c 	ands.w	ip, r2, #28
+ 2023b04:	d00a      	beq.n	2023b1c <memcpy+0x2dc>
+ 2023b06:	ea4f 631e 	mov.w	r3, lr, lsr #24
+ 2023b0a:	f851 eb04 	ldr.w	lr, [r1], #4
+ 2023b0e:	f1bc 0c04 	subs.w	ip, ip, #4
+ 2023b12:	ea43 230e 	orr.w	r3, r3, lr, lsl #8
+ 2023b16:	f840 3b04 	str.w	r3, [r0], #4
+ 2023b1a:	dcf4      	bgt.n	2023b06 <memcpy+0x2c6>
+ 2023b1c:	f1a1 0101 	sub.w	r1, r1, #1
+ 2023b20:	e6e1      	b.n	20238e6 <memcpy+0xa6>
+ 2023b22:	bf00      	nop
+
+02023b24 <default_serial_console>:
+ 2023b24:	4800      	ldr	r0, [pc, #0]	@ (2023b28 <default_serial_console+0x4>)
+ 2023b26:	4770      	bx	lr
+ 2023b28:	02025ca0 	.word	0x02025ca0
+
+02023b2c <spl_perform_fixups>:
+ 2023b2c:	4770      	bx	lr
+
+02023b2e <spl_board_loader_name>:
+ 2023b2e:	2000      	movs	r0, #0
+ 2023b30:	4770      	bx	lr
+
+02023b32 <spl_board_prepare_for_boot>:
+ 2023b32:	4770      	bx	lr
+
+02023b34 <jump_to_image>:
+ 2023b34:	b508      	push	{r3, lr}
+ 2023b36:	68c3      	ldr	r3, [r0, #12]
+ 2023b38:	4798      	blx	r3
+	...
+
+02023b3c <spl_set_bd>:
+ 2023b3c:	f8d9 2000 	ldr.w	r2, [r9]
+ 2023b40:	b912      	cbnz	r2, 2023b48 <spl_set_bd+0xc>
+ 2023b42:	4a02      	ldr	r2, [pc, #8]	@ (2023b4c <spl_set_bd+0x10>)
+ 2023b44:	f8c9 2000 	str.w	r2, [r9]
+ 2023b48:	4770      	bx	lr
+ 2023b4a:	bf00      	nop
+ 2023b4c:	02025cd0 	.word	0x02025cd0
+
+02023b50 <spl_init>:
+ 2023b50:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 2023b54:	f413 4100 	ands.w	r1, r3, #32768	@ 0x8000
+ 2023b58:	bf08      	it	eq
+ 2023b5a:	f44f 6080 	moveq.w	r0, #1024	@ 0x400
+ 2023b5e:	f443 6380 	orr.w	r3, r3, #1024	@ 0x400
+ 2023b62:	bf08      	it	eq
+ 2023b64:	e9c9 0126 	strdeq	r0, r1, [r9, #152]	@ 0x98
+ 2023b68:	f8c9 3018 	str.w	r3, [r9, #24]
+ 2023b6c:	2000      	movs	r0, #0
+ 2023b6e:	4770      	bx	lr
+
+02023b70 <board_boot_order>:
+ 2023b70:	b510      	push	{r4, lr}
+ 2023b72:	4604      	mov	r4, r0
+ 2023b74:	f7ff fd86 	bl	2023684 <spl_boot_device>
+ 2023b78:	6020      	str	r0, [r4, #0]
+ 2023b7a:	bd10      	pop	{r4, pc}
+
+02023b7c <spl_check_board_image>:
+ 2023b7c:	2000      	movs	r0, #0
+ 2023b7e:	4770      	bx	lr
+
+02023b80 <board_init_r>:
+ 2023b80:	e92d 4880 	stmdb	sp!, {r7, fp, lr}
+ 2023b84:	4d3e      	ldr	r5, [pc, #248]	@ (2023c80 <board_init_r+0x100>)
+ 2023b86:	b095      	sub	sp, #84	@ 0x54
+ 2023b88:	ac05      	add	r4, sp, #20
+ 2023b8a:	cd0f      	ldmia	r5!, {r0, r1, r2, r3}
+ 2023b8c:	c40f      	stmia	r4!, {r0, r1, r2, r3}
+ 2023b8e:	682b      	ldr	r3, [r5, #0]
+ 2023b90:	f44f 1180 	mov.w	r1, #1048576	@ 0x100000
+ 2023b94:	6023      	str	r3, [r4, #0]
+ 2023b96:	2000      	movs	r0, #0
+ 2023b98:	f7ff ffd0 	bl	2023b3c <spl_set_bd>
+ 2023b9c:	f000 f8e8 	bl	2023d70 <mem_malloc_init>
+ 2023ba0:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 2023ba4:	f10d 0a14 	add.w	sl, sp, #20
+ 2023ba8:	f443 7100 	orr.w	r1, r3, #512	@ 0x200
+ 2023bac:	f413 6f80 	tst.w	r3, #1024	@ 0x400
+ 2023bb0:	f8c9 1018 	str.w	r1, [r9, #24]
+ 2023bb4:	d104      	bne.n	2023bc0 <board_init_r+0x40>
+ 2023bb6:	f7ff ffcb 	bl	2023b50 <spl_init>
+ 2023bba:	b108      	cbz	r0, 2023bc0 <board_init_r+0x40>
+ 2023bbc:	f000 fce8 	bl	2024590 <hang>
+ 2023bc0:	f000 fd34 	bl	202462c <timer_init>
+ 2023bc4:	2228      	movs	r2, #40	@ 0x28
+ 2023bc6:	2100      	movs	r1, #0
+ 2023bc8:	eb0d 0002 	add.w	r0, sp, r2
+ 2023bcc:	f8df 80b4 	ldr.w	r8, [pc, #180]	@ 2023c84 <board_init_r+0x104>
+ 2023bd0:	f7ff fde6 	bl	20237a0 <memset>
+ 2023bd4:	4650      	mov	r0, sl
+ 2023bd6:	f8cd 8038 	str.w	r8, [sp, #56]	@ 0x38
+ 2023bda:	4c2b      	ldr	r4, [pc, #172]	@ (2023c88 <board_init_r+0x108>)
+ 2023bdc:	f7ff ffc8 	bl	2023b70 <board_boot_order>
+ 2023be0:	4b2a      	ldr	r3, [pc, #168]	@ (2023c8c <board_init_r+0x10c>)
+ 2023be2:	2600      	movs	r6, #0
+ 2023be4:	1ae3      	subs	r3, r4, r3
+ 2023be6:	f06f 0412 	mvn.w	r4, #18
+ 2023bea:	9301      	str	r3, [sp, #4]
+ 2023bec:	4f28      	ldr	r7, [pc, #160]	@ (2023c90 <board_init_r+0x110>)
+ 2023bee:	f85a 5026 	ldr.w	r5, [sl, r6, lsl #2]
+ 2023bf2:	4545      	cmp	r5, r8
+ 2023bf4:	d039      	beq.n	2023c6a <board_init_r+0xea>
+ 2023bf6:	46bb      	mov	fp, r7
+ 2023bf8:	e030      	b.n	2023c5c <board_init_r+0xdc>
+ 2023bfa:	f1bb 0f00 	cmp.w	fp, #0
+ 2023bfe:	d028      	beq.n	2023c52 <board_init_r+0xd2>
+ 2023c00:	f8db 2004 	ldr.w	r2, [fp, #4]
+ 2023c04:	42aa      	cmp	r2, r5
+ 2023c06:	d127      	bne.n	2023c58 <board_init_r+0xd8>
+ 2023c08:	4628      	mov	r0, r5
+ 2023c0a:	f7ff ff90 	bl	2023b2e <spl_board_loader_name>
+ 2023c0e:	4601      	mov	r1, r0
+ 2023c10:	b908      	cbnz	r0, 2023c16 <board_init_r+0x96>
+ 2023c12:	f8db 1000 	ldr.w	r1, [fp]
+ 2023c16:	481f      	ldr	r0, [pc, #124]	@ (2023c94 <board_init_r+0x114>)
+ 2023c18:	f000 fe5e 	bl	20248d8 <printf>
+ 2023c1c:	f8db 2004 	ldr.w	r2, [fp, #4]
+ 2023c20:	a903      	add	r1, sp, #12
+ 2023c22:	9203      	str	r2, [sp, #12]
+ 2023c24:	2200      	movs	r2, #0
+ 2023c26:	9204      	str	r2, [sp, #16]
+ 2023c28:	f8db 2008 	ldr.w	r2, [fp, #8]
+ 2023c2c:	a80a      	add	r0, sp, #40	@ 0x28
+ 2023c2e:	4790      	blx	r2
+ 2023c30:	4604      	mov	r4, r0
+ 2023c32:	bb00      	cbnz	r0, 2023c76 <board_init_r+0xf6>
+ 2023c34:	a903      	add	r1, sp, #12
+ 2023c36:	a80a      	add	r0, sp, #40	@ 0x28
+ 2023c38:	f7ff ffa0 	bl	2023b7c <spl_check_board_image>
+ 2023c3c:	4604      	mov	r4, r0
+ 2023c3e:	b9d0      	cbnz	r0, 2023c76 <board_init_r+0xf6>
+ 2023c40:	950e      	str	r5, [sp, #56]	@ 0x38
+ 2023c42:	a80a      	add	r0, sp, #40	@ 0x28
+ 2023c44:	f7ff ff72 	bl	2023b2c <spl_perform_fixups>
+ 2023c48:	f7ff ff73 	bl	2023b32 <spl_board_prepare_for_boot>
+ 2023c4c:	a80a      	add	r0, sp, #40	@ 0x28
+ 2023c4e:	f7ff ff71 	bl	2023b34 <jump_to_image>
+ 2023c52:	4811      	ldr	r0, [pc, #68]	@ (2023c98 <board_init_r+0x118>)
+ 2023c54:	f000 f858 	bl	2023d08 <puts>
+ 2023c58:	f10b 0b0c 	add.w	fp, fp, #12
+ 2023c5c:	9b01      	ldr	r3, [sp, #4]
+ 2023c5e:	18fa      	adds	r2, r7, r3
+ 2023c60:	4593      	cmp	fp, r2
+ 2023c62:	d1ca      	bne.n	2023bfa <board_init_r+0x7a>
+ 2023c64:	3601      	adds	r6, #1
+ 2023c66:	2e05      	cmp	r6, #5
+ 2023c68:	d1c1      	bne.n	2023bee <board_init_r+0x6e>
+ 2023c6a:	2c00      	cmp	r4, #0
+ 2023c6c:	d0e9      	beq.n	2023c42 <board_init_r+0xc2>
+ 2023c6e:	480b      	ldr	r0, [pc, #44]	@ (2023c9c <board_init_r+0x11c>)
+ 2023c70:	f000 f84a 	bl	2023d08 <puts>
+ 2023c74:	e7a2      	b.n	2023bbc <board_init_r+0x3c>
+ 2023c76:	4621      	mov	r1, r4
+ 2023c78:	4809      	ldr	r0, [pc, #36]	@ (2023ca0 <board_init_r+0x120>)
+ 2023c7a:	f000 fe2d 	bl	20248d8 <printf>
+ 2023c7e:	e7eb      	b.n	2023c58 <board_init_r+0xd8>
+ 2023c80:	020254ec 	.word	0x020254ec
+ 2023c84:	deadbeef 	.word	0xdeadbeef
+ 2023c88:	02026164 	.word	0x02026164
+ 2023c8c:	02026164 	.word	0x02026164
+ 2023c90:	02026164 	.word	0x02026164
+ 2023c94:	02025924 	.word	0x02025924
+ 2023c98:	0202593c 	.word	0x0202593c
+ 2023c9c:	02025966 	.word	0x02025966
+ 2023ca0:	0202595b 	.word	0x0202595b
+
+02023ca4 <spl_relocate_stack_gd>:
+ 2023ca4:	2000      	movs	r0, #0
+ 2023ca6:	4770      	bx	lr
+
+02023ca8 <board_init_f_alloc_reserve>:
+ 2023ca8:	f5a0 6094 	sub.w	r0, r0, #1184	@ 0x4a0
+ 2023cac:	f020 000f 	bic.w	r0, r0, #15
+ 2023cb0:	4770      	bx	lr
+
+02023cb2 <board_init_f_init_reserve>:
+ 2023cb2:	b510      	push	{r4, lr}
+ 2023cb4:	22a0      	movs	r2, #160	@ 0xa0
+ 2023cb6:	4604      	mov	r4, r0
+ 2023cb8:	2100      	movs	r1, #0
+ 2023cba:	f7ff fd71 	bl	20237a0 <memset>
+ 2023cbe:	34a0      	adds	r4, #160	@ 0xa0
+ 2023cc0:	f8c9 4094 	str.w	r4, [r9, #148]	@ 0x94
+ 2023cc4:	bd10      	pop	{r4, pc}
+	...
+
+02023cc8 <console_puts_select.part.0>:
+ 2023cc8:	4b02      	ldr	r3, [pc, #8]	@ (2023cd4 <console_puts_select.part.0+0xc>)
+ 2023cca:	f853 0020 	ldr.w	r0, [r3, r0, lsl #2]
+ 2023cce:	6b43      	ldr	r3, [r0, #52]	@ 0x34
+ 2023cd0:	4718      	bx	r3
+ 2023cd2:	bf00      	nop
+ 2023cd4:	020261a4 	.word	0x020261a4
+
+02023cd8 <putc>:
+ 2023cd8:	4601      	mov	r1, r0
+ 2023cda:	f1b9 0f00 	cmp.w	r9, #0
+ 2023cde:	d00f      	beq.n	2023d00 <putc+0x28>
+ 2023ce0:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 2023ce4:	05da      	lsls	r2, r3, #23
+ 2023ce6:	d401      	bmi.n	2023cec <putc+0x14>
+ 2023ce8:	f001 bad2 	b.w	2025290 <printch>
+ 2023cec:	011a      	lsls	r2, r3, #4
+ 2023cee:	d507      	bpl.n	2023d00 <putc+0x28>
+ 2023cf0:	079b      	lsls	r3, r3, #30
+ 2023cf2:	d503      	bpl.n	2023cfc <putc+0x24>
+ 2023cf4:	4b03      	ldr	r3, [pc, #12]	@ (2023d04 <putc+0x2c>)
+ 2023cf6:	6858      	ldr	r0, [r3, #4]
+ 2023cf8:	6b03      	ldr	r3, [r0, #48]	@ 0x30
+ 2023cfa:	4718      	bx	r3
+ 2023cfc:	f001 bab6 	b.w	202526c <serial_putc>
+ 2023d00:	4770      	bx	lr
+ 2023d02:	bf00      	nop
+ 2023d04:	020261a4 	.word	0x020261a4
+
+02023d08 <puts>:
+ 2023d08:	4601      	mov	r1, r0
+ 2023d0a:	f1b9 0f00 	cmp.w	r9, #0
+ 2023d0e:	d00e      	beq.n	2023d2e <puts+0x26>
+ 2023d10:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 2023d14:	05da      	lsls	r2, r3, #23
+ 2023d16:	d401      	bmi.n	2023d1c <puts+0x14>
+ 2023d18:	f001 bad5 	b.w	20252c6 <printascii>
+ 2023d1c:	011a      	lsls	r2, r3, #4
+ 2023d1e:	d506      	bpl.n	2023d2e <puts+0x26>
+ 2023d20:	079b      	lsls	r3, r3, #30
+ 2023d22:	d502      	bpl.n	2023d2a <puts+0x22>
+ 2023d24:	2001      	movs	r0, #1
+ 2023d26:	f7ff bfcf 	b.w	2023cc8 <console_puts_select.part.0>
+ 2023d2a:	f001 baa8 	b.w	202527e <serial_puts>
+ 2023d2e:	4770      	bx	lr
+
+02023d30 <sbrk>:
+ 2023d30:	b570      	push	{r4, r5, r6, lr}
+ 2023d32:	4e0c      	ldr	r6, [pc, #48]	@ (2023d64 <sbrk+0x34>)
+ 2023d34:	4b0c      	ldr	r3, [pc, #48]	@ (2023d68 <sbrk+0x38>)
+ 2023d36:	6834      	ldr	r4, [r6, #0]
+ 2023d38:	681b      	ldr	r3, [r3, #0]
+ 2023d3a:	1905      	adds	r5, r0, r4
+ 2023d3c:	42ab      	cmp	r3, r5
+ 2023d3e:	d80d      	bhi.n	2023d5c <sbrk+0x2c>
+ 2023d40:	4b0a      	ldr	r3, [pc, #40]	@ (2023d6c <sbrk+0x3c>)
+ 2023d42:	681b      	ldr	r3, [r3, #0]
+ 2023d44:	42ab      	cmp	r3, r5
+ 2023d46:	d309      	bcc.n	2023d5c <sbrk+0x2c>
+ 2023d48:	2800      	cmp	r0, #0
+ 2023d4a:	da04      	bge.n	2023d56 <sbrk+0x26>
+ 2023d4c:	4242      	negs	r2, r0
+ 2023d4e:	2100      	movs	r1, #0
+ 2023d50:	4628      	mov	r0, r5
+ 2023d52:	f7ff fd25 	bl	20237a0 <memset>
+ 2023d56:	4620      	mov	r0, r4
+ 2023d58:	6035      	str	r5, [r6, #0]
+ 2023d5a:	bd70      	pop	{r4, r5, r6, pc}
+ 2023d5c:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+ 2023d60:	e7fb      	b.n	2023d5a <sbrk+0x2a>
+ 2023d62:	bf00      	nop
+ 2023d64:	02026198 	.word	0x02026198
+ 2023d68:	020261a0 	.word	0x020261a0
+ 2023d6c:	0202619c 	.word	0x0202619c
+
+02023d70 <mem_malloc_init>:
+ 2023d70:	460a      	mov	r2, r1
+ 2023d72:	4906      	ldr	r1, [pc, #24]	@ (2023d8c <mem_malloc_init+0x1c>)
+ 2023d74:	b410      	push	{r4}
+ 2023d76:	6008      	str	r0, [r1, #0]
+ 2023d78:	4905      	ldr	r1, [pc, #20]	@ (2023d90 <mem_malloc_init+0x20>)
+ 2023d7a:	1884      	adds	r4, r0, r2
+ 2023d7c:	600c      	str	r4, [r1, #0]
+ 2023d7e:	4905      	ldr	r1, [pc, #20]	@ (2023d94 <mem_malloc_init+0x24>)
+ 2023d80:	6008      	str	r0, [r1, #0]
+ 2023d82:	bc10      	pop	{r4}
+ 2023d84:	2100      	movs	r1, #0
+ 2023d86:	f7ff bd0b 	b.w	20237a0 <memset>
+ 2023d8a:	bf00      	nop
+ 2023d8c:	020261a0 	.word	0x020261a0
+ 2023d90:	0202619c 	.word	0x0202619c
+ 2023d94:	02026198 	.word	0x02026198
+
+02023d98 <malloc_trim>:
+ 2023d98:	b570      	push	{r4, r5, r6, lr}
+ 2023d9a:	4e1b      	ldr	r6, [pc, #108]	@ (2023e08 <malloc_trim+0x70>)
+ 2023d9c:	68b3      	ldr	r3, [r6, #8]
+ 2023d9e:	685d      	ldr	r5, [r3, #4]
+ 2023da0:	f025 0503 	bic.w	r5, r5, #3
+ 2023da4:	f605 74ef 	addw	r4, r5, #4079	@ 0xfef
+ 2023da8:	1a24      	subs	r4, r4, r0
+ 2023daa:	f36f 040b 	bfc	r4, #0, #12
+ 2023dae:	f5a4 5480 	sub.w	r4, r4, #4096	@ 0x1000
+ 2023db2:	f5b4 5f80 	cmp.w	r4, #4096	@ 0x1000
+ 2023db6:	db1a      	blt.n	2023dee <malloc_trim+0x56>
+ 2023db8:	2000      	movs	r0, #0
+ 2023dba:	f7ff ffb9 	bl	2023d30 <sbrk>
+ 2023dbe:	68b3      	ldr	r3, [r6, #8]
+ 2023dc0:	442b      	add	r3, r5
+ 2023dc2:	4298      	cmp	r0, r3
+ 2023dc4:	d113      	bne.n	2023dee <malloc_trim+0x56>
+ 2023dc6:	4260      	negs	r0, r4
+ 2023dc8:	f7ff ffb2 	bl	2023d30 <sbrk>
+ 2023dcc:	3001      	adds	r0, #1
+ 2023dce:	d110      	bne.n	2023df2 <malloc_trim+0x5a>
+ 2023dd0:	2000      	movs	r0, #0
+ 2023dd2:	f7ff ffad 	bl	2023d30 <sbrk>
+ 2023dd6:	68b2      	ldr	r2, [r6, #8]
+ 2023dd8:	1a83      	subs	r3, r0, r2
+ 2023dda:	2b0f      	cmp	r3, #15
+ 2023ddc:	dd07      	ble.n	2023dee <malloc_trim+0x56>
+ 2023dde:	490b      	ldr	r1, [pc, #44]	@ (2023e0c <malloc_trim+0x74>)
+ 2023de0:	f043 0301 	orr.w	r3, r3, #1
+ 2023de4:	6809      	ldr	r1, [r1, #0]
+ 2023de6:	6053      	str	r3, [r2, #4]
+ 2023de8:	1a40      	subs	r0, r0, r1
+ 2023dea:	4909      	ldr	r1, [pc, #36]	@ (2023e10 <malloc_trim+0x78>)
+ 2023dec:	6008      	str	r0, [r1, #0]
+ 2023dee:	2000      	movs	r0, #0
+ 2023df0:	bd70      	pop	{r4, r5, r6, pc}
+ 2023df2:	68b3      	ldr	r3, [r6, #8]
+ 2023df4:	4a06      	ldr	r2, [pc, #24]	@ (2023e10 <malloc_trim+0x78>)
+ 2023df6:	1b2d      	subs	r5, r5, r4
+ 2023df8:	f045 0501 	orr.w	r5, r5, #1
+ 2023dfc:	605d      	str	r5, [r3, #4]
+ 2023dfe:	6813      	ldr	r3, [r2, #0]
+ 2023e00:	2001      	movs	r0, #1
+ 2023e02:	1b1b      	subs	r3, r3, r4
+ 2023e04:	6013      	str	r3, [r2, #0]
+ 2023e06:	e7f3      	b.n	2023df0 <malloc_trim+0x58>
+ 2023e08:	02025d2c 	.word	0x02025d2c
+ 2023e0c:	02025d24 	.word	0x02025d24
+ 2023e10:	02026164 	.word	0x02026164
+
+02023e14 <free>:
+ 2023e14:	b4f0      	push	{r4, r5, r6, r7}
+ 2023e16:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 2023e1a:	059c      	lsls	r4, r3, #22
+ 2023e1c:	d560      	bpl.n	2023ee0 <free+0xcc>
+ 2023e1e:	2800      	cmp	r0, #0
+ 2023e20:	d05e      	beq.n	2023ee0 <free+0xcc>
+ 2023e22:	f850 2c04 	ldr.w	r2, [r0, #-4]
+ 2023e26:	4c50      	ldr	r4, [pc, #320]	@ (2023f68 <free+0x154>)
+ 2023e28:	f022 0101 	bic.w	r1, r2, #1
+ 2023e2c:	f1a0 0308 	sub.w	r3, r0, #8
+ 2023e30:	185e      	adds	r6, r3, r1
+ 2023e32:	68a7      	ldr	r7, [r4, #8]
+ 2023e34:	6875      	ldr	r5, [r6, #4]
+ 2023e36:	42be      	cmp	r6, r7
+ 2023e38:	f025 0503 	bic.w	r5, r5, #3
+ 2023e3c:	f002 0201 	and.w	r2, r2, #1
+ 2023e40:	d116      	bne.n	2023e70 <free+0x5c>
+ 2023e42:	440d      	add	r5, r1
+ 2023e44:	b93a      	cbnz	r2, 2023e56 <free+0x42>
+ 2023e46:	f850 2c08 	ldr.w	r2, [r0, #-8]
+ 2023e4a:	1a9b      	subs	r3, r3, r2
+ 2023e4c:	6899      	ldr	r1, [r3, #8]
+ 2023e4e:	4415      	add	r5, r2
+ 2023e50:	68da      	ldr	r2, [r3, #12]
+ 2023e52:	60ca      	str	r2, [r1, #12]
+ 2023e54:	6091      	str	r1, [r2, #8]
+ 2023e56:	f045 0201 	orr.w	r2, r5, #1
+ 2023e5a:	605a      	str	r2, [r3, #4]
+ 2023e5c:	60a3      	str	r3, [r4, #8]
+ 2023e5e:	4b43      	ldr	r3, [pc, #268]	@ (2023f6c <free+0x158>)
+ 2023e60:	681b      	ldr	r3, [r3, #0]
+ 2023e62:	429d      	cmp	r5, r3
+ 2023e64:	d33c      	bcc.n	2023ee0 <free+0xcc>
+ 2023e66:	bcf0      	pop	{r4, r5, r6, r7}
+ 2023e68:	4b41      	ldr	r3, [pc, #260]	@ (2023f70 <free+0x15c>)
+ 2023e6a:	6818      	ldr	r0, [r3, #0]
+ 2023e6c:	f7ff bf94 	b.w	2023d98 <malloc_trim>
+ 2023e70:	6075      	str	r5, [r6, #4]
+ 2023e72:	2a00      	cmp	r2, #0
+ 2023e74:	d136      	bne.n	2023ee4 <free+0xd0>
+ 2023e76:	f850 0c08 	ldr.w	r0, [r0, #-8]
+ 2023e7a:	f104 0708 	add.w	r7, r4, #8
+ 2023e7e:	1a1b      	subs	r3, r3, r0
+ 2023e80:	4401      	add	r1, r0
+ 2023e82:	6898      	ldr	r0, [r3, #8]
+ 2023e84:	42b8      	cmp	r0, r7
+ 2023e86:	d02f      	beq.n	2023ee8 <free+0xd4>
+ 2023e88:	68df      	ldr	r7, [r3, #12]
+ 2023e8a:	60c7      	str	r7, [r0, #12]
+ 2023e8c:	60b8      	str	r0, [r7, #8]
+ 2023e8e:	1970      	adds	r0, r6, r5
+ 2023e90:	6840      	ldr	r0, [r0, #4]
+ 2023e92:	07c0      	lsls	r0, r0, #31
+ 2023e94:	d40a      	bmi.n	2023eac <free+0x98>
+ 2023e96:	68b0      	ldr	r0, [r6, #8]
+ 2023e98:	4429      	add	r1, r5
+ 2023e9a:	bb3a      	cbnz	r2, 2023eec <free+0xd8>
+ 2023e9c:	4d35      	ldr	r5, [pc, #212]	@ (2023f74 <free+0x160>)
+ 2023e9e:	42a8      	cmp	r0, r5
+ 2023ea0:	d124      	bne.n	2023eec <free+0xd8>
+ 2023ea2:	2201      	movs	r2, #1
+ 2023ea4:	6163      	str	r3, [r4, #20]
+ 2023ea6:	6123      	str	r3, [r4, #16]
+ 2023ea8:	60d8      	str	r0, [r3, #12]
+ 2023eaa:	6098      	str	r0, [r3, #8]
+ 2023eac:	f041 0001 	orr.w	r0, r1, #1
+ 2023eb0:	6058      	str	r0, [r3, #4]
+ 2023eb2:	5059      	str	r1, [r3, r1]
+ 2023eb4:	b9a2      	cbnz	r2, 2023ee0 <free+0xcc>
+ 2023eb6:	f5b1 7f00 	cmp.w	r1, #512	@ 0x200
+ 2023eba:	d21b      	bcs.n	2023ef4 <free+0xe0>
+ 2023ebc:	0948      	lsrs	r0, r1, #5
+ 2023ebe:	08ca      	lsrs	r2, r1, #3
+ 2023ec0:	2101      	movs	r1, #1
+ 2023ec2:	4081      	lsls	r1, r0
+ 2023ec4:	6860      	ldr	r0, [r4, #4]
+ 2023ec6:	3201      	adds	r2, #1
+ 2023ec8:	4308      	orrs	r0, r1
+ 2023eca:	6060      	str	r0, [r4, #4]
+ 2023ecc:	f854 0032 	ldr.w	r0, [r4, r2, lsl #3]
+ 2023ed0:	eb04 01c2 	add.w	r1, r4, r2, lsl #3
+ 2023ed4:	3908      	subs	r1, #8
+ 2023ed6:	60d9      	str	r1, [r3, #12]
+ 2023ed8:	6098      	str	r0, [r3, #8]
+ 2023eda:	f844 3032 	str.w	r3, [r4, r2, lsl #3]
+ 2023ede:	60c3      	str	r3, [r0, #12]
+ 2023ee0:	bcf0      	pop	{r4, r5, r6, r7}
+ 2023ee2:	4770      	bx	lr
+ 2023ee4:	2200      	movs	r2, #0
+ 2023ee6:	e7d2      	b.n	2023e8e <free+0x7a>
+ 2023ee8:	2201      	movs	r2, #1
+ 2023eea:	e7d0      	b.n	2023e8e <free+0x7a>
+ 2023eec:	68f5      	ldr	r5, [r6, #12]
+ 2023eee:	60c5      	str	r5, [r0, #12]
+ 2023ef0:	60a8      	str	r0, [r5, #8]
+ 2023ef2:	e7db      	b.n	2023eac <free+0x98>
+ 2023ef4:	f5b1 6f20 	cmp.w	r1, #2560	@ 0xa00
+ 2023ef8:	ea4f 2251 	mov.w	r2, r1, lsr #9
+ 2023efc:	d212      	bcs.n	2023f24 <free+0x110>
+ 2023efe:	098a      	lsrs	r2, r1, #6
+ 2023f00:	3238      	adds	r2, #56	@ 0x38
+ 2023f02:	1c50      	adds	r0, r2, #1
+ 2023f04:	f854 0030 	ldr.w	r0, [r4, r0, lsl #3]
+ 2023f08:	eb04 05c2 	add.w	r5, r4, r2, lsl #3
+ 2023f0c:	4285      	cmp	r5, r0
+ 2023f0e:	d123      	bne.n	2023f58 <free+0x144>
+ 2023f10:	2101      	movs	r1, #1
+ 2023f12:	1092      	asrs	r2, r2, #2
+ 2023f14:	4091      	lsls	r1, r2
+ 2023f16:	6862      	ldr	r2, [r4, #4]
+ 2023f18:	430a      	orrs	r2, r1
+ 2023f1a:	6062      	str	r2, [r4, #4]
+ 2023f1c:	60dd      	str	r5, [r3, #12]
+ 2023f1e:	6098      	str	r0, [r3, #8]
+ 2023f20:	60ab      	str	r3, [r5, #8]
+ 2023f22:	e7dc      	b.n	2023ede <free+0xca>
+ 2023f24:	2a14      	cmp	r2, #20
+ 2023f26:	d801      	bhi.n	2023f2c <free+0x118>
+ 2023f28:	325b      	adds	r2, #91	@ 0x5b
+ 2023f2a:	e7ea      	b.n	2023f02 <free+0xee>
+ 2023f2c:	2a54      	cmp	r2, #84	@ 0x54
+ 2023f2e:	d802      	bhi.n	2023f36 <free+0x122>
+ 2023f30:	0b0a      	lsrs	r2, r1, #12
+ 2023f32:	326e      	adds	r2, #110	@ 0x6e
+ 2023f34:	e7e5      	b.n	2023f02 <free+0xee>
+ 2023f36:	f5b2 7faa 	cmp.w	r2, #340	@ 0x154
+ 2023f3a:	d802      	bhi.n	2023f42 <free+0x12e>
+ 2023f3c:	0bca      	lsrs	r2, r1, #15
+ 2023f3e:	3277      	adds	r2, #119	@ 0x77
+ 2023f40:	e7df      	b.n	2023f02 <free+0xee>
+ 2023f42:	f240 5054 	movw	r0, #1364	@ 0x554
+ 2023f46:	4282      	cmp	r2, r0
+ 2023f48:	bf96      	itet	ls
+ 2023f4a:	0c8a      	lsrls	r2, r1, #18
+ 2023f4c:	227e      	movhi	r2, #126	@ 0x7e
+ 2023f4e:	327c      	addls	r2, #124	@ 0x7c
+ 2023f50:	e7d7      	b.n	2023f02 <free+0xee>
+ 2023f52:	6880      	ldr	r0, [r0, #8]
+ 2023f54:	4285      	cmp	r5, r0
+ 2023f56:	d004      	beq.n	2023f62 <free+0x14e>
+ 2023f58:	6842      	ldr	r2, [r0, #4]
+ 2023f5a:	f022 0203 	bic.w	r2, r2, #3
+ 2023f5e:	4291      	cmp	r1, r2
+ 2023f60:	d3f7      	bcc.n	2023f52 <free+0x13e>
+ 2023f62:	68c5      	ldr	r5, [r0, #12]
+ 2023f64:	e7da      	b.n	2023f1c <free+0x108>
+ 2023f66:	bf00      	nop
+ 2023f68:	02025d2c 	.word	0x02025d2c
+ 2023f6c:	02025d28 	.word	0x02025d28
+ 2023f70:	02026194 	.word	0x02026194
+ 2023f74:	02025d34 	.word	0x02025d34
+
+02023f78 <malloc>:
+ 2023f78:	e92d 4df3 	stmdb	sp!, {r0, r1, r4, r5, r6, r7, r8, sl, fp, lr}
+ 2023f7c:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 2023f80:	4604      	mov	r4, r0
+ 2023f82:	059f      	lsls	r7, r3, #22
+ 2023f84:	d404      	bmi.n	2023f90 <malloc+0x18>
+ 2023f86:	b002      	add	sp, #8
+ 2023f88:	e8bd 4df0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, fp, lr}
+ 2023f8c:	f000 baaa 	b.w	20244e4 <malloc_simple>
+ 2023f90:	4ba6      	ldr	r3, [pc, #664]	@ (202422c <malloc+0x2b4>)
+ 2023f92:	4aa7      	ldr	r2, [pc, #668]	@ (2024230 <malloc+0x2b8>)
+ 2023f94:	681b      	ldr	r3, [r3, #0]
+ 2023f96:	6812      	ldr	r2, [r2, #0]
+ 2023f98:	4313      	orrs	r3, r2
+ 2023f9a:	d103      	bne.n	2023fa4 <malloc+0x2c>
+ 2023f9c:	2000      	movs	r0, #0
+ 2023f9e:	b002      	add	sp, #8
+ 2023fa0:	e8bd 8df0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, fp, pc}
+ 2023fa4:	4ba3      	ldr	r3, [pc, #652]	@ (2024234 <malloc+0x2bc>)
+ 2023fa6:	4298      	cmp	r0, r3
+ 2023fa8:	d8f8      	bhi.n	2023f9c <malloc+0x24>
+ 2023faa:	340b      	adds	r4, #11
+ 2023fac:	2c16      	cmp	r4, #22
+ 2023fae:	4da2      	ldr	r5, [pc, #648]	@ (2024238 <malloc+0x2c0>)
+ 2023fb0:	d91f      	bls.n	2023ff2 <malloc+0x7a>
+ 2023fb2:	f024 0407 	bic.w	r4, r4, #7
+ 2023fb6:	f5b4 7ffc 	cmp.w	r4, #504	@ 0x1f8
+ 2023fba:	d234      	bcs.n	2024026 <malloc+0xae>
+ 2023fbc:	f104 0208 	add.w	r2, r4, #8
+ 2023fc0:	442a      	add	r2, r5
+ 2023fc2:	6850      	ldr	r0, [r2, #4]
+ 2023fc4:	f1a2 0108 	sub.w	r1, r2, #8
+ 2023fc8:	4288      	cmp	r0, r1
+ 2023fca:	ea4f 03d4 	mov.w	r3, r4, lsr #3
+ 2023fce:	d102      	bne.n	2023fd6 <malloc+0x5e>
+ 2023fd0:	68d0      	ldr	r0, [r2, #12]
+ 2023fd2:	4282      	cmp	r2, r0
+ 2023fd4:	d00f      	beq.n	2023ff6 <malloc+0x7e>
+ 2023fd6:	6843      	ldr	r3, [r0, #4]
+ 2023fd8:	68c2      	ldr	r2, [r0, #12]
+ 2023fda:	6881      	ldr	r1, [r0, #8]
+ 2023fdc:	f023 0303 	bic.w	r3, r3, #3
+ 2023fe0:	60ca      	str	r2, [r1, #12]
+ 2023fe2:	4403      	add	r3, r0
+ 2023fe4:	6091      	str	r1, [r2, #8]
+ 2023fe6:	685a      	ldr	r2, [r3, #4]
+ 2023fe8:	f042 0201 	orr.w	r2, r2, #1
+ 2023fec:	605a      	str	r2, [r3, #4]
+ 2023fee:	3008      	adds	r0, #8
+ 2023ff0:	e7d5      	b.n	2023f9e <malloc+0x26>
+ 2023ff2:	2410      	movs	r4, #16
+ 2023ff4:	e7e2      	b.n	2023fbc <malloc+0x44>
+ 2023ff6:	3302      	adds	r3, #2
+ 2023ff8:	6928      	ldr	r0, [r5, #16]
+ 2023ffa:	4990      	ldr	r1, [pc, #576]	@ (202423c <malloc+0x2c4>)
+ 2023ffc:	4288      	cmp	r0, r1
+ 2023ffe:	d06f      	beq.n	20240e0 <malloc+0x168>
+ 2024000:	6847      	ldr	r7, [r0, #4]
+ 2024002:	f027 0703 	bic.w	r7, r7, #3
+ 2024006:	1b3a      	subs	r2, r7, r4
+ 2024008:	2a0f      	cmp	r2, #15
+ 202400a:	dd47      	ble.n	202409c <malloc+0x124>
+ 202400c:	1903      	adds	r3, r0, r4
+ 202400e:	f044 0401 	orr.w	r4, r4, #1
+ 2024012:	6044      	str	r4, [r0, #4]
+ 2024014:	616b      	str	r3, [r5, #20]
+ 2024016:	612b      	str	r3, [r5, #16]
+ 2024018:	60d9      	str	r1, [r3, #12]
+ 202401a:	6099      	str	r1, [r3, #8]
+ 202401c:	f042 0101 	orr.w	r1, r2, #1
+ 2024020:	6059      	str	r1, [r3, #4]
+ 2024022:	51c2      	str	r2, [r0, r7]
+ 2024024:	e7e3      	b.n	2023fee <malloc+0x76>
+ 2024026:	0a63      	lsrs	r3, r4, #9
+ 2024028:	d02a      	beq.n	2024080 <malloc+0x108>
+ 202402a:	2b04      	cmp	r3, #4
+ 202402c:	d812      	bhi.n	2024054 <malloc+0xdc>
+ 202402e:	09a3      	lsrs	r3, r4, #6
+ 2024030:	3338      	adds	r3, #56	@ 0x38
+ 2024032:	1c5a      	adds	r2, r3, #1
+ 2024034:	eb05 02c2 	add.w	r2, r5, r2, lsl #3
+ 2024038:	6850      	ldr	r0, [r2, #4]
+ 202403a:	f1a2 0708 	sub.w	r7, r2, #8
+ 202403e:	42b8      	cmp	r0, r7
+ 2024040:	d006      	beq.n	2024050 <malloc+0xd8>
+ 2024042:	6842      	ldr	r2, [r0, #4]
+ 2024044:	f022 0203 	bic.w	r2, r2, #3
+ 2024048:	1b16      	subs	r6, r2, r4
+ 202404a:	2e0f      	cmp	r6, #15
+ 202404c:	dd1c      	ble.n	2024088 <malloc+0x110>
+ 202404e:	3b01      	subs	r3, #1
+ 2024050:	3301      	adds	r3, #1
+ 2024052:	e7d1      	b.n	2023ff8 <malloc+0x80>
+ 2024054:	2b14      	cmp	r3, #20
+ 2024056:	d801      	bhi.n	202405c <malloc+0xe4>
+ 2024058:	335b      	adds	r3, #91	@ 0x5b
+ 202405a:	e7ea      	b.n	2024032 <malloc+0xba>
+ 202405c:	2b54      	cmp	r3, #84	@ 0x54
+ 202405e:	d802      	bhi.n	2024066 <malloc+0xee>
+ 2024060:	0b23      	lsrs	r3, r4, #12
+ 2024062:	336e      	adds	r3, #110	@ 0x6e
+ 2024064:	e7e5      	b.n	2024032 <malloc+0xba>
+ 2024066:	f5b3 7faa 	cmp.w	r3, #340	@ 0x154
+ 202406a:	d802      	bhi.n	2024072 <malloc+0xfa>
+ 202406c:	0be3      	lsrs	r3, r4, #15
+ 202406e:	3377      	adds	r3, #119	@ 0x77
+ 2024070:	e7df      	b.n	2024032 <malloc+0xba>
+ 2024072:	f240 5254 	movw	r2, #1364	@ 0x554
+ 2024076:	4293      	cmp	r3, r2
+ 2024078:	d804      	bhi.n	2024084 <malloc+0x10c>
+ 202407a:	0ca3      	lsrs	r3, r4, #18
+ 202407c:	337c      	adds	r3, #124	@ 0x7c
+ 202407e:	e7d8      	b.n	2024032 <malloc+0xba>
+ 2024080:	233f      	movs	r3, #63	@ 0x3f
+ 2024082:	e7d6      	b.n	2024032 <malloc+0xba>
+ 2024084:	237e      	movs	r3, #126	@ 0x7e
+ 2024086:	e7d4      	b.n	2024032 <malloc+0xba>
+ 2024088:	2e00      	cmp	r6, #0
+ 202408a:	68c1      	ldr	r1, [r0, #12]
+ 202408c:	db04      	blt.n	2024098 <malloc+0x120>
+ 202408e:	6883      	ldr	r3, [r0, #8]
+ 2024090:	60d9      	str	r1, [r3, #12]
+ 2024092:	608b      	str	r3, [r1, #8]
+ 2024094:	1883      	adds	r3, r0, r2
+ 2024096:	e7a6      	b.n	2023fe6 <malloc+0x6e>
+ 2024098:	4608      	mov	r0, r1
+ 202409a:	e7d0      	b.n	202403e <malloc+0xc6>
+ 202409c:	2a00      	cmp	r2, #0
+ 202409e:	6169      	str	r1, [r5, #20]
+ 20240a0:	6129      	str	r1, [r5, #16]
+ 20240a2:	db05      	blt.n	20240b0 <malloc+0x138>
+ 20240a4:	4407      	add	r7, r0
+ 20240a6:	687b      	ldr	r3, [r7, #4]
+ 20240a8:	f043 0301 	orr.w	r3, r3, #1
+ 20240ac:	607b      	str	r3, [r7, #4]
+ 20240ae:	e79e      	b.n	2023fee <malloc+0x76>
+ 20240b0:	f5b7 7f00 	cmp.w	r7, #512	@ 0x200
+ 20240b4:	686e      	ldr	r6, [r5, #4]
+ 20240b6:	f080 8083 	bcs.w	20241c0 <malloc+0x248>
+ 20240ba:	08fa      	lsrs	r2, r7, #3
+ 20240bc:	ea4f 1c57 	mov.w	ip, r7, lsr #5
+ 20240c0:	2701      	movs	r7, #1
+ 20240c2:	fa07 f70c 	lsl.w	r7, r7, ip
+ 20240c6:	433e      	orrs	r6, r7
+ 20240c8:	606e      	str	r6, [r5, #4]
+ 20240ca:	3201      	adds	r2, #1
+ 20240cc:	f855 7032 	ldr.w	r7, [r5, r2, lsl #3]
+ 20240d0:	eb05 06c2 	add.w	r6, r5, r2, lsl #3
+ 20240d4:	3e08      	subs	r6, #8
+ 20240d6:	60c6      	str	r6, [r0, #12]
+ 20240d8:	6087      	str	r7, [r0, #8]
+ 20240da:	f845 0032 	str.w	r0, [r5, r2, lsl #3]
+ 20240de:	60f8      	str	r0, [r7, #12]
+ 20240e0:	2201      	movs	r2, #1
+ 20240e2:	1098      	asrs	r0, r3, #2
+ 20240e4:	4082      	lsls	r2, r0
+ 20240e6:	6868      	ldr	r0, [r5, #4]
+ 20240e8:	4290      	cmp	r0, r2
+ 20240ea:	d324      	bcc.n	2024136 <malloc+0x1be>
+ 20240ec:	4210      	tst	r0, r2
+ 20240ee:	d106      	bne.n	20240fe <malloc+0x186>
+ 20240f0:	f023 0303 	bic.w	r3, r3, #3
+ 20240f4:	0052      	lsls	r2, r2, #1
+ 20240f6:	4210      	tst	r0, r2
+ 20240f8:	f103 0304 	add.w	r3, r3, #4
+ 20240fc:	d0fa      	beq.n	20240f4 <malloc+0x17c>
+ 20240fe:	eb05 0cc3 	add.w	ip, r5, r3, lsl #3
+ 2024102:	46e6      	mov	lr, ip
+ 2024104:	461f      	mov	r7, r3
+ 2024106:	f8de 000c 	ldr.w	r0, [lr, #12]
+ 202410a:	4570      	cmp	r0, lr
+ 202410c:	f040 80af 	bne.w	202426e <malloc+0x2f6>
+ 2024110:	3701      	adds	r7, #1
+ 2024112:	07be      	lsls	r6, r7, #30
+ 2024114:	f10e 0e08 	add.w	lr, lr, #8
+ 2024118:	d1f5      	bne.n	2024106 <malloc+0x18e>
+ 202411a:	0798      	lsls	r0, r3, #30
+ 202411c:	f040 80d1 	bne.w	20242c2 <malloc+0x34a>
+ 2024120:	686b      	ldr	r3, [r5, #4]
+ 2024122:	ea23 0302 	bic.w	r3, r3, r2
+ 2024126:	606b      	str	r3, [r5, #4]
+ 2024128:	6868      	ldr	r0, [r5, #4]
+ 202412a:	0052      	lsls	r2, r2, #1
+ 202412c:	4290      	cmp	r0, r2
+ 202412e:	d302      	bcc.n	2024136 <malloc+0x1be>
+ 2024130:	2a00      	cmp	r2, #0
+ 2024132:	f040 80d2 	bne.w	20242da <malloc+0x362>
+ 2024136:	f8d5 a008 	ldr.w	sl, [r5, #8]
+ 202413a:	f8da 3004 	ldr.w	r3, [sl, #4]
+ 202413e:	f023 0803 	bic.w	r8, r3, #3
+ 2024142:	eba8 0304 	sub.w	r3, r8, r4
+ 2024146:	2b0f      	cmp	r3, #15
+ 2024148:	f300 80ff 	bgt.w	202434a <malloc+0x3d2>
+ 202414c:	4a3c      	ldr	r2, [pc, #240]	@ (2024240 <malloc+0x2c8>)
+ 202414e:	eb0a 0308 	add.w	r3, sl, r8
+ 2024152:	6816      	ldr	r6, [r2, #0]
+ 2024154:	4a3b      	ldr	r2, [pc, #236]	@ (2024244 <malloc+0x2cc>)
+ 2024156:	4426      	add	r6, r4
+ 2024158:	6811      	ldr	r1, [r2, #0]
+ 202415a:	9301      	str	r3, [sp, #4]
+ 202415c:	3101      	adds	r1, #1
+ 202415e:	bf1b      	ittet	ne
+ 2024160:	f506 5680 	addne.w	r6, r6, #4096	@ 0x1000
+ 2024164:	360f      	addne	r6, #15
+ 2024166:	3610      	addeq	r6, #16
+ 2024168:	f36f 060b 	bfcne	r6, #0, #12
+ 202416c:	4630      	mov	r0, r6
+ 202416e:	f7ff fddf 	bl	2023d30 <sbrk>
+ 2024172:	1c42      	adds	r2, r0, #1
+ 2024174:	4607      	mov	r7, r0
+ 2024176:	f000 80e0 	beq.w	202433a <malloc+0x3c2>
+ 202417a:	9b01      	ldr	r3, [sp, #4]
+ 202417c:	4a31      	ldr	r2, [pc, #196]	@ (2024244 <malloc+0x2cc>)
+ 202417e:	4283      	cmp	r3, r0
+ 2024180:	d902      	bls.n	2024188 <malloc+0x210>
+ 2024182:	45aa      	cmp	sl, r5
+ 2024184:	f040 80d9 	bne.w	202433a <malloc+0x3c2>
+ 2024188:	f8df b0bc 	ldr.w	fp, [pc, #188]	@ 2024248 <malloc+0x2d0>
+ 202418c:	42bb      	cmp	r3, r7
+ 202418e:	f8db 0000 	ldr.w	r0, [fp]
+ 2024192:	4430      	add	r0, r6
+ 2024194:	f8cb 0000 	str.w	r0, [fp]
+ 2024198:	f040 80a1 	bne.w	20242de <malloc+0x366>
+ 202419c:	68ab      	ldr	r3, [r5, #8]
+ 202419e:	4446      	add	r6, r8
+ 20241a0:	f046 0601 	orr.w	r6, r6, #1
+ 20241a4:	605e      	str	r6, [r3, #4]
+ 20241a6:	4a29      	ldr	r2, [pc, #164]	@ (202424c <malloc+0x2d4>)
+ 20241a8:	f8db 3000 	ldr.w	r3, [fp]
+ 20241ac:	6811      	ldr	r1, [r2, #0]
+ 20241ae:	428b      	cmp	r3, r1
+ 20241b0:	bf88      	it	hi
+ 20241b2:	6013      	strhi	r3, [r2, #0]
+ 20241b4:	4a26      	ldr	r2, [pc, #152]	@ (2024250 <malloc+0x2d8>)
+ 20241b6:	6811      	ldr	r1, [r2, #0]
+ 20241b8:	428b      	cmp	r3, r1
+ 20241ba:	bf88      	it	hi
+ 20241bc:	6013      	strhi	r3, [r2, #0]
+ 20241be:	e0bc      	b.n	202433a <malloc+0x3c2>
+ 20241c0:	f5b7 6f20 	cmp.w	r7, #2560	@ 0xa00
+ 20241c4:	ea4f 2257 	mov.w	r2, r7, lsr #9
+ 20241c8:	d218      	bcs.n	20241fc <malloc+0x284>
+ 20241ca:	09ba      	lsrs	r2, r7, #6
+ 20241cc:	3238      	adds	r2, #56	@ 0x38
+ 20241ce:	f102 0c01 	add.w	ip, r2, #1
+ 20241d2:	f855 c03c 	ldr.w	ip, [r5, ip, lsl #3]
+ 20241d6:	eb05 0ec2 	add.w	lr, r5, r2, lsl #3
+ 20241da:	45e6      	cmp	lr, ip
+ 20241dc:	d13e      	bne.n	202425c <malloc+0x2e4>
+ 20241de:	2701      	movs	r7, #1
+ 20241e0:	1092      	asrs	r2, r2, #2
+ 20241e2:	fa07 f202 	lsl.w	r2, r7, r2
+ 20241e6:	4332      	orrs	r2, r6
+ 20241e8:	606a      	str	r2, [r5, #4]
+ 20241ea:	f8c0 e00c 	str.w	lr, [r0, #12]
+ 20241ee:	f8c0 c008 	str.w	ip, [r0, #8]
+ 20241f2:	f8ce 0008 	str.w	r0, [lr, #8]
+ 20241f6:	f8cc 000c 	str.w	r0, [ip, #12]
+ 20241fa:	e771      	b.n	20240e0 <malloc+0x168>
+ 20241fc:	2a14      	cmp	r2, #20
+ 20241fe:	d801      	bhi.n	2024204 <malloc+0x28c>
+ 2024200:	325b      	adds	r2, #91	@ 0x5b
+ 2024202:	e7e4      	b.n	20241ce <malloc+0x256>
+ 2024204:	2a54      	cmp	r2, #84	@ 0x54
+ 2024206:	d802      	bhi.n	202420e <malloc+0x296>
+ 2024208:	0b3a      	lsrs	r2, r7, #12
+ 202420a:	326e      	adds	r2, #110	@ 0x6e
+ 202420c:	e7df      	b.n	20241ce <malloc+0x256>
+ 202420e:	f5b2 7faa 	cmp.w	r2, #340	@ 0x154
+ 2024212:	d802      	bhi.n	202421a <malloc+0x2a2>
+ 2024214:	0bfa      	lsrs	r2, r7, #15
+ 2024216:	3277      	adds	r2, #119	@ 0x77
+ 2024218:	e7d9      	b.n	20241ce <malloc+0x256>
+ 202421a:	f240 5c54 	movw	ip, #1364	@ 0x554
+ 202421e:	4562      	cmp	r2, ip
+ 2024220:	bf96      	itet	ls
+ 2024222:	0cba      	lsrls	r2, r7, #18
+ 2024224:	227e      	movhi	r2, #126	@ 0x7e
+ 2024226:	327c      	addls	r2, #124	@ 0x7c
+ 2024228:	e7d1      	b.n	20241ce <malloc+0x256>
+ 202422a:	bf00      	nop
+ 202422c:	020261a0 	.word	0x020261a0
+ 2024230:	0202619c 	.word	0x0202619c
+ 2024234:	05004000 	.word	0x05004000
+ 2024238:	02025d2c 	.word	0x02025d2c
+ 202423c:	02025d34 	.word	0x02025d34
+ 2024240:	02026194 	.word	0x02026194
+ 2024244:	02025d24 	.word	0x02025d24
+ 2024248:	02026164 	.word	0x02026164
+ 202424c:	02026190 	.word	0x02026190
+ 2024250:	0202618c 	.word	0x0202618c
+ 2024254:	f8dc c008 	ldr.w	ip, [ip, #8]
+ 2024258:	45e6      	cmp	lr, ip
+ 202425a:	d005      	beq.n	2024268 <malloc+0x2f0>
+ 202425c:	f8dc 2004 	ldr.w	r2, [ip, #4]
+ 2024260:	f022 0203 	bic.w	r2, r2, #3
+ 2024264:	42ba      	cmp	r2, r7
+ 2024266:	d8f5      	bhi.n	2024254 <malloc+0x2dc>
+ 2024268:	f8dc e00c 	ldr.w	lr, [ip, #12]
+ 202426c:	e7bd      	b.n	20241ea <malloc+0x272>
+ 202426e:	6846      	ldr	r6, [r0, #4]
+ 2024270:	f026 0603 	bic.w	r6, r6, #3
+ 2024274:	eba6 0804 	sub.w	r8, r6, r4
+ 2024278:	f1b8 0f0f 	cmp.w	r8, #15
+ 202427c:	dd11      	ble.n	20242a2 <malloc+0x32a>
+ 202427e:	1903      	adds	r3, r0, r4
+ 2024280:	f044 0401 	orr.w	r4, r4, #1
+ 2024284:	68c2      	ldr	r2, [r0, #12]
+ 2024286:	6044      	str	r4, [r0, #4]
+ 2024288:	6884      	ldr	r4, [r0, #8]
+ 202428a:	60e2      	str	r2, [r4, #12]
+ 202428c:	6094      	str	r4, [r2, #8]
+ 202428e:	f048 0201 	orr.w	r2, r8, #1
+ 2024292:	616b      	str	r3, [r5, #20]
+ 2024294:	612b      	str	r3, [r5, #16]
+ 2024296:	60d9      	str	r1, [r3, #12]
+ 2024298:	6099      	str	r1, [r3, #8]
+ 202429a:	605a      	str	r2, [r3, #4]
+ 202429c:	f840 8006 	str.w	r8, [r0, r6]
+ 20242a0:	e6a5      	b.n	2023fee <malloc+0x76>
+ 20242a2:	f1b8 0f00 	cmp.w	r8, #0
+ 20242a6:	db0a      	blt.n	20242be <malloc+0x346>
+ 20242a8:	4406      	add	r6, r0
+ 20242aa:	6873      	ldr	r3, [r6, #4]
+ 20242ac:	f043 0301 	orr.w	r3, r3, #1
+ 20242b0:	6073      	str	r3, [r6, #4]
+ 20242b2:	68c3      	ldr	r3, [r0, #12]
+ 20242b4:	f850 2f08 	ldr.w	r2, [r0, #8]!
+ 20242b8:	60d3      	str	r3, [r2, #12]
+ 20242ba:	609a      	str	r2, [r3, #8]
+ 20242bc:	e66f      	b.n	2023f9e <malloc+0x26>
+ 20242be:	68c0      	ldr	r0, [r0, #12]
+ 20242c0:	e723      	b.n	202410a <malloc+0x192>
+ 20242c2:	f85c 0908 	ldr.w	r0, [ip], #-8
+ 20242c6:	3b01      	subs	r3, #1
+ 20242c8:	4560      	cmp	r0, ip
+ 20242ca:	f43f af26 	beq.w	202411a <malloc+0x1a2>
+ 20242ce:	e72b      	b.n	2024128 <malloc+0x1b0>
+ 20242d0:	3304      	adds	r3, #4
+ 20242d2:	0052      	lsls	r2, r2, #1
+ 20242d4:	4210      	tst	r0, r2
+ 20242d6:	d0fb      	beq.n	20242d0 <malloc+0x358>
+ 20242d8:	e711      	b.n	20240fe <malloc+0x186>
+ 20242da:	463b      	mov	r3, r7
+ 20242dc:	e7fa      	b.n	20242d4 <malloc+0x35c>
+ 20242de:	6811      	ldr	r1, [r2, #0]
+ 20242e0:	3101      	adds	r1, #1
+ 20242e2:	bf1b      	ittet	ne
+ 20242e4:	1afb      	subne	r3, r7, r3
+ 20242e6:	181b      	addne	r3, r3, r0
+ 20242e8:	6017      	streq	r7, [r2, #0]
+ 20242ea:	f8cb 3000 	strne.w	r3, [fp]
+ 20242ee:	f017 0307 	ands.w	r3, r7, #7
+ 20242f2:	bf1c      	itt	ne
+ 20242f4:	f1c3 0308 	rsbne	r3, r3, #8
+ 20242f8:	18ff      	addne	r7, r7, r3
+ 20242fa:	443e      	add	r6, r7
+ 20242fc:	1b9b      	subs	r3, r3, r6
+ 20242fe:	f606 76ff 	addw	r6, r6, #4095	@ 0xfff
+ 2024302:	f36f 060b 	bfc	r6, #0, #12
+ 2024306:	441e      	add	r6, r3
+ 2024308:	4630      	mov	r0, r6
+ 202430a:	f7ff fd11 	bl	2023d30 <sbrk>
+ 202430e:	1c43      	adds	r3, r0, #1
+ 2024310:	d013      	beq.n	202433a <malloc+0x3c2>
+ 2024312:	f8db 3000 	ldr.w	r3, [fp]
+ 2024316:	1bc0      	subs	r0, r0, r7
+ 2024318:	4430      	add	r0, r6
+ 202431a:	4433      	add	r3, r6
+ 202431c:	f040 0001 	orr.w	r0, r0, #1
+ 2024320:	45aa      	cmp	sl, r5
+ 2024322:	60af      	str	r7, [r5, #8]
+ 2024324:	f8cb 3000 	str.w	r3, [fp]
+ 2024328:	6078      	str	r0, [r7, #4]
+ 202432a:	f43f af3c 	beq.w	20241a6 <malloc+0x22e>
+ 202432e:	f1b8 0f0f 	cmp.w	r8, #15
+ 2024332:	d814      	bhi.n	202435e <malloc+0x3e6>
+ 2024334:	2201      	movs	r2, #1
+ 2024336:	68ab      	ldr	r3, [r5, #8]
+ 2024338:	605a      	str	r2, [r3, #4]
+ 202433a:	68ab      	ldr	r3, [r5, #8]
+ 202433c:	685b      	ldr	r3, [r3, #4]
+ 202433e:	f023 0303 	bic.w	r3, r3, #3
+ 2024342:	1b1b      	subs	r3, r3, r4
+ 2024344:	2b0f      	cmp	r3, #15
+ 2024346:	f77f ae29 	ble.w	2023f9c <malloc+0x24>
+ 202434a:	68a8      	ldr	r0, [r5, #8]
+ 202434c:	f044 0201 	orr.w	r2, r4, #1
+ 2024350:	f043 0301 	orr.w	r3, r3, #1
+ 2024354:	4404      	add	r4, r0
+ 2024356:	6042      	str	r2, [r0, #4]
+ 2024358:	60ac      	str	r4, [r5, #8]
+ 202435a:	6063      	str	r3, [r4, #4]
+ 202435c:	e647      	b.n	2023fee <malloc+0x76>
+ 202435e:	2205      	movs	r2, #5
+ 2024360:	f8da 3004 	ldr.w	r3, [sl, #4]
+ 2024364:	f1a8 080c 	sub.w	r8, r8, #12
+ 2024368:	f028 0807 	bic.w	r8, r8, #7
+ 202436c:	f003 0301 	and.w	r3, r3, #1
+ 2024370:	ea43 0308 	orr.w	r3, r3, r8
+ 2024374:	f8ca 3004 	str.w	r3, [sl, #4]
+ 2024378:	f1b8 0f0f 	cmp.w	r8, #15
+ 202437c:	eb0a 0308 	add.w	r3, sl, r8
+ 2024380:	605a      	str	r2, [r3, #4]
+ 2024382:	609a      	str	r2, [r3, #8]
+ 2024384:	f67f af0f 	bls.w	20241a6 <malloc+0x22e>
+ 2024388:	f10a 0008 	add.w	r0, sl, #8
+ 202438c:	f7ff fd42 	bl	2023e14 <free>
+ 2024390:	e709      	b.n	20241a6 <malloc+0x22e>
+ 2024392:	bf00      	nop
+
+02024394 <memalign>:
+ 2024394:	4b43      	ldr	r3, [pc, #268]	@ (20244a4 <memalign+0x110>)
+ 2024396:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+ 202439a:	4299      	cmp	r1, r3
+ 202439c:	4606      	mov	r6, r0
+ 202439e:	460f      	mov	r7, r1
+ 20243a0:	d83c      	bhi.n	202441c <memalign+0x88>
+ 20243a2:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 20243a6:	059b      	lsls	r3, r3, #22
+ 20243a8:	d403      	bmi.n	20243b2 <memalign+0x1e>
+ 20243aa:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+ 20243ae:	f000 b89c 	b.w	20244ea <memalign_simple>
+ 20243b2:	2808      	cmp	r0, #8
+ 20243b4:	d804      	bhi.n	20243c0 <memalign+0x2c>
+ 20243b6:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+ 20243ba:	4608      	mov	r0, r1
+ 20243bc:	f7ff bddc 	b.w	2023f78 <malloc>
+ 20243c0:	f101 080b 	add.w	r8, r1, #11
+ 20243c4:	2810      	cmp	r0, #16
+ 20243c6:	bf38      	it	cc
+ 20243c8:	2610      	movcc	r6, #16
+ 20243ca:	f1b8 0f16 	cmp.w	r8, #22
+ 20243ce:	bf94      	ite	ls
+ 20243d0:	f04f 0810 	movls.w	r8, #16
+ 20243d4:	f028 0807 	bichi.w	r8, r8, #7
+ 20243d8:	f106 0010 	add.w	r0, r6, #16
+ 20243dc:	4440      	add	r0, r8
+ 20243de:	f7ff fdcb 	bl	2023f78 <malloc>
+ 20243e2:	4605      	mov	r5, r0
+ 20243e4:	b9f0      	cbnz	r0, 2024424 <memalign+0x90>
+ 20243e6:	4638      	mov	r0, r7
+ 20243e8:	f7ff fdc6 	bl	2023f78 <malloc>
+ 20243ec:	4631      	mov	r1, r6
+ 20243ee:	4604      	mov	r4, r0
+ 20243f0:	f001 e858 	blx	20254a4 <__aeabi_uidivmod>
+ 20243f4:	460d      	mov	r5, r1
+ 20243f6:	b191      	cbz	r1, 202441e <memalign+0x8a>
+ 20243f8:	4620      	mov	r0, r4
+ 20243fa:	1b74      	subs	r4, r6, r5
+ 20243fc:	f7ff fd0a 	bl	2023e14 <free>
+ 2024400:	1938      	adds	r0, r7, r4
+ 2024402:	f7ff fdb9 	bl	2023f78 <malloc>
+ 2024406:	4605      	mov	r5, r0
+ 2024408:	b140      	cbz	r0, 202441c <memalign+0x88>
+ 202440a:	4631      	mov	r1, r6
+ 202440c:	f001 e84a 	blx	20254a4 <__aeabi_uidivmod>
+ 2024410:	1a71      	subs	r1, r6, r1
+ 2024412:	428c      	cmp	r4, r1
+ 2024414:	d206      	bcs.n	2024424 <memalign+0x90>
+ 2024416:	4628      	mov	r0, r5
+ 2024418:	f7ff fcfc 	bl	2023e14 <free>
+ 202441c:	2400      	movs	r4, #0
+ 202441e:	4620      	mov	r0, r4
+ 2024420:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+ 2024424:	4631      	mov	r1, r6
+ 2024426:	4628      	mov	r0, r5
+ 2024428:	f1a5 0408 	sub.w	r4, r5, #8
+ 202442c:	f001 e83a 	blx	20254a4 <__aeabi_uidivmod>
+ 2024430:	b309      	cbz	r1, 2024476 <memalign+0xe2>
+ 2024432:	1e77      	subs	r7, r6, #1
+ 2024434:	4273      	negs	r3, r6
+ 2024436:	442f      	add	r7, r5
+ 2024438:	401f      	ands	r7, r3
+ 202443a:	3f08      	subs	r7, #8
+ 202443c:	1b3b      	subs	r3, r7, r4
+ 202443e:	2b0f      	cmp	r3, #15
+ 2024440:	f855 3c04 	ldr.w	r3, [r5, #-4]
+ 2024444:	bf98      	it	ls
+ 2024446:	19bf      	addls	r7, r7, r6
+ 2024448:	1b3c      	subs	r4, r7, r4
+ 202444a:	f023 0303 	bic.w	r3, r3, #3
+ 202444e:	1b1b      	subs	r3, r3, r4
+ 2024450:	f043 0201 	orr.w	r2, r3, #1
+ 2024454:	607a      	str	r2, [r7, #4]
+ 2024456:	443b      	add	r3, r7
+ 2024458:	685a      	ldr	r2, [r3, #4]
+ 202445a:	4628      	mov	r0, r5
+ 202445c:	f042 0201 	orr.w	r2, r2, #1
+ 2024460:	605a      	str	r2, [r3, #4]
+ 2024462:	f855 3c04 	ldr.w	r3, [r5, #-4]
+ 2024466:	f003 0301 	and.w	r3, r3, #1
+ 202446a:	4323      	orrs	r3, r4
+ 202446c:	f845 3c04 	str.w	r3, [r5, #-4]
+ 2024470:	f7ff fcd0 	bl	2023e14 <free>
+ 2024474:	463c      	mov	r4, r7
+ 2024476:	6863      	ldr	r3, [r4, #4]
+ 2024478:	f023 0303 	bic.w	r3, r3, #3
+ 202447c:	eba3 0308 	sub.w	r3, r3, r8
+ 2024480:	2b0f      	cmp	r3, #15
+ 2024482:	dd0d      	ble.n	20244a0 <memalign+0x10c>
+ 2024484:	eb04 0008 	add.w	r0, r4, r8
+ 2024488:	f043 0301 	orr.w	r3, r3, #1
+ 202448c:	6043      	str	r3, [r0, #4]
+ 202448e:	6863      	ldr	r3, [r4, #4]
+ 2024490:	3008      	adds	r0, #8
+ 2024492:	f003 0301 	and.w	r3, r3, #1
+ 2024496:	ea43 0308 	orr.w	r3, r3, r8
+ 202449a:	6063      	str	r3, [r4, #4]
+ 202449c:	f7ff fcba 	bl	2023e14 <free>
+ 20244a0:	3408      	adds	r4, #8
+ 20244a2:	e7bc      	b.n	202441e <memalign+0x8a>
+ 20244a4:	05004000 	.word	0x05004000
+
+020244a8 <alloc_simple>:
+ 20244a8:	b510      	push	{r4, lr}
+ 20244aa:	f8d9 2094 	ldr.w	r2, [r9, #148]	@ 0x94
+ 20244ae:	f8d9 309c 	ldr.w	r3, [r9, #156]	@ 0x9c
+ 20244b2:	4413      	add	r3, r2
+ 20244b4:	3b01      	subs	r3, #1
+ 20244b6:	440b      	add	r3, r1
+ 20244b8:	4249      	negs	r1, r1
+ 20244ba:	400b      	ands	r3, r1
+ 20244bc:	1a81      	subs	r1, r0, r2
+ 20244be:	f8d9 2098 	ldr.w	r2, [r9, #152]	@ 0x98
+ 20244c2:	4419      	add	r1, r3
+ 20244c4:	428a      	cmp	r2, r1
+ 20244c6:	d204      	bcs.n	20244d2 <alloc_simple+0x2a>
+ 20244c8:	4805      	ldr	r0, [pc, #20]	@ (20244e0 <alloc_simple+0x38>)
+ 20244ca:	f000 fa05 	bl	20248d8 <printf>
+ 20244ce:	2000      	movs	r0, #0
+ 20244d0:	bd10      	pop	{r4, pc}
+ 20244d2:	3103      	adds	r1, #3
+ 20244d4:	f021 0103 	bic.w	r1, r1, #3
+ 20244d8:	4618      	mov	r0, r3
+ 20244da:	f8c9 109c 	str.w	r1, [r9, #156]	@ 0x9c
+ 20244de:	e7f7      	b.n	20244d0 <alloc_simple+0x28>
+ 20244e0:	02025991 	.word	0x02025991
+
+020244e4 <malloc_simple>:
+ 20244e4:	2101      	movs	r1, #1
+ 20244e6:	f7ff bfdf 	b.w	20244a8 <alloc_simple>
+
+020244ea <memalign_simple>:
+ 20244ea:	460b      	mov	r3, r1
+ 20244ec:	4601      	mov	r1, r0
+ 20244ee:	4618      	mov	r0, r3
+ 20244f0:	f7ff bfda 	b.w	20244a8 <alloc_simple>
+
+020244f4 <crc32_no_comp>:
+ 20244f4:	b5f0      	push	{r4, r5, r6, r7, lr}
+ 20244f6:	078c      	lsls	r4, r1, #30
+ 20244f8:	d00e      	beq.n	2024518 <crc32_no_comp+0x24>
+ 20244fa:	b16a      	cbz	r2, 2024518 <crc32_no_comp+0x24>
+ 20244fc:	4c20      	ldr	r4, [pc, #128]	@ (2024580 <crc32_no_comp+0x8c>)
+ 20244fe:	f811 3b01 	ldrb.w	r3, [r1], #1
+ 2024502:	3a01      	subs	r2, #1
+ 2024504:	ea83 0300 	eor.w	r3, r3, r0
+ 2024508:	b2db      	uxtb	r3, r3
+ 202450a:	f854 3023 	ldr.w	r3, [r4, r3, lsl #2]
+ 202450e:	ea83 2010 	eor.w	r0, r3, r0, lsr #8
+ 2024512:	d001      	beq.n	2024518 <crc32_no_comp+0x24>
+ 2024514:	078b      	lsls	r3, r1, #30
+ 2024516:	d1f2      	bne.n	20244fe <crc32_no_comp+0xa>
+ 2024518:	460e      	mov	r6, r1
+ 202451a:	f002 0303 	and.w	r3, r2, #3
+ 202451e:	4c18      	ldr	r4, [pc, #96]	@ (2024580 <crc32_no_comp+0x8c>)
+ 2024520:	f022 0203 	bic.w	r2, r2, #3
+ 2024524:	1857      	adds	r7, r2, r1
+ 2024526:	42b7      	cmp	r7, r6
+ 2024528:	d111      	bne.n	202454e <crc32_no_comp+0x5a>
+ 202452a:	b17b      	cbz	r3, 202454c <crc32_no_comp+0x58>
+ 202452c:	3a04      	subs	r2, #4
+ 202452e:	4411      	add	r1, r2
+ 2024530:	3303      	adds	r3, #3
+ 2024532:	4c13      	ldr	r4, [pc, #76]	@ (2024580 <crc32_no_comp+0x8c>)
+ 2024534:	1cca      	adds	r2, r1, #3
+ 2024536:	4419      	add	r1, r3
+ 2024538:	f812 3f01 	ldrb.w	r3, [r2, #1]!
+ 202453c:	4043      	eors	r3, r0
+ 202453e:	b2db      	uxtb	r3, r3
+ 2024540:	f854 3023 	ldr.w	r3, [r4, r3, lsl #2]
+ 2024544:	428a      	cmp	r2, r1
+ 2024546:	ea83 2010 	eor.w	r0, r3, r0, lsr #8
+ 202454a:	d1f5      	bne.n	2024538 <crc32_no_comp+0x44>
+ 202454c:	bdf0      	pop	{r4, r5, r6, r7, pc}
+ 202454e:	f856 5b04 	ldr.w	r5, [r6], #4
+ 2024552:	4068      	eors	r0, r5
+ 2024554:	b2c5      	uxtb	r5, r0
+ 2024556:	f854 5025 	ldr.w	r5, [r4, r5, lsl #2]
+ 202455a:	ea85 2510 	eor.w	r5, r5, r0, lsr #8
+ 202455e:	b2e8      	uxtb	r0, r5
+ 2024560:	f854 0020 	ldr.w	r0, [r4, r0, lsl #2]
+ 2024564:	ea80 2015 	eor.w	r0, r0, r5, lsr #8
+ 2024568:	b2c5      	uxtb	r5, r0
+ 202456a:	f854 5025 	ldr.w	r5, [r4, r5, lsl #2]
+ 202456e:	ea85 2510 	eor.w	r5, r5, r0, lsr #8
+ 2024572:	b2e8      	uxtb	r0, r5
+ 2024574:	f854 0020 	ldr.w	r0, [r4, r0, lsl #2]
+ 2024578:	ea80 2015 	eor.w	r0, r0, r5, lsr #8
+ 202457c:	e7d3      	b.n	2024526 <crc32_no_comp+0x32>
+ 202457e:	bf00      	nop
+ 2024580:	02025500 	.word	0x02025500
+
+02024584 <crc32>:
+ 2024584:	b508      	push	{r3, lr}
+ 2024586:	43c0      	mvns	r0, r0
+ 2024588:	f7ff ffb4 	bl	20244f4 <crc32_no_comp>
+ 202458c:	43c0      	mvns	r0, r0
+ 202458e:	bd08      	pop	{r3, pc}
+
+02024590 <hang>:
+ 2024590:	b508      	push	{r3, lr}
+ 2024592:	4802      	ldr	r0, [pc, #8]	@ (202459c <hang+0xc>)
+ 2024594:	f7ff fbb8 	bl	2023d08 <puts>
+ 2024598:	e7fe      	b.n	2024598 <hang+0x8>
+ 202459a:	bf00      	nop
+ 202459c:	020259b9 	.word	0x020259b9
+
+020245a0 <strcpy>:
+ 20245a0:	1e42      	subs	r2, r0, #1
+ 20245a2:	f811 3b01 	ldrb.w	r3, [r1], #1
+ 20245a6:	f802 3f01 	strb.w	r3, [r2, #1]!
+ 20245aa:	2b00      	cmp	r3, #0
+ 20245ac:	d1f9      	bne.n	20245a2 <strcpy+0x2>
+ 20245ae:	4770      	bx	lr
+
+020245b0 <strncmp>:
+ 20245b0:	4603      	mov	r3, r0
+ 20245b2:	b510      	push	{r4, lr}
+ 20245b4:	4402      	add	r2, r0
+ 20245b6:	4293      	cmp	r3, r2
+ 20245b8:	d101      	bne.n	20245be <strncmp+0xe>
+ 20245ba:	2000      	movs	r0, #0
+ 20245bc:	e007      	b.n	20245ce <strncmp+0x1e>
+ 20245be:	f811 4b01 	ldrb.w	r4, [r1], #1
+ 20245c2:	f813 0b01 	ldrb.w	r0, [r3], #1
+ 20245c6:	1b00      	subs	r0, r0, r4
+ 20245c8:	d101      	bne.n	20245ce <strncmp+0x1e>
+ 20245ca:	2c00      	cmp	r4, #0
+ 20245cc:	d1f3      	bne.n	20245b6 <strncmp+0x6>
+ 20245ce:	bd10      	pop	{r4, pc}
+
+020245d0 <strlen>:
+ 20245d0:	4603      	mov	r3, r0
+ 20245d2:	461a      	mov	r2, r3
+ 20245d4:	7811      	ldrb	r1, [r2, #0]
+ 20245d6:	3301      	adds	r3, #1
+ 20245d8:	2900      	cmp	r1, #0
+ 20245da:	d1fa      	bne.n	20245d2 <strlen+0x2>
+ 20245dc:	1a10      	subs	r0, r2, r0
+ 20245de:	4770      	bx	lr
+
+020245e0 <strlcpy>:
+ 20245e0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 20245e2:	4606      	mov	r6, r0
+ 20245e4:	4608      	mov	r0, r1
+ 20245e6:	460f      	mov	r7, r1
+ 20245e8:	4614      	mov	r4, r2
+ 20245ea:	f7ff fff1 	bl	20245d0 <strlen>
+ 20245ee:	4605      	mov	r5, r0
+ 20245f0:	b15c      	cbz	r4, 202460a <strlcpy+0x2a>
+ 20245f2:	42a0      	cmp	r0, r4
+ 20245f4:	bf34      	ite	cc
+ 20245f6:	4604      	movcc	r4, r0
+ 20245f8:	f104 34ff 	addcs.w	r4, r4, #4294967295	@ 0xffffffff
+ 20245fc:	4622      	mov	r2, r4
+ 20245fe:	4639      	mov	r1, r7
+ 2024600:	4630      	mov	r0, r6
+ 2024602:	f7ff f91d 	bl	2023840 <memcpy>
+ 2024606:	2300      	movs	r3, #0
+ 2024608:	5533      	strb	r3, [r6, r4]
+ 202460a:	4628      	mov	r0, r5
+ 202460c:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+
+0202460e <memcmp>:
+ 202460e:	4603      	mov	r3, r0
+ 2024610:	b510      	push	{r4, lr}
+ 2024612:	3901      	subs	r1, #1
+ 2024614:	4402      	add	r2, r0
+ 2024616:	4293      	cmp	r3, r2
+ 2024618:	d101      	bne.n	202461e <memcmp+0x10>
+ 202461a:	2000      	movs	r0, #0
+ 202461c:	bd10      	pop	{r4, pc}
+ 202461e:	7818      	ldrb	r0, [r3, #0]
+ 2024620:	f811 4f01 	ldrb.w	r4, [r1, #1]!
+ 2024624:	1b00      	subs	r0, r0, r4
+ 2024626:	d1f9      	bne.n	202461c <memcmp+0xe>
+ 2024628:	3301      	adds	r3, #1
+ 202462a:	e7f4      	b.n	2024616 <memcmp+0x8>
+
+0202462c <timer_init>:
+ 202462c:	2000      	movs	r0, #0
+ 202462e:	4770      	bx	lr
+
+02024630 <uuid_bin_to_str>:
+ 2024630:	e92d 4df0 	stmdb	sp!, {r4, r5, r6, r7, r8, sl, fp, lr}
+ 2024634:	b088      	sub	sp, #32
+ 2024636:	466e      	mov	r6, sp
+ 2024638:	4615      	mov	r5, r2
+ 202463a:	f10d 0810 	add.w	r8, sp, #16
+ 202463e:	2210      	movs	r2, #16
+ 2024640:	4607      	mov	r7, r0
+ 2024642:	460c      	mov	r4, r1
+ 2024644:	4630      	mov	r0, r6
+ 2024646:	4917      	ldr	r1, [pc, #92]	@ (20246a4 <uuid_bin_to_str+0x74>)
+ 2024648:	f7ff f8fa 	bl	2023840 <memcpy>
+ 202464c:	4640      	mov	r0, r8
+ 202464e:	2210      	movs	r2, #16
+ 2024650:	4915      	ldr	r1, [pc, #84]	@ (20246a8 <uuid_bin_to_str+0x78>)
+ 2024652:	f7ff f8f5 	bl	2023840 <memcpy>
+ 2024656:	f015 0f01 	tst.w	r5, #1
+ 202465a:	4b14      	ldr	r3, [pc, #80]	@ (20246ac <uuid_bin_to_str+0x7c>)
+ 202465c:	bf08      	it	eq
+ 202465e:	46b0      	moveq	r8, r6
+ 2024660:	f015 0f02 	tst.w	r5, #2
+ 2024664:	4e12      	ldr	r6, [pc, #72]	@ (20246b0 <uuid_bin_to_str+0x80>)
+ 2024666:	f04f 0500 	mov.w	r5, #0
+ 202466a:	bf18      	it	ne
+ 202466c:	461e      	movne	r6, r3
+ 202466e:	f44f 7a2a 	mov.w	sl, #680	@ 0x2a8
+ 2024672:	f04f 0b2d 	mov.w	fp, #45	@ 0x2d
+ 2024676:	f818 3005 	ldrb.w	r3, [r8, r5]
+ 202467a:	4620      	mov	r0, r4
+ 202467c:	5cfa      	ldrb	r2, [r7, r3]
+ 202467e:	4631      	mov	r1, r6
+ 2024680:	f000 f93c 	bl	20248fc <sprintf>
+ 2024684:	fa2a f305 	lsr.w	r3, sl, r5
+ 2024688:	07db      	lsls	r3, r3, #31
+ 202468a:	f105 0501 	add.w	r5, r5, #1
+ 202468e:	bf4a      	itet	mi
+ 2024690:	f884 b002 	strbmi.w	fp, [r4, #2]
+ 2024694:	3402      	addpl	r4, #2
+ 2024696:	3403      	addmi	r4, #3
+ 2024698:	2d10      	cmp	r5, #16
+ 202469a:	d1ec      	bne.n	2024676 <uuid_bin_to_str+0x46>
+ 202469c:	b008      	add	sp, #32
+ 202469e:	e8bd 8df0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, fp, pc}
+ 20246a2:	bf00      	nop
+ 20246a4:	02025bc7 	.word	0x02025bc7
+ 20246a8:	02025bd7 	.word	0x02025bd7
+ 20246ac:	020259e3 	.word	0x020259e3
+ 20246b0:	02025aa2 	.word	0x02025aa2
+
+020246b4 <div_out>:
+ 20246b4:	2300      	movs	r3, #0
+ 20246b6:	b530      	push	{r4, r5, lr}
+ 20246b8:	680c      	ldr	r4, [r1, #0]
+ 20246ba:	1c5d      	adds	r5, r3, #1
+ 20246bc:	4294      	cmp	r4, r2
+ 20246be:	d20f      	bcs.n	20246e0 <div_out+0x2c>
+ 20246c0:	7901      	ldrb	r1, [r0, #4]
+ 20246c2:	b2da      	uxtb	r2, r3
+ 20246c4:	4311      	orrs	r1, r2
+ 20246c6:	d00a      	beq.n	20246de <div_out+0x2a>
+ 20246c8:	2a09      	cmp	r2, #9
+ 20246ca:	bf8c      	ite	hi
+ 20246cc:	2257      	movhi	r2, #87	@ 0x57
+ 20246ce:	2230      	movls	r2, #48	@ 0x30
+ 20246d0:	6801      	ldr	r1, [r0, #0]
+ 20246d2:	4413      	add	r3, r2
+ 20246d4:	1c4c      	adds	r4, r1, #1
+ 20246d6:	6004      	str	r4, [r0, #0]
+ 20246d8:	700b      	strb	r3, [r1, #0]
+ 20246da:	2301      	movs	r3, #1
+ 20246dc:	7103      	strb	r3, [r0, #4]
+ 20246de:	bd30      	pop	{r4, r5, pc}
+ 20246e0:	1aa4      	subs	r4, r4, r2
+ 20246e2:	462b      	mov	r3, r5
+ 20246e4:	600c      	str	r4, [r1, #0]
+ 20246e6:	e7e7      	b.n	20246b8 <div_out+0x4>
+
+020246e8 <putc_outstr>:
+ 20246e8:	6883      	ldr	r3, [r0, #8]
+ 20246ea:	1c5a      	adds	r2, r3, #1
+ 20246ec:	6082      	str	r2, [r0, #8]
+ 20246ee:	7019      	strb	r1, [r3, #0]
+ 20246f0:	4770      	bx	lr
+
+020246f2 <putc_normal>:
+ 20246f2:	4608      	mov	r0, r1
+ 20246f4:	f7ff baf0 	b.w	2023cd8 <putc>
+
+020246f8 <_vprintf>:
+ 20246f8:	e92d 4df0 	stmdb	sp!, {r4, r5, r6, r7, r8, sl, fp, lr}
+ 20246fc:	4604      	mov	r4, r0
+ 20246fe:	460d      	mov	r5, r1
+ 2024700:	4616      	mov	r6, r2
+ 2024702:	b086      	sub	sp, #24
+ 2024704:	f10d 0a0c 	add.w	sl, sp, #12
+ 2024708:	462f      	mov	r7, r5
+ 202470a:	f817 1b01 	ldrb.w	r1, [r7], #1
+ 202470e:	b919      	cbnz	r1, 2024718 <_vprintf+0x20>
+ 2024710:	2000      	movs	r0, #0
+ 2024712:	b006      	add	sp, #24
+ 2024714:	e8bd 8df0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, fp, pc}
+ 2024718:	2925      	cmp	r1, #37	@ 0x25
+ 202471a:	d004      	beq.n	2024726 <_vprintf+0x2e>
+ 202471c:	4620      	mov	r0, r4
+ 202471e:	68e3      	ldr	r3, [r4, #12]
+ 2024720:	4798      	blx	r3
+ 2024722:	463d      	mov	r5, r7
+ 2024724:	e7f0      	b.n	2024708 <_vprintf+0x10>
+ 2024726:	786b      	ldrb	r3, [r5, #1]
+ 2024728:	f04f 0800 	mov.w	r8, #0
+ 202472c:	2b2d      	cmp	r3, #45	@ 0x2d
+ 202472e:	bf0a      	itet	eq
+ 2024730:	78ab      	ldrbeq	r3, [r5, #2]
+ 2024732:	3502      	addne	r5, #2
+ 2024734:	3503      	addeq	r5, #3
+ 2024736:	2b30      	cmp	r3, #48	@ 0x30
+ 2024738:	bf04      	itt	eq
+ 202473a:	f815 3b01 	ldrbeq.w	r3, [r5], #1
+ 202473e:	f04f 0b01 	moveq.w	fp, #1
+ 2024742:	f1a3 0230 	sub.w	r2, r3, #48	@ 0x30
+ 2024746:	bf18      	it	ne
+ 2024748:	f04f 0b00 	movne.w	fp, #0
+ 202474c:	2a09      	cmp	r2, #9
+ 202474e:	d80a      	bhi.n	2024766 <_vprintf+0x6e>
+ 2024750:	210a      	movs	r1, #10
+ 2024752:	fb01 3308 	mla	r3, r1, r8, r3
+ 2024756:	f1a3 0830 	sub.w	r8, r3, #48	@ 0x30
+ 202475a:	f815 3b01 	ldrb.w	r3, [r5], #1
+ 202475e:	f1a3 0230 	sub.w	r2, r3, #48	@ 0x30
+ 2024762:	2a09      	cmp	r2, #9
+ 2024764:	d9f5      	bls.n	2024752 <_vprintf+0x5a>
+ 2024766:	2100      	movs	r1, #0
+ 2024768:	2b6c      	cmp	r3, #108	@ 0x6c
+ 202476a:	bf08      	it	eq
+ 202476c:	f815 3b01 	ldrbeq.w	r3, [r5], #1
+ 2024770:	f8c4 a000 	str.w	sl, [r4]
+ 2024774:	2b63      	cmp	r3, #99	@ 0x63
+ 2024776:	7121      	strb	r1, [r4, #4]
+ 2024778:	d05f      	beq.n	202483a <_vprintf+0x142>
+ 202477a:	d80a      	bhi.n	2024792 <_vprintf+0x9a>
+ 202477c:	2b25      	cmp	r3, #37	@ 0x25
+ 202477e:	d07e      	beq.n	202487e <_vprintf+0x186>
+ 2024780:	2b58      	cmp	r3, #88	@ 0x58
+ 2024782:	d023      	beq.n	20247cc <_vprintf+0xd4>
+ 2024784:	2b00      	cmp	r3, #0
+ 2024786:	d0c3      	beq.n	2024710 <_vprintf+0x18>
+ 2024788:	f10d 030d 	add.w	r3, sp, #13
+ 202478c:	6023      	str	r3, [r4, #0]
+ 202478e:	233f      	movs	r3, #63	@ 0x3f
+ 2024790:	e078      	b.n	2024884 <_vprintf+0x18c>
+ 2024792:	2b73      	cmp	r3, #115	@ 0x73
+ 2024794:	d05b      	beq.n	202484e <_vprintf+0x156>
+ 2024796:	d815      	bhi.n	20247c4 <_vprintf+0xcc>
+ 2024798:	2b64      	cmp	r3, #100	@ 0x64
+ 202479a:	d001      	beq.n	20247a0 <_vprintf+0xa8>
+ 202479c:	2b69      	cmp	r3, #105	@ 0x69
+ 202479e:	d1f3      	bne.n	2024788 <_vprintf+0x90>
+ 20247a0:	6832      	ldr	r2, [r6, #0]
+ 20247a2:	2b75      	cmp	r3, #117	@ 0x75
+ 20247a4:	f106 0704 	add.w	r7, r6, #4
+ 20247a8:	9202      	str	r2, [sp, #8]
+ 20247aa:	d11e      	bne.n	20247ea <_vprintf+0xf2>
+ 20247ac:	9b02      	ldr	r3, [sp, #8]
+ 20247ae:	bb33      	cbnz	r3, 20247fe <_vprintf+0x106>
+ 20247b0:	f10d 030d 	add.w	r3, sp, #13
+ 20247b4:	6023      	str	r3, [r4, #0]
+ 20247b6:	2330      	movs	r3, #48	@ 0x30
+ 20247b8:	f88d 300c 	strb.w	r3, [sp, #12]
+ 20247bc:	2301      	movs	r3, #1
+ 20247be:	7123      	strb	r3, [r4, #4]
+ 20247c0:	2600      	movs	r6, #0
+ 20247c2:	e010      	b.n	20247e6 <_vprintf+0xee>
+ 20247c4:	2b75      	cmp	r3, #117	@ 0x75
+ 20247c6:	d0eb      	beq.n	20247a0 <_vprintf+0xa8>
+ 20247c8:	2b78      	cmp	r3, #120	@ 0x78
+ 20247ca:	d1dd      	bne.n	2024788 <_vprintf+0x90>
+ 20247cc:	4637      	mov	r7, r6
+ 20247ce:	f857 6b04 	ldr.w	r6, [r7], #4
+ 20247d2:	9602      	str	r6, [sp, #8]
+ 20247d4:	bb1e      	cbnz	r6, 202481e <_vprintf+0x126>
+ 20247d6:	f10d 030d 	add.w	r3, sp, #13
+ 20247da:	6023      	str	r3, [r4, #0]
+ 20247dc:	2330      	movs	r3, #48	@ 0x30
+ 20247de:	f88d 300c 	strb.w	r3, [sp, #12]
+ 20247e2:	2301      	movs	r3, #1
+ 20247e4:	7123      	strb	r3, [r4, #4]
+ 20247e6:	4652      	mov	r2, sl
+ 20247e8:	e035      	b.n	2024856 <_vprintf+0x15e>
+ 20247ea:	2a00      	cmp	r2, #0
+ 20247ec:	dade      	bge.n	20247ac <_vprintf+0xb4>
+ 20247ee:	f10d 030d 	add.w	r3, sp, #13
+ 20247f2:	6023      	str	r3, [r4, #0]
+ 20247f4:	232d      	movs	r3, #45	@ 0x2d
+ 20247f6:	4252      	negs	r2, r2
+ 20247f8:	9202      	str	r2, [sp, #8]
+ 20247fa:	f88d 300c 	strb.w	r3, [sp, #12]
+ 20247fe:	260a      	movs	r6, #10
+ 2024800:	4a33      	ldr	r2, [pc, #204]	@ (20248d0 <_vprintf+0x1d8>)
+ 2024802:	a902      	add	r1, sp, #8
+ 2024804:	4620      	mov	r0, r4
+ 2024806:	9201      	str	r2, [sp, #4]
+ 2024808:	f7ff ff54 	bl	20246b4 <div_out>
+ 202480c:	9a01      	ldr	r2, [sp, #4]
+ 202480e:	4b31      	ldr	r3, [pc, #196]	@ (20248d4 <_vprintf+0x1dc>)
+ 2024810:	3e01      	subs	r6, #1
+ 2024812:	fba2 1203 	umull	r1, r2, r2, r3
+ 2024816:	ea4f 02d2 	mov.w	r2, r2, lsr #3
+ 202481a:	d1f2      	bne.n	2024802 <_vprintf+0x10a>
+ 202481c:	e7d0      	b.n	20247c0 <_vprintf+0xc8>
+ 202481e:	2608      	movs	r6, #8
+ 2024820:	f04f 5280 	mov.w	r2, #268435456	@ 0x10000000
+ 2024824:	4620      	mov	r0, r4
+ 2024826:	a902      	add	r1, sp, #8
+ 2024828:	9201      	str	r2, [sp, #4]
+ 202482a:	f7ff ff43 	bl	20246b4 <div_out>
+ 202482e:	9a01      	ldr	r2, [sp, #4]
+ 2024830:	3e01      	subs	r6, #1
+ 2024832:	ea4f 1212 	mov.w	r2, r2, lsr #4
+ 2024836:	d1f5      	bne.n	2024824 <_vprintf+0x12c>
+ 2024838:	e7d5      	b.n	20247e6 <_vprintf+0xee>
+ 202483a:	4637      	mov	r7, r6
+ 202483c:	f817 3b04 	ldrb.w	r3, [r7], #4
+ 2024840:	f10d 020d 	add.w	r2, sp, #13
+ 2024844:	2601      	movs	r6, #1
+ 2024846:	6022      	str	r2, [r4, #0]
+ 2024848:	f88d 300c 	strb.w	r3, [sp, #12]
+ 202484c:	e7cb      	b.n	20247e6 <_vprintf+0xee>
+ 202484e:	4637      	mov	r7, r6
+ 2024850:	460e      	mov	r6, r1
+ 2024852:	f857 2b04 	ldr.w	r2, [r7], #4
+ 2024856:	2100      	movs	r1, #0
+ 2024858:	6823      	ldr	r3, [r4, #0]
+ 202485a:	7019      	strb	r1, [r3, #0]
+ 202485c:	6022      	str	r2, [r4, #0]
+ 202485e:	f1b8 0f00 	cmp.w	r8, #0
+ 2024862:	dc13      	bgt.n	202488c <_vprintf+0x194>
+ 2024864:	f1bb 0f00 	cmp.w	fp, #0
+ 2024868:	bf14      	ite	ne
+ 202486a:	f04f 0b30 	movne.w	fp, #48	@ 0x30
+ 202486e:	f04f 0b20 	moveq.w	fp, #32
+ 2024872:	f1b8 0f00 	cmp.w	r8, #0
+ 2024876:	dc15      	bgt.n	20248a4 <_vprintf+0x1ac>
+ 2024878:	bb1a      	cbnz	r2, 20248c2 <_vprintf+0x1ca>
+ 202487a:	463e      	mov	r6, r7
+ 202487c:	e744      	b.n	2024708 <_vprintf+0x10>
+ 202487e:	f10d 020d 	add.w	r2, sp, #13
+ 2024882:	6022      	str	r2, [r4, #0]
+ 2024884:	4637      	mov	r7, r6
+ 2024886:	f88d 300c 	strb.w	r3, [sp, #12]
+ 202488a:	e799      	b.n	20247c0 <_vprintf+0xc8>
+ 202488c:	6823      	ldr	r3, [r4, #0]
+ 202488e:	2b00      	cmp	r3, #0
+ 2024890:	d0e8      	beq.n	2024864 <_vprintf+0x16c>
+ 2024892:	1c59      	adds	r1, r3, #1
+ 2024894:	6021      	str	r1, [r4, #0]
+ 2024896:	781b      	ldrb	r3, [r3, #0]
+ 2024898:	f108 31ff 	add.w	r1, r8, #4294967295	@ 0xffffffff
+ 202489c:	2b00      	cmp	r3, #0
+ 202489e:	d0e1      	beq.n	2024864 <_vprintf+0x16c>
+ 20248a0:	4688      	mov	r8, r1
+ 20248a2:	e7dc      	b.n	202485e <_vprintf+0x166>
+ 20248a4:	4659      	mov	r1, fp
+ 20248a6:	4620      	mov	r0, r4
+ 20248a8:	68e3      	ldr	r3, [r4, #12]
+ 20248aa:	9201      	str	r2, [sp, #4]
+ 20248ac:	f108 38ff 	add.w	r8, r8, #4294967295	@ 0xffffffff
+ 20248b0:	4798      	blx	r3
+ 20248b2:	9a01      	ldr	r2, [sp, #4]
+ 20248b4:	e7dd      	b.n	2024872 <_vprintf+0x17a>
+ 20248b6:	2600      	movs	r6, #0
+ 20248b8:	4620      	mov	r0, r4
+ 20248ba:	68e3      	ldr	r3, [r4, #12]
+ 20248bc:	9201      	str	r2, [sp, #4]
+ 20248be:	4798      	blx	r3
+ 20248c0:	9a01      	ldr	r2, [sp, #4]
+ 20248c2:	f812 1b01 	ldrb.w	r1, [r2], #1
+ 20248c6:	2900      	cmp	r1, #0
+ 20248c8:	d1f5      	bne.n	20248b6 <_vprintf+0x1be>
+ 20248ca:	2e00      	cmp	r6, #0
+ 20248cc:	d1f3      	bne.n	20248b6 <_vprintf+0x1be>
+ 20248ce:	e7d4      	b.n	202487a <_vprintf+0x182>
+ 20248d0:	3b9aca00 	.word	0x3b9aca00
+ 20248d4:	cccccccd 	.word	0xcccccccd
+
+020248d8 <printf>:
+ 20248d8:	b40f      	push	{r0, r1, r2, r3}
+ 20248da:	b57f      	push	{r0, r1, r2, r3, r4, r5, r6, lr}
+ 20248dc:	aa08      	add	r2, sp, #32
+ 20248de:	f852 1b04 	ldr.w	r1, [r2], #4
+ 20248e2:	4b05      	ldr	r3, [pc, #20]	@ (20248f8 <printf+0x20>)
+ 20248e4:	a802      	add	r0, sp, #8
+ 20248e6:	9305      	str	r3, [sp, #20]
+ 20248e8:	9201      	str	r2, [sp, #4]
+ 20248ea:	f7ff ff05 	bl	20246f8 <_vprintf>
+ 20248ee:	b007      	add	sp, #28
+ 20248f0:	f85d eb04 	ldr.w	lr, [sp], #4
+ 20248f4:	b004      	add	sp, #16
+ 20248f6:	4770      	bx	lr
+ 20248f8:	020246f3 	.word	0x020246f3
+
+020248fc <sprintf>:
+ 20248fc:	b40e      	push	{r1, r2, r3}
+ 20248fe:	b510      	push	{r4, lr}
+ 2024900:	b087      	sub	sp, #28
+ 2024902:	aa09      	add	r2, sp, #36	@ 0x24
+ 2024904:	f852 1b04 	ldr.w	r1, [r2], #4
+ 2024908:	4b08      	ldr	r3, [pc, #32]	@ (202492c <sprintf+0x30>)
+ 202490a:	4604      	mov	r4, r0
+ 202490c:	9004      	str	r0, [sp, #16]
+ 202490e:	a802      	add	r0, sp, #8
+ 2024910:	9201      	str	r2, [sp, #4]
+ 2024912:	9305      	str	r3, [sp, #20]
+ 2024914:	f7ff fef0 	bl	20246f8 <_vprintf>
+ 2024918:	2200      	movs	r2, #0
+ 202491a:	9b04      	ldr	r3, [sp, #16]
+ 202491c:	701a      	strb	r2, [r3, #0]
+ 202491e:	9804      	ldr	r0, [sp, #16]
+ 2024920:	1b00      	subs	r0, r0, r4
+ 2024922:	b007      	add	sp, #28
+ 2024924:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
+ 2024928:	b003      	add	sp, #12
+ 202492a:	4770      	bx	lr
+ 202492c:	020246e9 	.word	0x020246e9
+
+02024930 <snprintf>:
+ 2024930:	b40c      	push	{r2, r3}
+ 2024932:	b510      	push	{r4, lr}
+ 2024934:	b086      	sub	sp, #24
+ 2024936:	aa08      	add	r2, sp, #32
+ 2024938:	f852 1b04 	ldr.w	r1, [r2], #4
+ 202493c:	4b08      	ldr	r3, [pc, #32]	@ (2024960 <snprintf+0x30>)
+ 202493e:	4604      	mov	r4, r0
+ 2024940:	9004      	str	r0, [sp, #16]
+ 2024942:	a802      	add	r0, sp, #8
+ 2024944:	9201      	str	r2, [sp, #4]
+ 2024946:	9305      	str	r3, [sp, #20]
+ 2024948:	f7ff fed6 	bl	20246f8 <_vprintf>
+ 202494c:	2200      	movs	r2, #0
+ 202494e:	9b04      	ldr	r3, [sp, #16]
+ 2024950:	701a      	strb	r2, [r3, #0]
+ 2024952:	9804      	ldr	r0, [sp, #16]
+ 2024954:	1b00      	subs	r0, r0, r4
+ 2024956:	b006      	add	sp, #24
+ 2024958:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
+ 202495c:	b002      	add	sp, #8
+ 202495e:	4770      	bx	lr
+ 2024960:	020246e9 	.word	0x020246e9
+
+02024964 <part_get_info_whole_disk>:
+ 2024964:	b538      	push	{r3, r4, r5, lr}
+ 2024966:	2500      	movs	r5, #0
+ 2024968:	460c      	mov	r4, r1
+ 202496a:	600d      	str	r5, [r1, #0]
+ 202496c:	6943      	ldr	r3, [r0, #20]
+ 202496e:	604b      	str	r3, [r1, #4]
+ 2024970:	6983      	ldr	r3, [r0, #24]
+ 2024972:	64cd      	str	r5, [r1, #76]	@ 0x4c
+ 2024974:	608b      	str	r3, [r1, #8]
+ 2024976:	f104 002c 	add.w	r0, r4, #44	@ 0x2c
+ 202497a:	4906      	ldr	r1, [pc, #24]	@ (2024994 <part_get_info_whole_disk+0x30>)
+ 202497c:	f7ff fe10 	bl	20245a0 <strcpy>
+ 2024980:	4905      	ldr	r1, [pc, #20]	@ (2024998 <part_get_info_whole_disk+0x34>)
+ 2024982:	f104 000c 	add.w	r0, r4, #12
+ 2024986:	f7ff fe0b 	bl	20245a0 <strcpy>
+ 202498a:	f884 5052 	strb.w	r5, [r4, #82]	@ 0x52
+ 202498e:	4628      	mov	r0, r5
+ 2024990:	bd38      	pop	{r3, r4, r5, pc}
+ 2024992:	bf00      	nop
+ 2024994:	020259e8 	.word	0x020259e8
+ 2024998:	020259ef 	.word	0x020259ef
+
+0202499c <part_set_generic_name>:
+ 202499c:	b537      	push	{r0, r1, r2, r4, r5, lr}
+ 202499e:	4605      	mov	r5, r0
+ 20249a0:	682c      	ldr	r4, [r5, #0]
+ 20249a2:	4610      	mov	r0, r2
+ 20249a4:	2c6d      	cmp	r4, #109	@ 0x6d
+ 20249a6:	d018      	beq.n	20249da <part_set_generic_name+0x3e>
+ 20249a8:	dc11      	bgt.n	20249ce <part_set_generic_name+0x32>
+ 20249aa:	2c4a      	cmp	r4, #74	@ 0x4a
+ 20249ac:	d017      	beq.n	20249de <part_set_generic_name+0x42>
+ 20249ae:	dc18      	bgt.n	20249e2 <part_set_generic_name+0x46>
+ 20249b0:	2c14      	cmp	r4, #20
+ 20249b2:	d018      	beq.n	20249e6 <part_set_generic_name+0x4a>
+ 20249b4:	4b0d      	ldr	r3, [pc, #52]	@ (20249ec <part_set_generic_name+0x50>)
+ 20249b6:	4a0e      	ldr	r2, [pc, #56]	@ (20249f0 <part_set_generic_name+0x54>)
+ 20249b8:	2c3d      	cmp	r4, #61	@ 0x3d
+ 20249ba:	bf18      	it	ne
+ 20249bc:	461a      	movne	r2, r3
+ 20249be:	686b      	ldr	r3, [r5, #4]
+ 20249c0:	9100      	str	r1, [sp, #0]
+ 20249c2:	3361      	adds	r3, #97	@ 0x61
+ 20249c4:	490b      	ldr	r1, [pc, #44]	@ (20249f4 <part_set_generic_name+0x58>)
+ 20249c6:	f7ff ff99 	bl	20248fc <sprintf>
+ 20249ca:	b003      	add	sp, #12
+ 20249cc:	bd30      	pop	{r4, r5, pc}
+ 20249ce:	4b07      	ldr	r3, [pc, #28]	@ (20249ec <part_set_generic_name+0x50>)
+ 20249d0:	4a09      	ldr	r2, [pc, #36]	@ (20249f8 <part_set_generic_name+0x5c>)
+ 20249d2:	2c80      	cmp	r4, #128	@ 0x80
+ 20249d4:	bf18      	it	ne
+ 20249d6:	461a      	movne	r2, r3
+ 20249d8:	e7f1      	b.n	20249be <part_set_generic_name+0x22>
+ 20249da:	4a08      	ldr	r2, [pc, #32]	@ (20249fc <part_set_generic_name+0x60>)
+ 20249dc:	e7ef      	b.n	20249be <part_set_generic_name+0x22>
+ 20249de:	4a08      	ldr	r2, [pc, #32]	@ (2024a00 <part_set_generic_name+0x64>)
+ 20249e0:	e7ed      	b.n	20249be <part_set_generic_name+0x22>
+ 20249e2:	4a02      	ldr	r2, [pc, #8]	@ (20249ec <part_set_generic_name+0x50>)
+ 20249e4:	e7eb      	b.n	20249be <part_set_generic_name+0x22>
+ 20249e6:	4a02      	ldr	r2, [pc, #8]	@ (20249f0 <part_set_generic_name+0x54>)
+ 20249e8:	e7e9      	b.n	20249be <part_set_generic_name+0x22>
+ 20249ea:	bf00      	nop
+ 20249ec:	02025a08 	.word	0x02025a08
+ 20249f0:	020259fa 	.word	0x020259fa
+ 20249f4:	02025a0b 	.word	0x02025a0b
+ 20249f8:	020259fd 	.word	0x020259fd
+ 20249fc:	02025a05 	.word	0x02025a05
+ 2024a00:	02025a02 	.word	0x02025a02
+
+02024a04 <test_block_type>:
+ 2024a04:	b538      	push	{r3, r4, r5, lr}
+ 2024a06:	f890 31fe 	ldrb.w	r3, [r0, #510]	@ 0x1fe
+ 2024a0a:	4605      	mov	r5, r0
+ 2024a0c:	2b55      	cmp	r3, #85	@ 0x55
+ 2024a0e:	d12d      	bne.n	2024a6c <test_block_type+0x68>
+ 2024a10:	f890 31ff 	ldrb.w	r3, [r0, #511]	@ 0x1ff
+ 2024a14:	2baa      	cmp	r3, #170	@ 0xaa
+ 2024a16:	d129      	bne.n	2024a6c <test_block_type+0x68>
+ 2024a18:	2300      	movs	r3, #0
+ 2024a1a:	461c      	mov	r4, r3
+ 2024a1c:	f500 72e7 	add.w	r2, r0, #462	@ 0x1ce
+ 2024a20:	f812 1c10 	ldrb.w	r1, [r2, #-16]
+ 2024a24:	0649      	lsls	r1, r1, #25
+ 2024a26:	d10b      	bne.n	2024a40 <test_block_type+0x3c>
+ 2024a28:	f812 1c0c 	ldrb.w	r1, [r2, #-12]
+ 2024a2c:	b101      	cbz	r1, 2024a30 <test_block_type+0x2c>
+ 2024a2e:	3301      	adds	r3, #1
+ 2024a30:	3401      	adds	r4, #1
+ 2024a32:	2c04      	cmp	r4, #4
+ 2024a34:	f102 0210 	add.w	r2, r2, #16
+ 2024a38:	d1f2      	bne.n	2024a20 <test_block_type+0x1c>
+ 2024a3a:	b10b      	cbz	r3, 2024a40 <test_block_type+0x3c>
+ 2024a3c:	2000      	movs	r0, #0
+ 2024a3e:	e007      	b.n	2024a50 <test_block_type+0x4c>
+ 2024a40:	2203      	movs	r2, #3
+ 2024a42:	490c      	ldr	r1, [pc, #48]	@ (2024a74 <test_block_type+0x70>)
+ 2024a44:	f105 0036 	add.w	r0, r5, #54	@ 0x36
+ 2024a48:	f7ff fdb2 	bl	20245b0 <strncmp>
+ 2024a4c:	b908      	cbnz	r0, 2024a52 <test_block_type+0x4e>
+ 2024a4e:	2001      	movs	r0, #1
+ 2024a50:	bd38      	pop	{r3, r4, r5, pc}
+ 2024a52:	2205      	movs	r2, #5
+ 2024a54:	4908      	ldr	r1, [pc, #32]	@ (2024a78 <test_block_type+0x74>)
+ 2024a56:	f105 0052 	add.w	r0, r5, #82	@ 0x52
+ 2024a5a:	f7ff fda9 	bl	20245b0 <strncmp>
+ 2024a5e:	2800      	cmp	r0, #0
+ 2024a60:	d0f5      	beq.n	2024a4e <test_block_type+0x4a>
+ 2024a62:	1f20      	subs	r0, r4, #4
+ 2024a64:	bf18      	it	ne
+ 2024a66:	f04f 30ff 	movne.w	r0, #4294967295	@ 0xffffffff
+ 2024a6a:	e7f1      	b.n	2024a50 <test_block_type+0x4c>
+ 2024a6c:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+ 2024a70:	e7ee      	b.n	2024a50 <test_block_type+0x4c>
+ 2024a72:	bf00      	nop
+ 2024a74:	02025a12 	.word	0x02025a12
+ 2024a78:	02025a16 	.word	0x02025a16
+
+02024a7c <part_test_dos>:
+ 2024a7c:	b5b0      	push	{r4, r5, r7, lr}
+ 2024a7e:	6983      	ldr	r3, [r0, #24]
+ 2024a80:	af00      	add	r7, sp, #0
+ 2024a82:	333f      	adds	r3, #63	@ 0x3f
+ 2024a84:	f023 033f 	bic.w	r3, r3, #63	@ 0x3f
+ 2024a88:	3340      	adds	r3, #64	@ 0x40
+ 2024a8a:	ebad 0d03 	sub.w	sp, sp, r3
+ 2024a8e:	f10d 043f 	add.w	r4, sp, #63	@ 0x3f
+ 2024a92:	f024 043f 	bic.w	r4, r4, #63	@ 0x3f
+ 2024a96:	4623      	mov	r3, r4
+ 2024a98:	2201      	movs	r2, #1
+ 2024a9a:	2100      	movs	r1, #0
+ 2024a9c:	6fc5      	ldr	r5, [r0, #124]	@ 0x7c
+ 2024a9e:	47a8      	blx	r5
+ 2024aa0:	2801      	cmp	r0, #1
+ 2024aa2:	d108      	bne.n	2024ab6 <part_test_dos+0x3a>
+ 2024aa4:	4620      	mov	r0, r4
+ 2024aa6:	f7ff ffad 	bl	2024a04 <test_block_type>
+ 2024aaa:	3800      	subs	r0, #0
+ 2024aac:	bf18      	it	ne
+ 2024aae:	2001      	movne	r0, #1
+ 2024ab0:	4240      	negs	r0, r0
+ 2024ab2:	46bd      	mov	sp, r7
+ 2024ab4:	bdb0      	pop	{r4, r5, r7, pc}
+ 2024ab6:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+ 2024aba:	e7fa      	b.n	2024ab2 <part_test_dos+0x36>
+
+02024abc <part_get_info_extended>:
+ 2024abc:	e92d 4df0 	stmdb	sp!, {r4, r5, r6, r7, r8, sl, fp, lr}
+ 2024ac0:	b0a8      	sub	sp, #160	@ 0xa0
+ 2024ac2:	469a      	mov	sl, r3
+ 2024ac4:	6983      	ldr	r3, [r0, #24]
+ 2024ac6:	af04      	add	r7, sp, #16
+ 2024ac8:	333f      	adds	r3, #63	@ 0x3f
+ 2024aca:	f023 033f 	bic.w	r3, r3, #63	@ 0x3f
+ 2024ace:	3340      	adds	r3, #64	@ 0x40
+ 2024ad0:	ebad 0d03 	sub.w	sp, sp, r3
+ 2024ad4:	603a      	str	r2, [r7, #0]
+ 2024ad6:	f10d 034f 	add.w	r3, sp, #79	@ 0x4f
+ 2024ada:	4606      	mov	r6, r0
+ 2024adc:	4688      	mov	r8, r1
+ 2024ade:	2278      	movs	r2, #120	@ 0x78
+ 2024ae0:	2100      	movs	r1, #0
+ 2024ae2:	f107 0018 	add.w	r0, r7, #24
+ 2024ae6:	f8d7 40b4 	ldr.w	r4, [r7, #180]	@ 0xb4
+ 2024aea:	f023 0b3f 	bic.w	fp, r3, #63	@ 0x3f
+ 2024aee:	f7fe fe57 	bl	20237a0 <memset>
+ 2024af2:	f5ba 7f80 	cmp.w	sl, #256	@ 0x100
+ 2024af6:	dd0a      	ble.n	2024b0e <part_get_info_extended+0x52>
+ 2024af8:	4869      	ldr	r0, [pc, #420]	@ (2024ca0 <part_get_info_extended+0x1e4>)
+ 2024afa:	f7ff feed 	bl	20248d8 <printf>
+ 2024afe:	f04f 33ff 	mov.w	r3, #4294967295	@ 0xffffffff
+ 2024b02:	607b      	str	r3, [r7, #4]
+ 2024b04:	6878      	ldr	r0, [r7, #4]
+ 2024b06:	3790      	adds	r7, #144	@ 0x90
+ 2024b08:	46bd      	mov	sp, r7
+ 2024b0a:	e8bd 8df0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, fp, pc}
+ 2024b0e:	465b      	mov	r3, fp
+ 2024b10:	2201      	movs	r2, #1
+ 2024b12:	4641      	mov	r1, r8
+ 2024b14:	4630      	mov	r0, r6
+ 2024b16:	6ff5      	ldr	r5, [r6, #124]	@ 0x7c
+ 2024b18:	47a8      	blx	r5
+ 2024b1a:	2801      	cmp	r0, #1
+ 2024b1c:	d005      	beq.n	2024b2a <part_get_info_extended+0x6e>
+ 2024b1e:	4642      	mov	r2, r8
+ 2024b20:	6871      	ldr	r1, [r6, #4]
+ 2024b22:	4860      	ldr	r0, [pc, #384]	@ (2024ca4 <part_get_info_extended+0x1e8>)
+ 2024b24:	f7ff fed8 	bl	20248d8 <printf>
+ 2024b28:	e7e9      	b.n	2024afe <part_get_info_extended+0x42>
+ 2024b2a:	f89b 11fe 	ldrb.w	r1, [fp, #510]	@ 0x1fe
+ 2024b2e:	f89b 21ff 	ldrb.w	r2, [fp, #511]	@ 0x1ff
+ 2024b32:	2955      	cmp	r1, #85	@ 0x55
+ 2024b34:	d101      	bne.n	2024b3a <part_get_info_extended+0x7e>
+ 2024b36:	2aaa      	cmp	r2, #170	@ 0xaa
+ 2024b38:	d001      	beq.n	2024b3e <part_get_info_extended+0x82>
+ 2024b3a:	485b      	ldr	r0, [pc, #364]	@ (2024ca8 <part_get_info_extended+0x1ec>)
+ 2024b3c:	e7f2      	b.n	2024b24 <part_get_info_extended+0x68>
+ 2024b3e:	f1b8 0f00 	cmp.w	r8, #0
+ 2024b42:	d103      	bne.n	2024b4c <part_get_info_extended+0x90>
+ 2024b44:	f8db 31b8 	ldr.w	r3, [fp, #440]	@ 0x1b8
+ 2024b48:	f8c7 30b8 	str.w	r3, [r7, #184]	@ 0xb8
+ 2024b4c:	4630      	mov	r0, r6
+ 2024b4e:	f107 0118 	add.w	r1, r7, #24
+ 2024b52:	f7ff ff07 	bl	2024964 <part_get_info_whole_disk>
+ 2024b56:	6078      	str	r0, [r7, #4]
+ 2024b58:	2800      	cmp	r0, #0
+ 2024b5a:	d1d3      	bne.n	2024b04 <part_get_info_extended+0x48>
+ 2024b5c:	f50b 72df 	add.w	r2, fp, #446	@ 0x1be
+ 2024b60:	4615      	mov	r5, r2
+ 2024b62:	f50b 70ff 	add.w	r0, fp, #510	@ 0x1fe
+ 2024b66:	7829      	ldrb	r1, [r5, #0]
+ 2024b68:	0649      	lsls	r1, r1, #25
+ 2024b6a:	d14c      	bne.n	2024c06 <part_get_info_extended+0x14a>
+ 2024b6c:	7929      	ldrb	r1, [r5, #4]
+ 2024b6e:	2900      	cmp	r1, #0
+ 2024b70:	d049      	beq.n	2024c06 <part_get_info_extended+0x14a>
+ 2024b72:	f8d7 30b0 	ldr.w	r3, [r7, #176]	@ 0xb0
+ 2024b76:	459a      	cmp	sl, r3
+ 2024b78:	d145      	bne.n	2024c06 <part_get_info_extended+0x14a>
+ 2024b7a:	f1b8 0f00 	cmp.w	r8, #0
+ 2024b7e:	d006      	beq.n	2024b8e <part_get_info_extended+0xd2>
+ 2024b80:	f001 0c7f 	and.w	ip, r1, #127	@ 0x7f
+ 2024b84:	f1bc 0f05 	cmp.w	ip, #5
+ 2024b88:	d040      	beq.n	2024c0c <part_get_info_extended+0x150>
+ 2024b8a:	290f      	cmp	r1, #15
+ 2024b8c:	d03e      	beq.n	2024c0c <part_get_info_extended+0x150>
+ 2024b8e:	6a3b      	ldr	r3, [r7, #32]
+ 2024b90:	4651      	mov	r1, sl
+ 2024b92:	f5b3 7f00 	cmp.w	r3, #512	@ 0x200
+ 2024b96:	bf38      	it	cc
+ 2024b98:	f44f 7300 	movcc.w	r3, #512	@ 0x200
+ 2024b9c:	60a3      	str	r3, [r4, #8]
+ 2024b9e:	896a      	ldrh	r2, [r5, #10]
+ 2024ba0:	892b      	ldrh	r3, [r5, #8]
+ 2024ba2:	4630      	mov	r0, r6
+ 2024ba4:	ea43 4302 	orr.w	r3, r3, r2, lsl #16
+ 2024ba8:	4443      	add	r3, r8
+ 2024baa:	6023      	str	r3, [r4, #0]
+ 2024bac:	89ea      	ldrh	r2, [r5, #14]
+ 2024bae:	89ab      	ldrh	r3, [r5, #12]
+ 2024bb0:	ea43 4302 	orr.w	r3, r3, r2, lsl #16
+ 2024bb4:	6063      	str	r3, [r4, #4]
+ 2024bb6:	f104 020c 	add.w	r2, r4, #12
+ 2024bba:	f7ff feef 	bl	202499c <part_set_generic_name>
+ 2024bbe:	493b      	ldr	r1, [pc, #236]	@ (2024cac <part_get_info_extended+0x1f0>)
+ 2024bc0:	f104 002c 	add.w	r0, r4, #44	@ 0x2c
+ 2024bc4:	f7ff fcec 	bl	20245a0 <strcpy>
+ 2024bc8:	792b      	ldrb	r3, [r5, #4]
+ 2024bca:	4939      	ldr	r1, [pc, #228]	@ (2024cb0 <part_get_info_extended+0x1f4>)
+ 2024bcc:	f1a3 02ef 	sub.w	r2, r3, #239	@ 0xef
+ 2024bd0:	4253      	negs	r3, r2
+ 2024bd2:	4153      	adcs	r3, r2
+ 2024bd4:	782a      	ldrb	r2, [r5, #0]
+ 2024bd6:	005b      	lsls	r3, r3, #1
+ 2024bd8:	2a80      	cmp	r2, #128	@ 0x80
+ 2024bda:	bf08      	it	eq
+ 2024bdc:	f043 0301 	orreq.w	r3, r3, #1
+ 2024be0:	f8d7 20b8 	ldr.w	r2, [r7, #184]	@ 0xb8
+ 2024be4:	64e3      	str	r3, [r4, #76]	@ 0x4c
+ 2024be6:	f107 000c 	add.w	r0, r7, #12
+ 2024bea:	4653      	mov	r3, sl
+ 2024bec:	f7ff fe86 	bl	20248fc <sprintf>
+ 2024bf0:	2225      	movs	r2, #37	@ 0x25
+ 2024bf2:	f107 010c 	add.w	r1, r7, #12
+ 2024bf6:	f104 0052 	add.w	r0, r4, #82	@ 0x52
+ 2024bfa:	f7ff fcf1 	bl	20245e0 <strlcpy>
+ 2024bfe:	792b      	ldrb	r3, [r5, #4]
+ 2024c00:	f884 3077 	strb.w	r3, [r4, #119]	@ 0x77
+ 2024c04:	e77e      	b.n	2024b04 <part_get_info_extended+0x48>
+ 2024c06:	f1b8 0f00 	cmp.w	r8, #0
+ 2024c0a:	d008      	beq.n	2024c1e <part_get_info_extended+0x162>
+ 2024c0c:	7929      	ldrb	r1, [r5, #4]
+ 2024c0e:	b141      	cbz	r1, 2024c22 <part_get_info_extended+0x166>
+ 2024c10:	f001 0c7f 	and.w	ip, r1, #127	@ 0x7f
+ 2024c14:	f1bc 0f05 	cmp.w	ip, #5
+ 2024c18:	d003      	beq.n	2024c22 <part_get_info_extended+0x166>
+ 2024c1a:	290f      	cmp	r1, #15
+ 2024c1c:	d001      	beq.n	2024c22 <part_get_info_extended+0x166>
+ 2024c1e:	f10a 0a01 	add.w	sl, sl, #1
+ 2024c22:	3510      	adds	r5, #16
+ 2024c24:	4285      	cmp	r5, r0
+ 2024c26:	d19e      	bne.n	2024b66 <part_get_info_extended+0xaa>
+ 2024c28:	7911      	ldrb	r1, [r2, #4]
+ 2024c2a:	f001 057f 	and.w	r5, r1, #127	@ 0x7f
+ 2024c2e:	2d05      	cmp	r5, #5
+ 2024c30:	d01e      	beq.n	2024c70 <part_get_info_extended+0x1b4>
+ 2024c32:	290f      	cmp	r1, #15
+ 2024c34:	d01c      	beq.n	2024c70 <part_get_info_extended+0x1b4>
+ 2024c36:	3210      	adds	r2, #16
+ 2024c38:	4282      	cmp	r2, r0
+ 2024c3a:	d1f5      	bne.n	2024c28 <part_get_info_extended+0x16c>
+ 2024c3c:	4658      	mov	r0, fp
+ 2024c3e:	f7ff fee1 	bl	2024a04 <test_block_type>
+ 2024c42:	2801      	cmp	r0, #1
+ 2024c44:	f47f af5b 	bne.w	2024afe <part_get_info_extended+0x42>
+ 2024c48:	2500      	movs	r5, #0
+ 2024c4a:	6025      	str	r5, [r4, #0]
+ 2024c4c:	6973      	ldr	r3, [r6, #20]
+ 2024c4e:	4917      	ldr	r1, [pc, #92]	@ (2024cac <part_get_info_extended+0x1f0>)
+ 2024c50:	6063      	str	r3, [r4, #4]
+ 2024c52:	6a3b      	ldr	r3, [r7, #32]
+ 2024c54:	64e5      	str	r5, [r4, #76]	@ 0x4c
+ 2024c56:	f5b3 7f00 	cmp.w	r3, #512	@ 0x200
+ 2024c5a:	bf38      	it	cc
+ 2024c5c:	f44f 7300 	movcc.w	r3, #512	@ 0x200
+ 2024c60:	f104 002c 	add.w	r0, r4, #44	@ 0x2c
+ 2024c64:	60a3      	str	r3, [r4, #8]
+ 2024c66:	f7ff fc9b 	bl	20245a0 <strcpy>
+ 2024c6a:	f884 5052 	strb.w	r5, [r4, #82]	@ 0x52
+ 2024c6e:	e749      	b.n	2024b04 <part_get_info_extended+0x48>
+ 2024c70:	8953      	ldrh	r3, [r2, #10]
+ 2024c72:	8911      	ldrh	r1, [r2, #8]
+ 2024c74:	4630      	mov	r0, r6
+ 2024c76:	ea41 4103 	orr.w	r1, r1, r3, lsl #16
+ 2024c7a:	683b      	ldr	r3, [r7, #0]
+ 2024c7c:	4419      	add	r1, r3
+ 2024c7e:	f8d7 30b8 	ldr.w	r3, [r7, #184]	@ 0xb8
+ 2024c82:	9401      	str	r4, [sp, #4]
+ 2024c84:	9302      	str	r3, [sp, #8]
+ 2024c86:	f8d7 30b0 	ldr.w	r3, [r7, #176]	@ 0xb0
+ 2024c8a:	9300      	str	r3, [sp, #0]
+ 2024c8c:	683a      	ldr	r2, [r7, #0]
+ 2024c8e:	4653      	mov	r3, sl
+ 2024c90:	f1b8 0f00 	cmp.w	r8, #0
+ 2024c94:	bf08      	it	eq
+ 2024c96:	460a      	moveq	r2, r1
+ 2024c98:	f7ff ff10 	bl	2024abc <part_get_info_extended>
+ 2024c9c:	6078      	str	r0, [r7, #4]
+ 2024c9e:	e731      	b.n	2024b04 <part_get_info_extended+0x48>
+ 2024ca0:	02025a1c 	.word	0x02025a1c
+ 2024ca4:	02025a4c 	.word	0x02025a4c
+ 2024ca8:	02025a78 	.word	0x02025a78
+ 2024cac:	020259e8 	.word	0x020259e8
+ 2024cb0:	02025a9d 	.word	0x02025a9d
+
+02024cb4 <part_get_info_dos>:
+ 2024cb4:	b51f      	push	{r0, r1, r2, r3, r4, lr}
+ 2024cb6:	4613      	mov	r3, r2
+ 2024cb8:	2200      	movs	r2, #0
+ 2024cba:	e9cd 1300 	strd	r1, r3, [sp]
+ 2024cbe:	9202      	str	r2, [sp, #8]
+ 2024cc0:	2301      	movs	r3, #1
+ 2024cc2:	4611      	mov	r1, r2
+ 2024cc4:	f7ff fefa 	bl	2024abc <part_get_info_extended>
+ 2024cc8:	b005      	add	sp, #20
+ 2024cca:	f85d fb04 	ldr.w	pc, [sp], #4
+
+02024cce <part_test_efi>:
+ 2024cce:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 2024cd0:	6984      	ldr	r4, [r0, #24]
+ 2024cd2:	4605      	mov	r5, r0
+ 2024cd4:	4621      	mov	r1, r4
+ 2024cd6:	af00      	add	r7, sp, #0
+ 2024cd8:	f240 10ff 	movw	r0, #511	@ 0x1ff
+ 2024cdc:	f000 eb2e 	blx	202533c <__aeabi_uidiv>
+ 2024ce0:	fb00 4404 	mla	r4, r0, r4, r4
+ 2024ce4:	343f      	adds	r4, #63	@ 0x3f
+ 2024ce6:	f024 043f 	bic.w	r4, r4, #63	@ 0x3f
+ 2024cea:	3440      	adds	r4, #64	@ 0x40
+ 2024cec:	ebad 0d04 	sub.w	sp, sp, r4
+ 2024cf0:	f10d 043f 	add.w	r4, sp, #63	@ 0x3f
+ 2024cf4:	f024 043f 	bic.w	r4, r4, #63	@ 0x3f
+ 2024cf8:	4623      	mov	r3, r4
+ 2024cfa:	2201      	movs	r2, #1
+ 2024cfc:	2100      	movs	r1, #0
+ 2024cfe:	4628      	mov	r0, r5
+ 2024d00:	6fee      	ldr	r6, [r5, #124]	@ 0x7c
+ 2024d02:	47b0      	blx	r6
+ 2024d04:	2801      	cmp	r0, #1
+ 2024d06:	d119      	bne.n	2024d3c <part_test_efi+0x6e>
+ 2024d08:	f64a 2355 	movw	r3, #43605	@ 0xaa55
+ 2024d0c:	f8b4 21fe 	ldrh.w	r2, [r4, #510]	@ 0x1fe
+ 2024d10:	429a      	cmp	r2, r3
+ 2024d12:	d113      	bne.n	2024d3c <part_test_efi+0x6e>
+ 2024d14:	f504 73df 	add.w	r3, r4, #446	@ 0x1be
+ 2024d18:	f504 74ff 	add.w	r4, r4, #510	@ 0x1fe
+ 2024d1c:	791a      	ldrb	r2, [r3, #4]
+ 2024d1e:	2aee      	cmp	r2, #238	@ 0xee
+ 2024d20:	d105      	bne.n	2024d2e <part_test_efi+0x60>
+ 2024d22:	8918      	ldrh	r0, [r3, #8]
+ 2024d24:	895a      	ldrh	r2, [r3, #10]
+ 2024d26:	ea40 4002 	orr.w	r0, r0, r2, lsl #16
+ 2024d2a:	2801      	cmp	r0, #1
+ 2024d2c:	d003      	beq.n	2024d36 <part_test_efi+0x68>
+ 2024d2e:	3310      	adds	r3, #16
+ 2024d30:	42a3      	cmp	r3, r4
+ 2024d32:	d1f3      	bne.n	2024d1c <part_test_efi+0x4e>
+ 2024d34:	2000      	movs	r0, #0
+ 2024d36:	3801      	subs	r0, #1
+ 2024d38:	46bd      	mov	sp, r7
+ 2024d3a:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+ 2024d3c:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+ 2024d40:	e7fa      	b.n	2024d38 <part_test_efi+0x6a>
+	...
+
+02024d44 <validate_gpt_header>:
+ 2024d44:	e92d 45f7 	stmdb	sp!, {r0, r1, r2, r4, r5, r6, r7, r8, sl, lr}
+ 2024d48:	4616      	mov	r6, r2
+ 2024d4a:	7843      	ldrb	r3, [r0, #1]
+ 2024d4c:	7802      	ldrb	r2, [r0, #0]
+ 2024d4e:	460f      	mov	r7, r1
+ 2024d50:	ea42 2203 	orr.w	r2, r2, r3, lsl #8
+ 2024d54:	7883      	ldrb	r3, [r0, #2]
+ 2024d56:	7941      	ldrb	r1, [r0, #5]
+ 2024d58:	ea42 4203 	orr.w	r2, r2, r3, lsl #16
+ 2024d5c:	78c3      	ldrb	r3, [r0, #3]
+ 2024d5e:	4604      	mov	r4, r0
+ 2024d60:	ea42 6203 	orr.w	r2, r2, r3, lsl #24
+ 2024d64:	7903      	ldrb	r3, [r0, #4]
+ 2024d66:	2500      	movs	r5, #0
+ 2024d68:	ea43 2301 	orr.w	r3, r3, r1, lsl #8
+ 2024d6c:	7981      	ldrb	r1, [r0, #6]
+ 2024d6e:	9501      	str	r5, [sp, #4]
+ 2024d70:	ea43 4301 	orr.w	r3, r3, r1, lsl #16
+ 2024d74:	79c1      	ldrb	r1, [r0, #7]
+ 2024d76:	4847      	ldr	r0, [pc, #284]	@ (2024e94 <validate_gpt_header+0x150>)
+ 2024d78:	ea43 6301 	orr.w	r3, r3, r1, lsl #24
+ 2024d7c:	4946      	ldr	r1, [pc, #280]	@ (2024e98 <validate_gpt_header+0x154>)
+ 2024d7e:	428b      	cmp	r3, r1
+ 2024d80:	bf08      	it	eq
+ 2024d82:	4282      	cmpeq	r2, r0
+ 2024d84:	d004      	beq.n	2024d90 <validate_gpt_header+0x4c>
+ 2024d86:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+ 2024d8a:	b003      	add	sp, #12
+ 2024d8c:	e8bd 85f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, pc}
+ 2024d90:	2204      	movs	r2, #4
+ 2024d92:	f104 0810 	add.w	r8, r4, #16
+ 2024d96:	4641      	mov	r1, r8
+ 2024d98:	eb0d 0002 	add.w	r0, sp, r2
+ 2024d9c:	f7fe fd50 	bl	2023840 <memcpy>
+ 2024da0:	2204      	movs	r2, #4
+ 2024da2:	4629      	mov	r1, r5
+ 2024da4:	4640      	mov	r0, r8
+ 2024da6:	f7fe fcfb 	bl	20237a0 <memset>
+ 2024daa:	7b62      	ldrb	r2, [r4, #13]
+ 2024dac:	7b23      	ldrb	r3, [r4, #12]
+ 2024dae:	4621      	mov	r1, r4
+ 2024db0:	ea43 2302 	orr.w	r3, r3, r2, lsl #8
+ 2024db4:	7ba2      	ldrb	r2, [r4, #14]
+ 2024db6:	4628      	mov	r0, r5
+ 2024db8:	ea43 4302 	orr.w	r3, r3, r2, lsl #16
+ 2024dbc:	7be2      	ldrb	r2, [r4, #15]
+ 2024dbe:	ea43 6202 	orr.w	r2, r3, r2, lsl #24
+ 2024dc2:	f7ff fbdf 	bl	2024584 <crc32>
+ 2024dc6:	2204      	movs	r2, #4
+ 2024dc8:	4682      	mov	sl, r0
+ 2024dca:	eb0d 0102 	add.w	r1, sp, r2
+ 2024dce:	4640      	mov	r0, r8
+ 2024dd0:	f7fe fd36 	bl	2023840 <memcpy>
+ 2024dd4:	9b01      	ldr	r3, [sp, #4]
+ 2024dd6:	4553      	cmp	r3, sl
+ 2024dd8:	d1d5      	bne.n	2024d86 <validate_gpt_header+0x42>
+ 2024dda:	7e63      	ldrb	r3, [r4, #25]
+ 2024ddc:	7e22      	ldrb	r2, [r4, #24]
+ 2024dde:	7f61      	ldrb	r1, [r4, #29]
+ 2024de0:	ea42 2203 	orr.w	r2, r2, r3, lsl #8
+ 2024de4:	7ea3      	ldrb	r3, [r4, #26]
+ 2024de6:	ea42 4203 	orr.w	r2, r2, r3, lsl #16
+ 2024dea:	7ee3      	ldrb	r3, [r4, #27]
+ 2024dec:	ea42 6203 	orr.w	r2, r2, r3, lsl #24
+ 2024df0:	7f23      	ldrb	r3, [r4, #28]
+ 2024df2:	ea43 2301 	orr.w	r3, r3, r1, lsl #8
+ 2024df6:	7fa1      	ldrb	r1, [r4, #30]
+ 2024df8:	ea43 4301 	orr.w	r3, r3, r1, lsl #16
+ 2024dfc:	7fe1      	ldrb	r1, [r4, #31]
+ 2024dfe:	ea43 6301 	orr.w	r3, r3, r1, lsl #24
+ 2024e02:	42ab      	cmp	r3, r5
+ 2024e04:	bf08      	it	eq
+ 2024e06:	42ba      	cmpeq	r2, r7
+ 2024e08:	d1bd      	bne.n	2024d86 <validate_gpt_header+0x42>
+ 2024e0a:	f894 3029 	ldrb.w	r3, [r4, #41]	@ 0x29
+ 2024e0e:	f894 2028 	ldrb.w	r2, [r4, #40]	@ 0x28
+ 2024e12:	f894 102d 	ldrb.w	r1, [r4, #45]	@ 0x2d
+ 2024e16:	ea42 2203 	orr.w	r2, r2, r3, lsl #8
+ 2024e1a:	f894 302a 	ldrb.w	r3, [r4, #42]	@ 0x2a
+ 2024e1e:	ea42 4203 	orr.w	r2, r2, r3, lsl #16
+ 2024e22:	f894 302b 	ldrb.w	r3, [r4, #43]	@ 0x2b
+ 2024e26:	ea42 6203 	orr.w	r2, r2, r3, lsl #24
+ 2024e2a:	f894 302c 	ldrb.w	r3, [r4, #44]	@ 0x2c
+ 2024e2e:	4296      	cmp	r6, r2
+ 2024e30:	ea43 2301 	orr.w	r3, r3, r1, lsl #8
+ 2024e34:	f894 102e 	ldrb.w	r1, [r4, #46]	@ 0x2e
+ 2024e38:	ea43 4301 	orr.w	r3, r3, r1, lsl #16
+ 2024e3c:	f894 102f 	ldrb.w	r1, [r4, #47]	@ 0x2f
+ 2024e40:	ea43 6301 	orr.w	r3, r3, r1, lsl #24
+ 2024e44:	eb75 0303 	sbcs.w	r3, r5, r3
+ 2024e48:	d39d      	bcc.n	2024d86 <validate_gpt_header+0x42>
+ 2024e4a:	f894 3031 	ldrb.w	r3, [r4, #49]	@ 0x31
+ 2024e4e:	f894 2030 	ldrb.w	r2, [r4, #48]	@ 0x30
+ 2024e52:	f894 1035 	ldrb.w	r1, [r4, #53]	@ 0x35
+ 2024e56:	ea42 2203 	orr.w	r2, r2, r3, lsl #8
+ 2024e5a:	f894 3032 	ldrb.w	r3, [r4, #50]	@ 0x32
+ 2024e5e:	ea42 4203 	orr.w	r2, r2, r3, lsl #16
+ 2024e62:	f894 3033 	ldrb.w	r3, [r4, #51]	@ 0x33
+ 2024e66:	ea42 6203 	orr.w	r2, r2, r3, lsl #24
+ 2024e6a:	f894 3034 	ldrb.w	r3, [r4, #52]	@ 0x34
+ 2024e6e:	4296      	cmp	r6, r2
+ 2024e70:	ea43 2301 	orr.w	r3, r3, r1, lsl #8
+ 2024e74:	f894 1036 	ldrb.w	r1, [r4, #54]	@ 0x36
+ 2024e78:	ea43 4301 	orr.w	r3, r3, r1, lsl #16
+ 2024e7c:	f894 1037 	ldrb.w	r1, [r4, #55]	@ 0x37
+ 2024e80:	ea43 6301 	orr.w	r3, r3, r1, lsl #24
+ 2024e84:	eb75 0303 	sbcs.w	r3, r5, r3
+ 2024e88:	bf34      	ite	cc
+ 2024e8a:	f04f 30ff 	movcc.w	r0, #4294967295	@ 0xffffffff
+ 2024e8e:	2000      	movcs	r0, #0
+ 2024e90:	e77b      	b.n	2024d8a <validate_gpt_header+0x46>
+ 2024e92:	bf00      	nop
+ 2024e94:	20494645 	.word	0x20494645
+ 2024e98:	54524150 	.word	0x54524150
+
+02024e9c <is_gpt_valid>:
+ 2024e9c:	e92d 4df0 	stmdb	sp!, {r4, r5, r6, r7, r8, sl, fp, lr}
+ 2024ea0:	b084      	sub	sp, #16
+ 2024ea2:	af00      	add	r7, sp, #0
+ 2024ea4:	4692      	mov	sl, r2
+ 2024ea6:	e9d7 480c 	ldrd	r4, r8, [r7, #48]	@ 0x30
+ 2024eaa:	4605      	mov	r5, r0
+ 2024eac:	2800      	cmp	r0, #0
+ 2024eae:	d07c      	beq.n	2024faa <is_gpt_valid+0x10e>
+ 2024eb0:	2c00      	cmp	r4, #0
+ 2024eb2:	d07a      	beq.n	2024faa <is_gpt_valid+0x10e>
+ 2024eb4:	6986      	ldr	r6, [r0, #24]
+ 2024eb6:	f240 10ff 	movw	r0, #511	@ 0x1ff
+ 2024eba:	4631      	mov	r1, r6
+ 2024ebc:	f000 ea3e 	blx	202533c <__aeabi_uidiv>
+ 2024ec0:	fb00 6606 	mla	r6, r0, r6, r6
+ 2024ec4:	363f      	adds	r6, #63	@ 0x3f
+ 2024ec6:	f026 063f 	bic.w	r6, r6, #63	@ 0x3f
+ 2024eca:	3640      	adds	r6, #64	@ 0x40
+ 2024ecc:	ebad 0d06 	sub.w	sp, sp, r6
+ 2024ed0:	f10d 033f 	add.w	r3, sp, #63	@ 0x3f
+ 2024ed4:	f023 0b3f 	bic.w	fp, r3, #63	@ 0x3f
+ 2024ed8:	2201      	movs	r2, #1
+ 2024eda:	465b      	mov	r3, fp
+ 2024edc:	2100      	movs	r1, #0
+ 2024ede:	4628      	mov	r0, r5
+ 2024ee0:	6fee      	ldr	r6, [r5, #124]	@ 0x7c
+ 2024ee2:	47b0      	blx	r6
+ 2024ee4:	2801      	cmp	r0, #1
+ 2024ee6:	4602      	mov	r2, r0
+ 2024ee8:	d15f      	bne.n	2024faa <is_gpt_valid+0x10e>
+ 2024eea:	6fee      	ldr	r6, [r5, #124]	@ 0x7c
+ 2024eec:	4623      	mov	r3, r4
+ 2024eee:	4651      	mov	r1, sl
+ 2024ef0:	4628      	mov	r0, r5
+ 2024ef2:	47b0      	blx	r6
+ 2024ef4:	2801      	cmp	r0, #1
+ 2024ef6:	4606      	mov	r6, r0
+ 2024ef8:	d157      	bne.n	2024faa <is_gpt_valid+0x10e>
+ 2024efa:	7863      	ldrb	r3, [r4, #1]
+ 2024efc:	7822      	ldrb	r2, [r4, #0]
+ 2024efe:	7961      	ldrb	r1, [r4, #5]
+ 2024f00:	ea42 2203 	orr.w	r2, r2, r3, lsl #8
+ 2024f04:	78a3      	ldrb	r3, [r4, #2]
+ 2024f06:	4864      	ldr	r0, [pc, #400]	@ (2025098 <is_gpt_valid+0x1fc>)
+ 2024f08:	ea42 4203 	orr.w	r2, r2, r3, lsl #16
+ 2024f0c:	78e3      	ldrb	r3, [r4, #3]
+ 2024f0e:	ea42 6203 	orr.w	r2, r2, r3, lsl #24
+ 2024f12:	7923      	ldrb	r3, [r4, #4]
+ 2024f14:	ea43 2301 	orr.w	r3, r3, r1, lsl #8
+ 2024f18:	79a1      	ldrb	r1, [r4, #6]
+ 2024f1a:	ea43 4301 	orr.w	r3, r3, r1, lsl #16
+ 2024f1e:	79e1      	ldrb	r1, [r4, #7]
+ 2024f20:	ea43 6301 	orr.w	r3, r3, r1, lsl #24
+ 2024f24:	495d      	ldr	r1, [pc, #372]	@ (202509c <is_gpt_valid+0x200>)
+ 2024f26:	428b      	cmp	r3, r1
+ 2024f28:	bf08      	it	eq
+ 2024f2a:	4282      	cmpeq	r2, r0
+ 2024f2c:	f000 80af 	beq.w	202508e <is_gpt_valid+0x1f2>
+ 2024f30:	4651      	mov	r1, sl
+ 2024f32:	4620      	mov	r0, r4
+ 2024f34:	696a      	ldr	r2, [r5, #20]
+ 2024f36:	f7ff ff05 	bl	2024d44 <validate_gpt_header>
+ 2024f3a:	bbb0      	cbnz	r0, 2024faa <is_gpt_valid+0x10e>
+ 2024f3c:	6ea9      	ldr	r1, [r5, #104]	@ 0x68
+ 2024f3e:	b999      	cbnz	r1, 2024f68 <is_gpt_valid+0xcc>
+ 2024f40:	2210      	movs	r2, #16
+ 2024f42:	4638      	mov	r0, r7
+ 2024f44:	f104 0a38 	add.w	sl, r4, #56	@ 0x38
+ 2024f48:	f7fe fc2a 	bl	20237a0 <memset>
+ 2024f4c:	2210      	movs	r2, #16
+ 2024f4e:	4639      	mov	r1, r7
+ 2024f50:	4650      	mov	r0, sl
+ 2024f52:	f7ff fb5c 	bl	202460e <memcmp>
+ 2024f56:	b368      	cbz	r0, 2024fb4 <is_gpt_valid+0x118>
+ 2024f58:	2302      	movs	r3, #2
+ 2024f5a:	2210      	movs	r2, #16
+ 2024f5c:	4651      	mov	r1, sl
+ 2024f5e:	66ab      	str	r3, [r5, #104]	@ 0x68
+ 2024f60:	f105 006c 	add.w	r0, r5, #108	@ 0x6c
+ 2024f64:	f7fe fc6c 	bl	2023840 <memcpy>
+ 2024f68:	f894 2051 	ldrb.w	r2, [r4, #81]	@ 0x51
+ 2024f6c:	f894 3050 	ldrb.w	r3, [r4, #80]	@ 0x50
+ 2024f70:	f894 6054 	ldrb.w	r6, [r4, #84]	@ 0x54
+ 2024f74:	ea43 2302 	orr.w	r3, r3, r2, lsl #8
+ 2024f78:	f894 2052 	ldrb.w	r2, [r4, #82]	@ 0x52
+ 2024f7c:	ea43 4302 	orr.w	r3, r3, r2, lsl #16
+ 2024f80:	f894 2053 	ldrb.w	r2, [r4, #83]	@ 0x53
+ 2024f84:	ea43 6302 	orr.w	r3, r3, r2, lsl #24
+ 2024f88:	f894 2055 	ldrb.w	r2, [r4, #85]	@ 0x55
+ 2024f8c:	ea46 2602 	orr.w	r6, r6, r2, lsl #8
+ 2024f90:	f894 2056 	ldrb.w	r2, [r4, #86]	@ 0x56
+ 2024f94:	ea46 4602 	orr.w	r6, r6, r2, lsl #16
+ 2024f98:	f894 2057 	ldrb.w	r2, [r4, #87]	@ 0x57
+ 2024f9c:	ea46 6602 	orr.w	r6, r6, r2, lsl #24
+ 2024fa0:	435e      	muls	r6, r3
+ 2024fa2:	d10e      	bne.n	2024fc2 <is_gpt_valid+0x126>
+ 2024fa4:	2300      	movs	r3, #0
+ 2024fa6:	f8c8 3000 	str.w	r3, [r8]
+ 2024faa:	2000      	movs	r0, #0
+ 2024fac:	3710      	adds	r7, #16
+ 2024fae:	46bd      	mov	sp, r7
+ 2024fb0:	e8bd 8df0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, fp, pc}
+ 2024fb4:	f8db 31b8 	ldr.w	r3, [fp, #440]	@ 0x1b8
+ 2024fb8:	2b00      	cmp	r3, #0
+ 2024fba:	d0d5      	beq.n	2024f68 <is_gpt_valid+0xcc>
+ 2024fbc:	66ae      	str	r6, [r5, #104]	@ 0x68
+ 2024fbe:	66eb      	str	r3, [r5, #108]	@ 0x6c
+ 2024fc0:	e7d2      	b.n	2024f68 <is_gpt_valid+0xcc>
+ 2024fc2:	f8d5 a018 	ldr.w	sl, [r5, #24]
+ 2024fc6:	3e01      	subs	r6, #1
+ 2024fc8:	4651      	mov	r1, sl
+ 2024fca:	4630      	mov	r0, r6
+ 2024fcc:	f000 e9b6 	blx	202533c <__aeabi_uidiv>
+ 2024fd0:	fb00 a10a 	mla	r1, r0, sl, sl
+ 2024fd4:	2040      	movs	r0, #64	@ 0x40
+ 2024fd6:	f7ff f9dd 	bl	2024394 <memalign>
+ 2024fda:	4682      	mov	sl, r0
+ 2024fdc:	2800      	cmp	r0, #0
+ 2024fde:	d0e1      	beq.n	2024fa4 <is_gpt_valid+0x108>
+ 2024fe0:	69a9      	ldr	r1, [r5, #24]
+ 2024fe2:	4630      	mov	r0, r6
+ 2024fe4:	f000 e9aa 	blx	202533c <__aeabi_uidiv>
+ 2024fe8:	f894 3049 	ldrb.w	r3, [r4, #73]	@ 0x49
+ 2024fec:	f894 1048 	ldrb.w	r1, [r4, #72]	@ 0x48
+ 2024ff0:	f100 0b01 	add.w	fp, r0, #1
+ 2024ff4:	ea41 2103 	orr.w	r1, r1, r3, lsl #8
+ 2024ff8:	f894 304a 	ldrb.w	r3, [r4, #74]	@ 0x4a
+ 2024ffc:	f894 004b 	ldrb.w	r0, [r4, #75]	@ 0x4b
+ 2025000:	ea41 4103 	orr.w	r1, r1, r3, lsl #16
+ 2025004:	ea41 6100 	orr.w	r1, r1, r0, lsl #24
+ 2025008:	4653      	mov	r3, sl
+ 202500a:	465a      	mov	r2, fp
+ 202500c:	4628      	mov	r0, r5
+ 202500e:	6fee      	ldr	r6, [r5, #124]	@ 0x7c
+ 2025010:	47b0      	blx	r6
+ 2025012:	4583      	cmp	fp, r0
+ 2025014:	d003      	beq.n	202501e <is_gpt_valid+0x182>
+ 2025016:	4650      	mov	r0, sl
+ 2025018:	f7fe fefc 	bl	2023e14 <free>
+ 202501c:	e7c2      	b.n	2024fa4 <is_gpt_valid+0x108>
+ 202501e:	f8c8 a000 	str.w	sl, [r8]
+ 2025022:	f894 2051 	ldrb.w	r2, [r4, #81]	@ 0x51
+ 2025026:	f894 3050 	ldrb.w	r3, [r4, #80]	@ 0x50
+ 202502a:	f894 1055 	ldrb.w	r1, [r4, #85]	@ 0x55
+ 202502e:	ea43 2302 	orr.w	r3, r3, r2, lsl #8
+ 2025032:	f894 2052 	ldrb.w	r2, [r4, #82]	@ 0x52
+ 2025036:	2000      	movs	r0, #0
+ 2025038:	ea43 4302 	orr.w	r3, r3, r2, lsl #16
+ 202503c:	f894 2053 	ldrb.w	r2, [r4, #83]	@ 0x53
+ 2025040:	ea43 6302 	orr.w	r3, r3, r2, lsl #24
+ 2025044:	f894 2054 	ldrb.w	r2, [r4, #84]	@ 0x54
+ 2025048:	ea42 2201 	orr.w	r2, r2, r1, lsl #8
+ 202504c:	f894 1056 	ldrb.w	r1, [r4, #86]	@ 0x56
+ 2025050:	ea42 4201 	orr.w	r2, r2, r1, lsl #16
+ 2025054:	f894 1057 	ldrb.w	r1, [r4, #87]	@ 0x57
+ 2025058:	ea42 6201 	orr.w	r2, r2, r1, lsl #24
+ 202505c:	435a      	muls	r2, r3
+ 202505e:	4651      	mov	r1, sl
+ 2025060:	f7ff fa90 	bl	2024584 <crc32>
+ 2025064:	f894 2059 	ldrb.w	r2, [r4, #89]	@ 0x59
+ 2025068:	f894 3058 	ldrb.w	r3, [r4, #88]	@ 0x58
+ 202506c:	ea43 2302 	orr.w	r3, r3, r2, lsl #8
+ 2025070:	f894 205a 	ldrb.w	r2, [r4, #90]	@ 0x5a
+ 2025074:	ea43 4302 	orr.w	r3, r3, r2, lsl #16
+ 2025078:	f894 205b 	ldrb.w	r2, [r4, #91]	@ 0x5b
+ 202507c:	ea43 6302 	orr.w	r3, r3, r2, lsl #24
+ 2025080:	4298      	cmp	r0, r3
+ 2025082:	d006      	beq.n	2025092 <is_gpt_valid+0x1f6>
+ 2025084:	f8d8 0000 	ldr.w	r0, [r8]
+ 2025088:	f7fe fec4 	bl	2023e14 <free>
+ 202508c:	e78d      	b.n	2024faa <is_gpt_valid+0x10e>
+ 202508e:	2002      	movs	r0, #2
+ 2025090:	e78c      	b.n	2024fac <is_gpt_valid+0x110>
+ 2025092:	2001      	movs	r0, #1
+ 2025094:	e78a      	b.n	2024fac <is_gpt_valid+0x110>
+ 2025096:	bf00      	nop
+ 2025098:	4f4e4749 	.word	0x4f4e4749
+ 202509c:	454d4552 	.word	0x454d4552
+
+020250a0 <find_valid_gpt.constprop.0>:
+ 20250a0:	b573      	push	{r0, r1, r4, r5, r6, lr}
+ 20250a2:	2300      	movs	r3, #0
+ 20250a4:	e9cd 1200 	strd	r1, r2, [sp]
+ 20250a8:	4616      	mov	r6, r2
+ 20250aa:	2201      	movs	r2, #1
+ 20250ac:	4604      	mov	r4, r0
+ 20250ae:	460d      	mov	r5, r1
+ 20250b0:	f7ff fef4 	bl	2024e9c <is_gpt_valid>
+ 20250b4:	2801      	cmp	r0, #1
+ 20250b6:	d00a      	beq.n	20250ce <find_valid_gpt.constprop.0+0x2e>
+ 20250b8:	6962      	ldr	r2, [r4, #20]
+ 20250ba:	2300      	movs	r3, #0
+ 20250bc:	4620      	mov	r0, r4
+ 20250be:	e9cd 5600 	strd	r5, r6, [sp]
+ 20250c2:	3a01      	subs	r2, #1
+ 20250c4:	f7ff feea 	bl	2024e9c <is_gpt_valid>
+ 20250c8:	1e43      	subs	r3, r0, #1
+ 20250ca:	4258      	negs	r0, r3
+ 20250cc:	4158      	adcs	r0, r3
+ 20250ce:	b002      	add	sp, #8
+ 20250d0:	bd70      	pop	{r4, r5, r6, pc}
+
+020250d2 <part_get_gpt_pte>:
+ 20250d2:	e92d 45f0 	stmdb	sp!, {r4, r5, r6, r7, r8, sl, lr}
+ 20250d6:	b087      	sub	sp, #28
+ 20250d8:	6985      	ldr	r5, [r0, #24]
+ 20250da:	af00      	add	r7, sp, #0
+ 20250dc:	460c      	mov	r4, r1
+ 20250de:	4680      	mov	r8, r0
+ 20250e0:	4629      	mov	r1, r5
+ 20250e2:	205b      	movs	r0, #91	@ 0x5b
+ 20250e4:	4616      	mov	r6, r2
+ 20250e6:	f000 e92a 	blx	202533c <__aeabi_uidiv>
+ 20250ea:	fb00 5505 	mla	r5, r0, r5, r5
+ 20250ee:	353f      	adds	r5, #63	@ 0x3f
+ 20250f0:	f025 053f 	bic.w	r5, r5, #63	@ 0x3f
+ 20250f4:	3540      	adds	r5, #64	@ 0x40
+ 20250f6:	ebad 0d05 	sub.w	sp, sp, r5
+ 20250fa:	2500      	movs	r5, #0
+ 20250fc:	f10d 0a3f 	add.w	sl, sp, #63	@ 0x3f
+ 2025100:	42ac      	cmp	r4, r5
+ 2025102:	f02a 0a3f 	bic.w	sl, sl, #63	@ 0x3f
+ 2025106:	607d      	str	r5, [r7, #4]
+ 2025108:	dc05      	bgt.n	2025116 <part_get_gpt_pte+0x44>
+ 202510a:	f06f 0015 	mvn.w	r0, #21
+ 202510e:	371c      	adds	r7, #28
+ 2025110:	46bd      	mov	sp, r7
+ 2025112:	e8bd 85f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, sl, pc}
+ 2025116:	4651      	mov	r1, sl
+ 2025118:	4640      	mov	r0, r8
+ 202511a:	1d3a      	adds	r2, r7, #4
+ 202511c:	f7ff ffc0 	bl	20250a0 <find_valid_gpt.constprop.0>
+ 2025120:	2801      	cmp	r0, #1
+ 2025122:	d1f2      	bne.n	202510a <part_get_gpt_pte+0x38>
+ 2025124:	f8da 3050 	ldr.w	r3, [sl, #80]	@ 0x50
+ 2025128:	f8d7 8004 	ldr.w	r8, [r7, #4]
+ 202512c:	42a3      	cmp	r3, r4
+ 202512e:	d31c      	bcc.n	202516a <part_get_gpt_pte+0x98>
+ 2025130:	f104 7100 	add.w	r1, r4, #33554432	@ 0x2000000
+ 2025134:	3901      	subs	r1, #1
+ 2025136:	eb18 14c1 	adds.w	r4, r8, r1, lsl #7
+ 202513a:	d016      	beq.n	202516a <part_get_gpt_pte+0x98>
+ 202513c:	2210      	movs	r2, #16
+ 202513e:	4629      	mov	r1, r5
+ 2025140:	f107 0008 	add.w	r0, r7, #8
+ 2025144:	f7fe fb2c 	bl	20237a0 <memset>
+ 2025148:	2210      	movs	r2, #16
+ 202514a:	4620      	mov	r0, r4
+ 202514c:	f107 0108 	add.w	r1, r7, #8
+ 2025150:	f7ff fa5d 	bl	202460e <memcmp>
+ 2025154:	b148      	cbz	r0, 202516a <part_get_gpt_pte+0x98>
+ 2025156:	2280      	movs	r2, #128	@ 0x80
+ 2025158:	4621      	mov	r1, r4
+ 202515a:	4630      	mov	r0, r6
+ 202515c:	f7fe fb70 	bl	2023840 <memcpy>
+ 2025160:	4640      	mov	r0, r8
+ 2025162:	f7fe fe57 	bl	2023e14 <free>
+ 2025166:	4628      	mov	r0, r5
+ 2025168:	e7d1      	b.n	202510e <part_get_gpt_pte+0x3c>
+ 202516a:	4640      	mov	r0, r8
+ 202516c:	f7fe fe52 	bl	2023e14 <free>
+ 2025170:	f04f 30ff 	mov.w	r0, #4294967295	@ 0xffffffff
+ 2025174:	e7cb      	b.n	202510e <part_get_gpt_pte+0x3c>
+	...
+
+02025178 <part_get_info_efi>:
+ 2025178:	b5f0      	push	{r4, r5, r6, r7, lr}
+ 202517a:	460d      	mov	r5, r1
+ 202517c:	4606      	mov	r6, r0
+ 202517e:	b0a1      	sub	sp, #132	@ 0x84
+ 2025180:	2100      	movs	r1, #0
+ 2025182:	4614      	mov	r4, r2
+ 2025184:	4668      	mov	r0, sp
+ 2025186:	2280      	movs	r2, #128	@ 0x80
+ 2025188:	f7fe fb0a 	bl	20237a0 <memset>
+ 202518c:	4629      	mov	r1, r5
+ 202518e:	466a      	mov	r2, sp
+ 2025190:	4630      	mov	r0, r6
+ 2025192:	f7ff ff9e 	bl	20250d2 <part_get_gpt_pte>
+ 2025196:	4605      	mov	r5, r0
+ 2025198:	2800      	cmp	r0, #0
+ 202519a:	d143      	bne.n	2025224 <part_get_info_efi+0xac>
+ 202519c:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+ 202519e:	9a08      	ldr	r2, [sp, #32]
+ 20251a0:	4922      	ldr	r1, [pc, #136]	@ (202522c <part_get_info_efi+0xb4>)
+ 20251a2:	3301      	adds	r3, #1
+ 20251a4:	1a9b      	subs	r3, r3, r2
+ 20251a6:	6022      	str	r2, [r4, #0]
+ 20251a8:	460f      	mov	r7, r1
+ 20251aa:	2224      	movs	r2, #36	@ 0x24
+ 20251ac:	6063      	str	r3, [r4, #4]
+ 20251ae:	69b3      	ldr	r3, [r6, #24]
+ 20251b0:	f8df c07c 	ldr.w	ip, [pc, #124]	@ 2025230 <part_get_info_efi+0xb8>
+ 20251b4:	60a3      	str	r3, [r4, #8]
+ 20251b6:	f104 000c 	add.w	r0, r4, #12
+ 20251ba:	f10d 0636 	add.w	r6, sp, #54	@ 0x36
+ 20251be:	f816 3f02 	ldrb.w	r3, [r6, #2]!
+ 20251c2:	b12b      	cbz	r3, 20251d0 <part_get_info_efi+0x58>
+ 20251c4:	f81c e003 	ldrb.w	lr, [ip, r3]
+ 20251c8:	f01e 0f97 	tst.w	lr, #151	@ 0x97
+ 20251cc:	bf08      	it	eq
+ 20251ce:	232e      	moveq	r3, #46	@ 0x2e
+ 20251d0:	3a01      	subs	r2, #1
+ 20251d2:	f801 3b01 	strb.w	r3, [r1], #1
+ 20251d6:	d1f2      	bne.n	20251be <part_get_info_efi+0x46>
+ 20251d8:	4b14      	ldr	r3, [pc, #80]	@ (202522c <part_get_info_efi+0xb4>)
+ 20251da:	2120      	movs	r1, #32
+ 20251dc:	f887 2024 	strb.w	r2, [r7, #36]	@ 0x24
+ 20251e0:	4a14      	ldr	r2, [pc, #80]	@ (2025234 <part_get_info_efi+0xbc>)
+ 20251e2:	f7ff fba5 	bl	2024930 <snprintf>
+ 20251e6:	4914      	ldr	r1, [pc, #80]	@ (2025238 <part_get_info_efi+0xc0>)
+ 20251e8:	f104 002c 	add.w	r0, r4, #44	@ 0x2c
+ 20251ec:	f7ff f9d8 	bl	20245a0 <strcpy>
+ 20251f0:	2210      	movs	r2, #16
+ 20251f2:	4912      	ldr	r1, [pc, #72]	@ (202523c <part_get_info_efi+0xc4>)
+ 20251f4:	4668      	mov	r0, sp
+ 20251f6:	f7ff fa0a 	bl	202460e <memcmp>
+ 20251fa:	fab0 f380 	clz	r3, r0
+ 20251fe:	f89d 2030 	ldrb.w	r2, [sp, #48]	@ 0x30
+ 2025202:	095b      	lsrs	r3, r3, #5
+ 2025204:	005b      	lsls	r3, r3, #1
+ 2025206:	0752      	lsls	r2, r2, #29
+ 2025208:	bf48      	it	mi
+ 202520a:	f043 0301 	orrmi.w	r3, r3, #1
+ 202520e:	64e3      	str	r3, [r4, #76]	@ 0x4c
+ 2025210:	f8bd 3036 	ldrh.w	r3, [sp, #54]	@ 0x36
+ 2025214:	2201      	movs	r2, #1
+ 2025216:	f8a4 3050 	strh.w	r3, [r4, #80]	@ 0x50
+ 202521a:	f104 0152 	add.w	r1, r4, #82	@ 0x52
+ 202521e:	a804      	add	r0, sp, #16
+ 2025220:	f7ff fa06 	bl	2024630 <uuid_bin_to_str>
+ 2025224:	4628      	mov	r0, r5
+ 2025226:	b021      	add	sp, #132	@ 0x84
+ 2025228:	bdf0      	pop	{r4, r5, r6, r7, pc}
+ 202522a:	bf00      	nop
+ 202522c:	020261b0 	.word	0x020261b0
+ 2025230:	02025ac7 	.word	0x02025ac7
+ 2025234:	02025aab 	.word	0x02025aab
+ 2025238:	020259e8 	.word	0x020259e8
+ 202523c:	02025900 	.word	0x02025900
+
+02025240 <get_current>:
+ 2025240:	b508      	push	{r3, lr}
+ 2025242:	f8d9 3018 	ldr.w	r3, [r9, #24]
+ 2025246:	07db      	lsls	r3, r3, #31
+ 2025248:	d407      	bmi.n	202525a <get_current+0x1a>
+ 202524a:	f7fe fc6b 	bl	2023b24 <default_serial_console>
+ 202524e:	b940      	cbnz	r0, 2025262 <get_current+0x22>
+ 2025250:	4804      	ldr	r0, [pc, #16]	@ (2025264 <get_current+0x24>)
+ 2025252:	f7fe fd59 	bl	2023d08 <puts>
+ 2025256:	f7ff f99b 	bl	2024590 <hang>
+ 202525a:	4b03      	ldr	r3, [pc, #12]	@ (2025268 <get_current+0x28>)
+ 202525c:	6818      	ldr	r0, [r3, #0]
+ 202525e:	2800      	cmp	r0, #0
+ 2025260:	d0f3      	beq.n	202524a <get_current+0xa>
+ 2025262:	bd08      	pop	{r3, pc}
+ 2025264:	02025ab2 	.word	0x02025ab2
+ 2025268:	020261d8 	.word	0x020261d8
+
+0202526c <serial_putc>:
+ 202526c:	b510      	push	{r4, lr}
+ 202526e:	4604      	mov	r4, r0
+ 2025270:	f7ff ffe6 	bl	2025240 <get_current>
+ 2025274:	6a43      	ldr	r3, [r0, #36]	@ 0x24
+ 2025276:	4620      	mov	r0, r4
+ 2025278:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
+ 202527c:	4718      	bx	r3
+
+0202527e <serial_puts>:
+ 202527e:	b510      	push	{r4, lr}
+ 2025280:	4604      	mov	r4, r0
+ 2025282:	f7ff ffdd 	bl	2025240 <get_current>
+ 2025286:	6a83      	ldr	r3, [r0, #40]	@ 0x28
+ 2025288:	4620      	mov	r0, r4
+ 202528a:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
+ 202528e:	4718      	bx	r3
+
+02025290 <printch>:
+ 2025290:	280a      	cmp	r0, #10
+ 2025292:	d10b      	bne.n	20252ac <printch+0x1c>
+ 2025294:	f04f 539c 	mov.w	r3, #327155712	@ 0x13800000
+ 2025298:	699a      	ldr	r2, [r3, #24]
+ 202529a:	f3bf 8f5f 	dmb	sy
+ 202529e:	01d1      	lsls	r1, r2, #7
+ 20252a0:	d4fa      	bmi.n	2025298 <printch+0x8>
+ 20252a2:	f3bf 8f5f 	dmb	sy
+ 20252a6:	220d      	movs	r2, #13
+ 20252a8:	f883 2020 	strb.w	r2, [r3, #32]
+ 20252ac:	f04f 539c 	mov.w	r3, #327155712	@ 0x13800000
+ 20252b0:	699a      	ldr	r2, [r3, #24]
+ 20252b2:	f3bf 8f5f 	dmb	sy
+ 20252b6:	01d2      	lsls	r2, r2, #7
+ 20252b8:	d4fa      	bmi.n	20252b0 <printch+0x20>
+ 20252ba:	b2c0      	uxtb	r0, r0
+ 20252bc:	f3bf 8f5f 	dmb	sy
+ 20252c0:	f883 0020 	strb.w	r0, [r3, #32]
+ 20252c4:	4770      	bx	lr
+
+020252c6 <printascii>:
+ 20252c6:	f04f 539c 	mov.w	r3, #327155712	@ 0x13800000
+ 20252ca:	210d      	movs	r1, #13
+ 20252cc:	b510      	push	{r4, lr}
+ 20252ce:	3801      	subs	r0, #1
+ 20252d0:	f810 2f01 	ldrb.w	r2, [r0, #1]!
+ 20252d4:	b902      	cbnz	r2, 20252d8 <printascii+0x12>
+ 20252d6:	bd10      	pop	{r4, pc}
+ 20252d8:	2a0a      	cmp	r2, #10
+ 20252da:	d108      	bne.n	20252ee <printascii+0x28>
+ 20252dc:	699c      	ldr	r4, [r3, #24]
+ 20252de:	f3bf 8f5f 	dmb	sy
+ 20252e2:	01e4      	lsls	r4, r4, #7
+ 20252e4:	d4fa      	bmi.n	20252dc <printascii+0x16>
+ 20252e6:	f3bf 8f5f 	dmb	sy
+ 20252ea:	f883 1020 	strb.w	r1, [r3, #32]
+ 20252ee:	699c      	ldr	r4, [r3, #24]
+ 20252f0:	f3bf 8f5f 	dmb	sy
+ 20252f4:	01e4      	lsls	r4, r4, #7
+ 20252f6:	d4fa      	bmi.n	20252ee <printascii+0x28>
+ 20252f8:	f3bf 8f5f 	dmb	sy
+ 20252fc:	f883 2020 	strb.w	r2, [r3, #32]
+ 2025300:	e7e6      	b.n	20252d0 <printascii+0xa>
+
+02025302 <debug_uart_init>:
+ 2025302:	f3bf 8f5f 	dmb	sy
+ 2025306:	f04f 539c 	mov.w	r3, #327155712	@ 0x13800000
+ 202530a:	2203      	movs	r2, #3
+ 202530c:	609a      	str	r2, [r3, #8]
+ 202530e:	f3bf 8f5f 	dmb	sy
+ 2025312:	2100      	movs	r1, #0
+ 2025314:	60d9      	str	r1, [r3, #12]
+ 2025316:	f3bf 8f5f 	dmb	sy
+ 202531a:	601a      	str	r2, [r3, #0]
+ 202531c:	f3bf 8f5f 	dmb	sy
+ 2025320:	f240 2245 	movw	r2, #581	@ 0x245
+ 2025324:	605a      	str	r2, [r3, #4]
+ 2025326:	f3bf 8f5f 	dmb	sy
+ 202532a:	2235      	movs	r2, #53	@ 0x35
+ 202532c:	629a      	str	r2, [r3, #40]	@ 0x28
+ 202532e:	f3bf 8f5f 	dmb	sy
+ 2025332:	2204      	movs	r2, #4
+ 2025334:	f883 202c 	strb.w	r2, [r3, #44]	@ 0x2c
+ 2025338:	4770      	bx	lr
+	...
+
+0202533c <__aeabi_uidiv>:
+ 202533c:	e2512001 	subs	r2, r1, #1
+ 2025340:	012fff1e 	bxeq	lr
+ 2025344:	3a000062 	bcc	20254d4 <Ldiv0>
+ 2025348:	e1500001 	cmp	r0, r1
+ 202534c:	9a00001a 	bls	20253bc <__aeabi_uidiv+0x80>
+ 2025350:	e1110002 	tst	r1, r2
+ 2025354:	0a00001b 	beq	20253c8 <__aeabi_uidiv+0x8c>
+ 2025358:	e16f3f11 	clz	r3, r1
+ 202535c:	e16f2f10 	clz	r2, r0
+ 2025360:	e0432002 	sub	r2, r3, r2
+ 2025364:	e3a03001 	mov	r3, #1
+ 2025368:	e1a01211 	lsl	r1, r1, r2
+ 202536c:	e1a03213 	lsl	r3, r3, r2
+ 2025370:	e3a02000 	mov	r2, #0
+ 2025374:	e1500001 	cmp	r0, r1
+ 2025378:	20400001 	subcs	r0, r0, r1
+ 202537c:	21822003 	orrcs	r2, r2, r3
+ 2025380:	e15000a1 	cmp	r0, r1, lsr #1
+ 2025384:	204000a1 	subcs	r0, r0, r1, lsr #1
+ 2025388:	218220a3 	orrcs	r2, r2, r3, lsr #1
+ 202538c:	e1500121 	cmp	r0, r1, lsr #2
+ 2025390:	20400121 	subcs	r0, r0, r1, lsr #2
+ 2025394:	21822123 	orrcs	r2, r2, r3, lsr #2
+ 2025398:	e15001a1 	cmp	r0, r1, lsr #3
+ 202539c:	204001a1 	subcs	r0, r0, r1, lsr #3
+ 20253a0:	218221a3 	orrcs	r2, r2, r3, lsr #3
+ 20253a4:	e3500000 	cmp	r0, #0
+ 20253a8:	11b03223 	lsrsne	r3, r3, #4
+ 20253ac:	11a01221 	lsrne	r1, r1, #4
+ 20253b0:	1affffef 	bne	2025374 <__aeabi_uidiv+0x38>
+ 20253b4:	e1a00002 	mov	r0, r2
+ 20253b8:	e12fff1e 	bx	lr
+ 20253bc:	03a00001 	moveq	r0, #1
+ 20253c0:	13a00000 	movne	r0, #0
+ 20253c4:	e12fff1e 	bx	lr
+ 20253c8:	e16f2f11 	clz	r2, r1
+ 20253cc:	e262201f 	rsb	r2, r2, #31
+ 20253d0:	e1a00230 	lsr	r0, r0, r2
+ 20253d4:	e12fff1e 	bx	lr
+
+020253d8 <__aeabi_idiv>:
+ 20253d8:	e3510000 	cmp	r1, #0
+ 20253dc:	e020c001 	eor	ip, r0, r1
+ 20253e0:	0a00003b 	beq	20254d4 <Ldiv0>
+ 20253e4:	42611000 	rsbmi	r1, r1, #0
+ 20253e8:	e2512001 	subs	r2, r1, #1
+ 20253ec:	0a00001f 	beq	2025470 <__aeabi_idiv+0x98>
+ 20253f0:	e1b03000 	movs	r3, r0
+ 20253f4:	42603000 	rsbmi	r3, r0, #0
+ 20253f8:	e1530001 	cmp	r3, r1
+ 20253fc:	9a00001e 	bls	202547c <__aeabi_idiv+0xa4>
+ 2025400:	e1110002 	tst	r1, r2
+ 2025404:	0a000020 	beq	202548c <__aeabi_idiv+0xb4>
+ 2025408:	e16f2f11 	clz	r2, r1
+ 202540c:	e16f0f13 	clz	r0, r3
+ 2025410:	e0420000 	sub	r0, r2, r0
+ 2025414:	e3a02001 	mov	r2, #1
+ 2025418:	e1a01011 	lsl	r1, r1, r0
+ 202541c:	e1a02012 	lsl	r2, r2, r0
+ 2025420:	e3a00000 	mov	r0, #0
+ 2025424:	e1530001 	cmp	r3, r1
+ 2025428:	20433001 	subcs	r3, r3, r1
+ 202542c:	21800002 	orrcs	r0, r0, r2
+ 2025430:	e15300a1 	cmp	r3, r1, lsr #1
+ 2025434:	204330a1 	subcs	r3, r3, r1, lsr #1
+ 2025438:	218000a2 	orrcs	r0, r0, r2, lsr #1
+ 202543c:	e1530121 	cmp	r3, r1, lsr #2
+ 2025440:	20433121 	subcs	r3, r3, r1, lsr #2
+ 2025444:	21800122 	orrcs	r0, r0, r2, lsr #2
+ 2025448:	e15301a1 	cmp	r3, r1, lsr #3
+ 202544c:	204331a1 	subcs	r3, r3, r1, lsr #3
+ 2025450:	218001a2 	orrcs	r0, r0, r2, lsr #3
+ 2025454:	e3530000 	cmp	r3, #0
+ 2025458:	11b02222 	lsrsne	r2, r2, #4
+ 202545c:	11a01221 	lsrne	r1, r1, #4
+ 2025460:	1affffef 	bne	2025424 <__aeabi_idiv+0x4c>
+ 2025464:	e35c0000 	cmp	ip, #0
+ 2025468:	42600000 	rsbmi	r0, r0, #0
+ 202546c:	e12fff1e 	bx	lr
+ 2025470:	e13c0000 	teq	ip, r0
+ 2025474:	42600000 	rsbmi	r0, r0, #0
+ 2025478:	e12fff1e 	bx	lr
+ 202547c:	33a00000 	movcc	r0, #0
+ 2025480:	01a00fcc 	asreq	r0, ip, #31
+ 2025484:	03800001 	orreq	r0, r0, #1
+ 2025488:	e12fff1e 	bx	lr
+ 202548c:	e16f2f11 	clz	r2, r1
+ 2025490:	e262201f 	rsb	r2, r2, #31
+ 2025494:	e35c0000 	cmp	ip, #0
+ 2025498:	e1a00233 	lsr	r0, r3, r2
+ 202549c:	42600000 	rsbmi	r0, r0, #0
+ 20254a0:	e12fff1e 	bx	lr
+
+020254a4 <__aeabi_uidivmod>:
+ 20254a4:	e92d5003 	push	{r0, r1, ip, lr}
+ 20254a8:	ebffffa3 	bl	202533c <__aeabi_uidiv>
+ 20254ac:	e8bd5006 	pop	{r1, r2, ip, lr}
+ 20254b0:	e0030290 	mul	r3, r0, r2
+ 20254b4:	e0411003 	sub	r1, r1, r3
+ 20254b8:	e12fff1e 	bx	lr
+
+020254bc <__aeabi_idivmod>:
+ 20254bc:	e92d5003 	push	{r0, r1, ip, lr}
+ 20254c0:	ebffffc4 	bl	20253d8 <__aeabi_idiv>
+ 20254c4:	e8bd5006 	pop	{r1, r2, ip, lr}
+ 20254c8:	e0030290 	mul	r3, r0, r2
+ 20254cc:	e0411003 	sub	r1, r1, r3
+ 20254d0:	e12fff1e 	bx	lr
+
+020254d4 <Ldiv0>:
+ 20254d4:	e52de008 	str	lr, [sp, #-8]!
+ 20254d8:	fa000001 	blx	20254e4 <__div0>
+ 20254dc:	e3a00000 	mov	r0, #0
+ 20254e0:	e49df008 	ldr	pc, [sp], #8
+
+020254e4 <__div0>:
+ 20254e4:	b508      	push	{r3, lr}
+ 20254e6:	f7ff f853 	bl	2024590 <hang>

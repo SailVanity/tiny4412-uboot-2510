@@ -338,7 +338,7 @@ static int exynos_dwmmc_probe(struct udevice *dev)
 
 	host->mmc->priv = &priv->host;
 	upriv->mmc = host->mmc;
-	host->mmc->dev = dev;
+	//host->mmc->dev = dev;
 	host->priv = dev;
 
 	return dwmci_probe(dev);
