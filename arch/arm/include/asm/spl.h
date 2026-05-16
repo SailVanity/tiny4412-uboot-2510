@@ -6,12 +6,12 @@
 #ifndef	_ASM_SPL_H_
 #define	_ASM_SPL_H_
 
-#if defined(CONFIG_ARCH_EXYNOS4) || defined(CONFIG_ARCH_EXYNOS5) || \
+#if defined(CONFIG_ARCH_EXYNOS4)||defined(CONFIG_ARCH_EXYNOS4412) || defined(CONFIG_ARCH_EXYNOS5) || \
 	defined(CONFIG_ARCH_K3) || defined(CONFIG_ARCH_OMAP2PLUS)
 /* Platform-specific defines */
 #include <asm/arch/spl.h>
 
-#else
+//#else
 enum {
 	BOOT_DEVICE_RAM,
 	BOOT_DEVICE_MMC1,

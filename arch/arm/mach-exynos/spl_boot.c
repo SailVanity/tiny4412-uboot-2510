@@ -20,6 +20,7 @@
 
 #include "common_setup.h"
 #include "clock_init.h"
+#include <spl.h>
 
 #ifdef CONFIG_ARCH_EXYNOS5
 #define SECURE_BL1_ONLY
@@ -324,7 +325,7 @@ static void setup_global_data(gd_t *gdp)
 	gd->flags |= GD_FLG_HAVE_CONSOLE;
 }
 
-void board_init_f(unsigned long bootflag)
+__weak void board_init_f(unsigned long bootflag)
 {
 	__aligned(8) gd_t local_gd;
 	__attribute__((noreturn)) void (*uboot)(void);
@@ -343,10 +344,19 @@ void board_init_f(unsigned long bootflag)
 }
 
 /* Place Holders */
-void board_init_r(gd_t *id, ulong dest_addr)
+__weak void board_init_r(gd_t *id, ulong dest_addr)
 {
 	/* Function attribute is no-return */
 	/* This Function never executes */
 	while (1)
 		;
+}
+
+u32 spl_boot_device(void)
+{
+    /*
+     * 对于 Tiny4412，通常固定从 MMC 启动。
+     * 如果你需要根据 OM 引脚判断，可以用 BOOT_DEVICE_MMC1 或 BOOT_DEVICE_MMC2。
+     */
+    return BOOT_DEVICE_MMC1;  // 或 BOOT_DEVICE_MMC2，取决于你的硬件
 }

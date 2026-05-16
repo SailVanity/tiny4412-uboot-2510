@@ -92,7 +92,8 @@ config TARGET_ORIGEN
 	select EXYNOS4210
 config TARGET_TINY4412
 	bool "Exynos4412 Tiny4412 board"
-	select EXYNOS4210
+	select EXYNOS4412
+	select SUPPORT_SPL
 
 config TARGET_TRATS2
 	bool "Exynos4412 Trat2 board"

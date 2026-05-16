@@ -67,7 +67,7 @@ extern unsigned long timer_read_counter(void);
 #endif
 
 #if CONFIG_IS_ENABLED(TIMER)
-ulong notrace get_tbclk(void)
+__weak ulong notrace get_tbclk(void)
 {
 	if (!gd->timer) {
 		int ret;
@@ -83,7 +83,7 @@ ulong notrace get_tbclk(void)
 	return timer_get_rate(gd->timer);
 }
 
-uint64_t notrace get_ticks(void)
+__weak uint64_t notrace get_ticks(void)
 {
 	u64 count;
 	int ret;

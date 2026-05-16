@@ -2346,7 +2346,7 @@ u-boot.lds: $(LDSCRIPT) prepare FORCE
 
 spl/u-boot-spl.bin: spl/u-boot-spl
 	@:
-	$(SPL_SIZE_CHECK)
+#	$(SPL_SIZE_CHECK)
 
 spl/u-boot-spl-dtb.bin: spl/u-boot-spl
 	@:

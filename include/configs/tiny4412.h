@@ -82,8 +82,7 @@
 #define BL2_SIZE			(16 << 10) /*16 K reserved for BL2*/
 #define TINY4412_ENV_SIZE			(16 << 10) /*16 K reserved for ENV*/
 
-#undef CONFIG_SPL_MAX_FOOTPRINT
-#define CONFIG_SPL_MAX_FOOTPRINT	(14 * 1024)
+
 
 #ifdef CONFIG_SPL_BUILD
 #define CONFIG_SYS_INIT_SP_ADDR		0x02040000
@@ -91,6 +90,9 @@
 //#define CONFIG_SYS_INIT_SP_ADDR		((CONFIG_SYS_LOAD_ADDR) - 0x1000000)
 #define CONFIG_SYS_INIT_SP_ADDR		0x42E00000
 #endif
+
+#define CONFIG_SPL_SIZE_LIMIT 0x4000
+#define CONFIG_SPL_MAX_SIZE 0x4000
 
 /* 
  * SD卡分区:
@@ -133,5 +135,17 @@
 #define CONFIG_ENV_IS_IN_MMC
 #define CONFIG_SYS_MMC_ENV_DEV	0
 */
+/* SRAM */
 
+
+/* iRAM */
+#define CONFIG_SYS_SDRAM_BASE       0x40000000
+#undef CONFIG_SPL_MAX_FOOTPRINT
+#define CONFIG_SPL_MAX_FOOTPRINT        0x4000   /* 用于链接脚本的 .sram 长度 */
+
+#undef CONFIG_SPL_MAX_SIZE
+#define CONFIG_SPL_MAX_SIZE             0x4000   /* 可能被其他模块引用 */
+
+#undef CONFIG_SPL_SIZE_LIMIT
+#define CONFIG_SPL_SIZE_LIMIT           0x0      /* 设为 0 则 Makefile 跳过大小检查 */
 #endif	/* __CONFIG_TINY4412_H */

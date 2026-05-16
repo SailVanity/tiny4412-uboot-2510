@@ -9,7 +9,7 @@
  */
 
 MEMORY { .sram : ORIGIN = IMAGE_TEXT_BASE, \
-		LENGTH = CONFIG_SPL_MAX_FOOTPRINT }
+		LENGTH = 0x4000 }
 
 OUTPUT_FORMAT("elf32-littlearm", "elf32-littlearm", "elf32-littlearm")
 OUTPUT_ARCH(arm)

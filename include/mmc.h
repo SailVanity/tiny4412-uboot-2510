@@ -456,6 +456,7 @@ struct mmc;
 
 #if CONFIG_IS_ENABLED(DM_MMC)
 struct dm_mmc_ops {
+
 	/**
 	 * deferred_probe() - Some configurations that need to be deferred
 	 * to just before enumerating the device
